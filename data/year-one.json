@@ -1,8 +1,8 @@
 {
   "schema": "stardew-tools/yearone@1",
   "game_version": "1.6.15",
-  "generated": "2026-10-21",
-  "last_verified": "2026-10-21",
+  "generated": "2026-12-26",
+  "last_verified": "2026-12-26",
   "source": "Stardew Valley Wiki (CC BY-NC-SA 3.0)",
   "start_gold": {
     "value": 500,
@@ -92,6 +92,78 @@
           "title": "Rice Shoot",
           "url": "https://stardewvalleywiki.com/Rice_Shoot",
           "revid": 193356
+        }
+      ]
+    }
+  ],
+  "fertilizer_sale": [
+    {
+      "fertilizer": "basic-fertilizer",
+      "shop": "pierre",
+      "from_year": 1,
+      "from_season": "spring",
+      "from_day": 15,
+      "evidence": "Basic Fertilizer Improves soil quality a little, increasing your chance to grow quality crops. Mix into tilled soil. (Available from spring 15 of year 1 onward)",
+      "sources": [
+        {
+          "title": "Pierre's General Store",
+          "url": "https://stardewvalleywiki.com/Pierre's_General_Store",
+          "revid": 195226
+        }
+      ]
+    },
+    {
+      "fertilizer": "quality-fertilizer",
+      "shop": "pierre",
+      "from_year": 2,
+      "evidence": "Quality Fertilizer Improves soil quality, increasing your chance to grow quality crops. Mix into tilled soil. (Available from year 2 onward)",
+      "sources": [
+        {
+          "title": "Pierre's General Store",
+          "url": "https://stardewvalleywiki.com/Pierre's_General_Store",
+          "revid": 195226
+        }
+      ]
+    },
+    {
+      "fertilizer": "speed-gro",
+      "shop": "pierre",
+      "from_year": 1,
+      "from_season": "spring",
+      "from_day": 15,
+      "evidence": "Speed-Gro Stimulates leaf production. Guaranteed to increase growth rate by at least 10%. Mix into tilled soil. (Available from spring 15 of year 1 onward)",
+      "sources": [
+        {
+          "title": "Pierre's General Store",
+          "url": "https://stardewvalleywiki.com/Pierre's_General_Store",
+          "revid": 195226
+        }
+      ]
+    },
+    {
+      "fertilizer": "deluxe-speed-gro",
+      "shop": "pierre",
+      "from_year": 2,
+      "evidence": "Deluxe Speed-Gro Stimulates leaf production. Guaranteed to increase growth rate by at least 25%. Mix into tilled soil. (Available from year 2 onward)",
+      "sources": [
+        {
+          "title": "Pierre's General Store",
+          "url": "https://stardewvalleywiki.com/Pierre's_General_Store",
+          "revid": 195226
+        }
+      ]
+    },
+    {
+      "fertilizer": "deluxe-speed-gro",
+      "shop": "oasis",
+      "from_year": 1,
+      "weekday": 4,
+      "evidence": "purchased from the Oasis for 80g on Thursdays",
+      "sources": [
+        {
+          "title": "Deluxe Speed-Gro",
+          "url": "https://stardewvalleywiki.com/Deluxe_Speed-Gro",
+          "revid": 191196
         }
       ]
     }

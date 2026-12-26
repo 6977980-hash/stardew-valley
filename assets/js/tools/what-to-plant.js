@@ -1,5 +1,5 @@
 // What to Plant Today: one recommendation, the reasons, a shopping list and the full ranking.
-import { rankCrops, reasons } from '../engine/decision.js';
+import { rankCrops, reasons, planSteps } from '../engine/decision.js';
 import { loadData, bindTool, esc, gold, num, plural, stepsHtml } from './common.js';
 
 const data = loadData();
@@ -33,8 +33,22 @@ function render(v) {
     farmYear: v.farmyear === '1' ? 1 : 2,
     freeSeeds: freeSeedsFor(v),
   };
-  const all = rankCrops(data.crops, data, situation);
-  const ranked = all.filter((o) => !o.unaffordable);
+  let all = rankCrops(data.crops, data, situation);
+  let ranked = all.filter((o) => !o.unaffordable);
+  // Fertilizer can use up the gold (and the free seeds with it): see what the plan is without it.
+  let fertNote = '';
+  if (situation.fertilizer && situation.budget !== null && (!ranked.length || ranked[0].limitedByBudget)) {
+    const plain = rankCrops(data.crops, data, { ...situation, fertilizer: null });
+    const top = plain.find((o) => !o.unaffordable);
+    const fertName = data.fertilizers.fertilizers.find((f) => f.id === situation.fertilizer).name;
+    if (top && !ranked.length) {
+      all = plain;
+      ranked = plain.filter((o) => !o.unaffordable);
+      fertNote = `Your gold does not cover ${fertName}, so this plan leaves it out.`;
+    } else if (top && top.total > ranked[0].total) {
+      fertNote = `Without ${fertName} your gold goes further: ${top.crop.name} on ${plural(top.tiles, 'tile')} makes about ${gold(top.total)}.`;
+    }
+  }
   const when = greenhouse ? 'in the greenhouse' : `on ${cap(v.season)} ${situation.today}`;
   form.querySelector('[name="today"]').closest('.field').hidden = greenhouse;
   if (freeField) freeField.hidden = !(start && v.farmyear === '1' && v.season === 'spring');
@@ -51,25 +65,35 @@ function render(v) {
   const next = ranked[1];
   summary.innerHTML = `Plant <strong>${esc(best.crop.name)}</strong> ${esc(when)}: about ${gold(best.total)} profit on ${num(best.tiles)} tile${best.tiles > 1 ? 's' : ''}${next ? `, ${gold(best.total - next.total)} more than ${esc(next.crop.name)}` : ''}${situation.budget === null ? ' (no gold limit)' : ''}.`;
 
-  const shop = [
-    `${num(best.tiles)} ${esc(best.crop.seed || `${best.crop.name} seeds`)} from ${esc(SHOP[best.seed.source] || best.seed.source)}: ${gold(best.seed.price * best.tiles)}`,
-  ];
-  if (best.fertilizer) shop.push(`${num(best.fertilizer.count)} ${esc(best.fertilizer.name)}: ${best.fertilizer.price == null ? 'not sold for gold' : gold(best.fertilizer.price * best.fertilizer.count)}`);
-  if (best.freeSeeds) shop.push(`${num(best.freeSeeds)} of the seeds are your free ones, so you pay for ${num(best.tiles - best.freeSeeds)}`);
-  if (best.seedsLater) shop.push(`Later: ${num(best.seedsLater)} more seeds to replant after each harvest (${gold(best.seedsLater * best.seed.price)}, paid from sales)`);
+  const seeds = esc(best.crop.seed || `${best.crop.name} seeds`);
+  const buyNow = best.tiles - best.freeSeeds;
+  const buyLater = best.seedsLater - best.freeLater;
+  const shop = [];
+  if (best.freeSeeds) shop.push(`${num(best.freeSeeds)} ${seeds}: your free ones, nothing to pay`);
+  if (buyNow) shop.push(`${num(buyNow)} ${seeds} from ${esc(SHOP[best.seed.source] || best.seed.source)}: ${gold(best.seed.price * buyNow)}`);
+  if (best.fertilizer) shop.push(`${num(best.fertilizer.count)} ${esc(best.fertilizer.name)}: ${best.fertilizer.notForSale ? 'no shop sells it today, so use your own' : best.fertilizer.price == null ? 'not sold for gold' : gold(best.fertilizer.price * best.fertilizer.count)}`);
+  shop.push(`<strong>To pay today: ${gold(best.spendNow)}</strong>`);
+  if (best.freeLater) shop.push(`Later: replant with ${best.freeLater === best.seedsLater ? 'the' : `your other ${num(best.freeLater)}`} free seeds first`);
+  if (buyLater) shop.push(`Later: ${num(buyLater)} more seeds to buy for replanting over the season (${gold(buyLater * best.seed.price)}, paid from sales)`);
+  const machineNotes = best.processing
+    ? `<p class="cell-sub">Your machines are counted ${greenhouse ? 'until the end of the greenhouse year' : `until ${dayName(best.processing.end, v.season)}, the same for every crop in the list`}.${buyLater ? ' Keep enough gold to replant: products in a machine are paid for later than a raw harvest.' : ''}</p>`
+    : '';
   const machine = best.processing
-    ? `<p>Put ${best.processing.plan.map((p) => `${num(p.items)} into ${esc(p.machineName)}s (${num(p.outputs)} ${esc(p.productName)})`).join(' and ')}, and sell the other ${num(best.processing.rawItems)} raw.</p>`
+    ? `<p>Put ${best.processing.plan.map((p) => `${num(p.items)} into ${esc(p.machineName)}s (${num(p.outputs)} ${esc(p.productName)})`).join(' and ')}${Math.round(best.processing.rawItems) ? `, and sell the other ${num(best.processing.rawItems)} raw` : ''}.</p>`
     : '';
   pick.innerHTML = `<article class="pick">
     <h3>Plant ${esc(best.crop.name)}</h3>
     <p class="big">${gold(best.total)} <span class="cell-sub">profit${greenhouse ? ' over a year' : ''} on ${plural(best.tiles, 'tile')}</span></p>
+    <p class="cell-sub">This is the best single crop. A mix of crops is not compared.</p>
+    ${fertNote ? `<p class="notice">${esc(fertNote)}</p>` : ''}
+    ${best.fertilizer && best.fertilizer.notForSale ? `<p class="notice">${esc(fertWait(best.fertilizer.name, situation))} This plan uses the ones you already have and does not count their cost.</p>` : ''}
     ${best.limitedByBudget ? `<p class="notice">Your gold covers ${num(best.tiles)} of ${num(situation.tiles)} tiles.</p>` : ''}
-    <h4>Why</h4><ul>${reasons(best, next, gold).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
-    ${machine}
+    <h4>Why</h4><ul>${reasons(best, next, gold, all.length - ranked.length).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    ${machine}${machineNotes}
     ${extraFree(best, situation)}
     <h4>Shopping list</h4><ul>${shop.map((s) => `<li>${s}</li>`).join('')}</ul>
     <p class="cell-sub">Harvest days: ${best.r.harvestDays.map((d) => (greenhouse ? `day ${d}` : dayName(d, v.season))).join(', ')}</p>
-    <details class="math-details"><summary>Explain the math (one tile)</summary>${stepsHtml(best.r.steps)}</details>
+    <details class="math-details"><summary>Explain the math</summary><p class="cell-sub">One tile, sold raw:</p>${stepsHtml(best.r.steps)}<p class="cell-sub">The whole plan:</p>${stepsHtml(planSteps(best))}</details>
   </article>`;
 
   out.innerHTML = `<table class="results-table">
@@ -89,9 +113,26 @@ function render(v) {
 function extraFree(best, situation) {
   const free = situation.freeSeeds;
   if (!free || best.crop.id === free.crop) return '';
-  const own = rankCrops(data.crops, data, { ...situation, tiles: free.qty, budget: 0, kegs: 0, jars: 0 }).find((o) => o.crop.id === free.crop && !o.unaffordable);
+  // The soil this pick leaves empty; with none left, what the seeds would add on extra tiles.
+  const room = situation.tiles - best.tiles;
+  const tiles = room > 0 ? Math.min(room, free.qty) : free.qty;
+  const own = rankCrops(data.crops, data, { ...situation, tiles, budget: 0, fertilizer: null, kegs: 0, jars: 0 }).find((o) => o.crop.id === free.crop && !o.unaffordable);
   if (!own) return '';
-  return `<p class="notice">Plant your ${num(free.qty)} free ${esc(own.crop.seed || `${own.crop.name} seeds`)} too, on ${num(free.qty)} more tiles: about ${gold(own.total)} more profit by the end of ${cap(situation.season)}. With more empty soil than gold, the free seeds plus cheap seeds can beat this pick; raise "Tiles you can plant" to see.</p>`;
+  const where = room > 0 ? `on the ${plural(tiles, 'tile')} this leaves empty` : `if you can clear ${num(tiles)} more tiles`;
+  return `<p class="notice">Plant your ${num(free.qty)} free ${esc(own.crop.seed || `${own.crop.name} seeds`)} too, ${where}: about ${gold(own.total)} more profit by the end of ${cap(situation.season)}. With more empty soil than gold, the free seeds plus cheap seeds can beat this pick; raise "Tiles you can plant" to see.</p>`;
+}
+
+/** When the shops start to sell this fertilizer, in words. */
+function fertWait(name, s) {
+  const fert = data.fertilizers.fertilizers.find((f) => f.name === name);
+  const when = ((data.yearOne && data.yearOne.fertilizer_sale) || [])
+    .filter((x) => x.fertilizer === fert.id)
+    .map((x) => {
+      const shop = x.shop === 'oasis' ? 'the Oasis' : 'Pierre';
+      if (x.weekday) return `${shop} sells it on Thursdays${s.farmYear === 1 ? ' once the bus is repaired' : ''}`;
+      return `${shop} sells it from ${x.from_day ? `${cap(x.from_season)} ${x.from_day}` : `Year ${x.from_year}`}`;
+    });
+  return `No shop sells ${name} today${when.length ? `: ${when.join(' and ')}` : ''}.`;
 }
 
 const SEASONS = ['spring', 'summer', 'fall', 'winter'];

@@ -261,6 +261,12 @@ export function validate({ crops, fertilizers, machines, professions, seasons, g
   if (yearone) {
     if (!isInt(yearone.start_gold.value, 1)) err('year-one', 'start gold');
     if (!isInt(yearone.egg_festival.day, 1) || yearone.egg_festival.day > 28) err('year-one', 'egg festival day');
+    const ferts = new Set(fertilizers.fertilizers.map((f) => f.id));
+    if (!yearone.fertilizer_sale || !yearone.fertilizer_sale.length) err('year-one', 'fertilizer sale dates');
+    for (const x of yearone.fertilizer_sale || []) {
+      if (!ferts.has(x.fertilizer) || !isInt(x.from_year, 1) || !x.evidence) err('year-one', `fertilizer sale ${x.fertilizer}`);
+      checkSources(`year-one fertilizer ${x.fertilizer}`, x.sources);
+    }
     for (const k of ['start_gold', 'start_seeds', 'egg_festival']) checkSources(`year-one ${k}`, yearone[k].sources);
   }
   if (gingerisland) {

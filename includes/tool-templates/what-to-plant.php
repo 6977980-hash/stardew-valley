@@ -21,7 +21,7 @@ $g  = function ( $n ) {
 };
 ?>
 <div class="answer">
-	<p class="answer__lead"><strong>Short answer:</strong> it depends on the day, your gold and your machines, so enter them below.
+	<p class="answer__lead"><strong>Short answer:</strong> it depends on the day, your gold and your machines, so enter them below to see the best single crop.
 	<?php if ( $ex ) : ?>
 		On a new farm (Year 1, Spring 1, <?php echo esc_html( $g( $ex['situation']['budget'] ) ); ?>, <?php echo (int) $ex['situation']['tiles']; ?> tiles, farming level 0<?php echo $free ? ', counting your ' . (int) $free['qty'] . ' free ' . esc_html( $free['seed'] ) : ''; ?>) plant <strong><?php echo esc_html( $ex['best']['name'] ); ?></strong>: <?php echo esc_html( $g( $ex['best']['total'] ) ); ?> profit by the end of Spring, against <?php echo esc_html( $g( $ex['runner_up']['total'] ) ); ?> for <?php echo esc_html( $ex['runner_up']['name'] ); ?>.
 		<?php if ( $ys && ! empty( $ex['crossover'] ) && 'parsnip' === $ex['crossover']['id'] && 'potato' === $ex['best']['id'] ) : ?>
@@ -51,7 +51,7 @@ $g  = function ( $n ) {
 				'spring'
 			);
 			stardew_tools_number( 'today', 'Day of the season', 1, 1, 28 );
-			stardew_tools_select( 'farmyear', 'Year', array( '1' => 'Year 1', '2' => 'Year 2 or later' ), '1', 'Pierre sells Garlic, Rice, Red Cabbage and Artichoke seeds from Year 2. In Year 1 the Oasis is left out: the desert opens once the bus is repaired.' );
+			stardew_tools_select( 'farmyear', 'Year', array( '1' => 'Year 1', '2' => 'Year 2 or later' ), '1', 'Pierre sells Garlic, Rice, Red Cabbage and Artichoke seeds from Year 2. In Year 1 the Oasis is left out: the desert opens once the bus is repaired. Fertilizer follows the same dates.' );
 			stardew_tools_number( 'budget', 'Gold to spend on seeds', 500, 0, 10000000, 'Seeds and fertilizer for the first planting. Replanting is paid from your sales. Leave it empty for no limit.', true );
 			stardew_tools_number( 'tiles', 'Tiles you can plant', 15, 1, 5000 );
 			?>
@@ -100,13 +100,15 @@ $g  = function ( $n ) {
 	<ul>
 		<li><strong>Time:</strong> only crops that can still be harvested before they die are considered. Crops that also grow next season keep going into it.</li>
 		<li><strong>Gold:</strong> your gold pays for one seed (and fertilizer) per tile today. If it does not cover every tile, the crop is planted on as many tiles as you can afford.</li>
-		<li><strong>Machines:</strong> kegs and jars you have free are filled with the harvest when that earns more than selling raw, running from the first harvest to the end of the season (or to the last harvest, for crops that carry on into the next season).</li>
+		<li><strong>Machines:</strong> kegs and jars you have free are filled with the harvest when that earns more than selling raw, from the first harvest until one shared end day: the last harvest of any crop in the list. When a crop in the list carries on into the next season, the machines of every crop are counted until then, so the comparison is fair. The result names that day.</li>
+		<li><strong>One crop:</strong> each plan fills your tiles with one crop. A mix of crops can earn more and is not compared here.</li>
 		<li><strong>Total:</strong> the crop with the most profit across all your planted tiles wins. The reasons compare it with the runner-up.</li>
 	</ul>
 	<h3>Assumptions</h3>
 	<ul>
 		<li>Seeds come from the cheapest shop that sells them every day (Pierre's, JojaMart or the Oasis).</li>
-		<li>Single-harvest crops are replanted on harvest day with seeds paid from sales.</li>
+		<li>Single-harvest crops are replanted on harvest day, first with free seeds you have left and then with seeds paid from sales. The plan does not check that the gold is in hand that day: goods still in a keg or jar are paid for later, so keep some gold back.</li>
+		<li>Pierre sells Basic Fertilizer and Speed-Gro from Spring 15 of Year 1, and Quality Fertilizer and Deluxe Speed-Gro from Year 2. The Oasis sells Deluxe Speed-Gro on Thursdays. On other days the plan counts on fertilizer you already have.</li>
 		<li>Machine products ignore crop quality, as in the game.</li>
 	</ul>
 </section>

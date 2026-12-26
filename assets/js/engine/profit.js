@@ -23,7 +23,8 @@ export function seedPrice(crop, source = null) {
  * @param crop     record from data/crops.json
  * @param data     { fertilizers, machines, seasons } from data/*.json
  * @param o        options: plantSeason, plantDay, farmingLevel, tiller, artisan, agriculturist,
- *                 fertilizer (id), greenhouse, horizonDays, established, seedSource,
+ *                 fertilizer (id), fertilizerPrice (gold today; null = not for sale, cost not
+ *                 counted; left out = the cheapest shop price), greenhouse, horizonDays, established, seedSource,
  *                 sellAs ('raw' | product id | 'best')
  */
 export function cropProfit(crop, data, o = {}) {
@@ -94,11 +95,13 @@ export function cropProfit(crop, data, o = {}) {
   const buyOnce = crop.regrow_days || crop.returns_seeds >= 1;
   const plantings = buyOnce ? (sched.harvests.length && !o.established ? 1 : 0) : sched.harvests.length;
   const seedCost = plantings === 0 ? 0 : seed.price != null ? seed.price * plantings : null;
-  const fertCost = fert && sched.harvests.length ? cheapest(fert.prices) : 0;
+  const listed = fert ? cheapestPrice(fert.prices) : null;
+  const fertPrice = o.fertilizerPrice === undefined ? listed : o.fertilizerPrice;
+  const fertCost = fert && sched.harvests.length ? fertPrice : 0;
   const cost = (seedCost ?? 0) + (fertCost ?? 0);
   steps.push({ key: 'revenue', label: 'Revenue', value: round(revenue) });
   steps.push({ key: 'seeds', label: 'Seed cost', value: seedCost, detail: plantings === 0 ? 'no new seeds needed' : seed.price != null ? `${plantings} × ${seed.price}g (${seed.source})${!crop.regrow_days && crop.returns_seeds >= 1 && sched.harvests.length > 1 ? '; later plantings use the seeds each harvest drops' : ''}` : 'seed has no gold price; cost not counted' });
-  if (fert) steps.push({ key: 'fertilizer', label: `${fert.name} cost`, value: fertCost, detail: fertCost == null ? 'not sold for gold; cost not counted' : 'one application per tile' });
+  if (fert) steps.push({ key: 'fertilizer', label: `${fert.name} cost`, value: fertCost, detail: fertCost == null ? `${listed == null ? 'not sold for gold' : 'not for sale today'}; cost not counted` : 'one application per tile' });
 
   const profit = revenue - cost;
   const days = sched.harvests.length ? sched.harvests[sched.harvests.length - 1] - (o.plantDay ?? 1) : 0;
@@ -121,7 +124,8 @@ export function cropProfit(crop, data, o = {}) {
   };
 }
 
-function cheapest(prices = {}) {
+/** The lowest gold price in a { shop: price } list, or null. */
+export function cheapestPrice(prices = {}) {
   const v = Object.values(prices).filter((p) => p > 0);
   return v.length ? Math.min(...v) : null;
 }

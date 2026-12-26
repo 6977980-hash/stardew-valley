@@ -110,7 +110,7 @@ export function buildToolTables(data, crops) {
           gold: b.gold || 0,
           slots: b.slots || 0,
           items: (b.items || []).map((i) => `${i.qty > 1 ? `${i.qty} ` : ''}${i.name}${i.quality !== 'normal' ? ` (${i.quality})` : ''}`),
-          reward: b.reward ? `${b.reward.qty > 1 ? `${b.reward.qty} ` : ''}${b.reward.name}` : '',
+          reward: b.reward ? `${b.reward.qty > 1 ? `${b.reward.qty} ` : ''}${b.reward.name || b.reward.room_reward || ''}` : '',
         })),
     })).filter((r) => r.bundles.length);
   }

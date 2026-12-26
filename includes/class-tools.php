@@ -241,6 +241,7 @@ class Tools {
 
 	public static function init() {
 		add_shortcode( 'stardew_tool', array( __CLASS__, 'shortcode' ) );
+		add_filter( 'request', array( __CLASS__, 'free_field_names' ) );
 		add_shortcode( 'stardew_tools_index', array( __CLASS__, 'index_shortcode' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 30 );
 		add_action( 'wp_head', array( __CLASS__, 'module_preload' ), 3 );
@@ -299,6 +300,20 @@ class Tools {
 	/** Whether a page's tool id still exists; with null, whether any tool is defined. */
 	public static function knows( $meta ) {
 		return null === $meta ? (bool) self::definitions() : isset( self::definitions()[ $meta ] );
+	}
+
+	/**
+	 * Tool settings travel in the URL under their field names, and WordPress reads some of those
+	 * names itself: ?hour=9 on the Fish Finder asked for a post published at 9 and gave a 404. On a
+	 * tool page the date and time names belong to the tool, so the main query must not use them.
+	 *
+	 * @param array $vars Parsed request.
+	 */
+	public static function free_field_names( $vars ) {
+		if ( isset( $vars['pagename'] ) && self::knows( trim( $vars['pagename'], '/' ) ) ) {
+			$vars = array_diff_key( $vars, array_flip( array( 'second', 'minute', 'hour', 'day', 'monthnum', 'year', 'w', 'm' ) ) );
+		}
+		return $vars;
 	}
 
 	/** Tool id of the current page, or ''. */
@@ -541,6 +556,13 @@ class Tools {
 						},
 						$y1 ? $y1['pierre_year2_seeds'] : array()
 					),
+					// When each shop sells each fertilizer, without the wiki quotes.
+					'fertilizer_sale'    => array_map(
+						function ( $s ) {
+							return array_diff_key( $s, array( 'evidence' => 1, 'sources' => 1 ) );
+						},
+						$y1 && ! empty( $y1['fertilizer_sale'] ) ? $y1['fertilizer_sale'] : array()
+					),
 				);
 				if ( $y1 && ! empty( $y1['start_seeds'] ) ) {
 					$data['yearOne']['start_seeds'] = array(
@@ -675,6 +697,7 @@ class Tools {
 				'kind'           => $f['kind'],
 				'base_price'     => $f['base_price'],
 				'roe'            => $f['roe'],
+				'initial'        => $f['initial_capacity'],
 				'max_population' => $f['max_population'],
 				'reproduces'     => $f['reproduces'],
 				'spawn_days'     => isset( $f['spawn_days'] ) ? $f['spawn_days'] : null,
