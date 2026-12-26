@@ -2,7 +2,7 @@
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.27.0
+Stable tag: 0.28.0
 License: GPL-2.0-or-later
 
 Core plugin for StardewTools.net: brand identity, SEO foundation, ad slots, site pages and the bundled Stardew Tools Theme.
@@ -15,6 +15,10 @@ After each deploy the plugin re-runs its page installers once and purges LiteSpe
 itself. The Hostinger CDN is separate: purge it in hPanel > Website > Cache Manager.
 
 == Changelog ==
+
+= 0.28.0 (2026-12-26) =
+* Tool fixes from the December 2026 audit: ?hour= on tool pages no longer reaches the WordPress date query (Fish Finder links gave a 404); What to Plant holds fertilizer back until a shop sells it (year-one.json fertilizer_sale, imported from the wiki), spends spare free seeds on later plantings, lists free and bought seeds with the gold to pay today, and its math ends on the plan total; bundle table shows room rewards instead of "undefined".
+* Wording and schema: best single crop, machine end day, two-season crops, fish pond starting room, animals Marnie sells, trellis warning, profession note, best mood; privacy policy names Google Analytics 4; Organization has no sameAs and the author Person has one @id; 1.7 guide adds the December teaser.
 
 = 0.27.0 (2026-11-22) =
 * New guide /animals/most-profitable-animals/: all 11 animals ranked by gold per day raw and as artisan goods (from answers.json guides data), gain from machines, Rancher vs Artisan, a full building of each per day and per year (Pig capped at 84 dry days), payback per animal, income by hearts, hatched animals, buying order and quick questions. Linked from the Animal Profit Calculator, Are Pigs Worth It?, Coop or Barn First and /guides/.

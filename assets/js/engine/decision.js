@@ -2,7 +2,7 @@
 // tiles, gold, machines, skills) and explains, in plain sentences, why the winner beats the
 // runner-up. Every number comes from cropProfit() and allocate(); nothing here is a new rule.
 
-import { cropProfit, seedPrice } from './profit.js';
+import { cropProfit, seedPrice, cheapestPrice } from './profit.js';
 import { allocate } from './machines.js';
 
 const SHOPS = ['pierre', 'jojamart', 'oasis'];
@@ -15,9 +15,13 @@ const SHOPS = ['pierre', 'jojamart', 'oasis'];
  *                  fertilizer, tiller, artisan, agriculturist, kegs, jars, shopOnly (default true),
  *                  farmYear (1 = Pierre's Year 2 seeds, data.yearOne.pierre_year2_seeds, are not for sale,
  *                  and the Oasis is closed because the desert bus is not repaired yet),
+ *                  Fertilizer follows data.yearOne.fertilizer_sale: when no shop sells it on that
+ *                  day its cost is not counted and fertilizer.notForSale is set. Without a farmYear
+ *                  nothing is held back.
  *                  desert (true = the bus is repaired, so the Oasis sells seeds even in Year 1),
  *                  freeSeeds ({ crop, qty }: seeds already in the bag, such as the 15 Parsnip Seeds
- *                  every new farm gets; they fill the first tiles of that crop for free, once)
+ *                  every new farm gets; they fill the first tiles of that crop for free, and any
+ *                  left over are used for the next plantings)
  * @returns ranked options, best first
  */
 export function rankCrops(crops, data, s) {
@@ -26,7 +30,6 @@ export function rankCrops(crops, data, s) {
   const horizon = greenhouse ? data.seasons.days_per_season * data.seasons.seasons.length : null;
   const lastDay = greenhouse ? horizon : data.seasons.days_per_season;
   const fert = s.fertilizer ? data.fertilizers.fertilizers.find((f) => f.id === s.fertilizer) : null;
-  const fertPrice = fert ? cheapest(fert.prices) : 0;
   const shopOnly = s.shopOnly !== false;
   const tilesWanted = Math.max(1, Math.floor(s.tiles || 1));
   const counts = { keg: Math.max(0, s.kegs || 0), 'preserves-jar': Math.max(0, s.jars || 0) };
@@ -34,6 +37,10 @@ export function rankCrops(crops, data, s) {
   const notYet = new Set(s.farmYear === 1 && data.yearOne ? data.yearOne.pierre_year2_seeds.map((x) => x.crop) : []);
   const oasisClosed = s.farmYear === 1 && !s.desert;
   const open = (k, crop) => !(k === 'pierre' && notYet.has(crop.id)) && !(k === 'oasis' && oasisClosed);
+
+  const fertPrices = fert ? fertilizerPricesOn(fert, { greenhouse, today, season: s.season, farmYear: s.farmYear, oasisClosed }, data.yearOne) : {};
+  const fertPrice = fert ? cheapestPrice(fertPrices) : 0;
+  const fertNotForSale = !!fert && fertPrice == null && cheapestPrice(fert.prices) != null;
 
   const candidates = [];
   for (const crop of crops) {
@@ -51,6 +58,7 @@ export function rankCrops(crops, data, s) {
       horizonDays: horizon,
       farmingLevel: s.farmingLevel ?? 0,
       fertilizer: s.fertilizer || null,
+      fertilizerPrice: fertPrice,
       tiller: !!s.tiller,
       artisan: !!s.artisan,
       agriculturist: !!s.agriculturist,
@@ -77,7 +85,12 @@ export function rankCrops(crops, data, s) {
     const affordable = goldLeft == null || startCost === 0 ? tilesWanted : freeTiles + Math.floor(goldLeft / startCost);
     const tiles = Math.min(tilesWanted, affordable);
     const freeUsed = Math.min(freeTiles, tiles);
-    const freeValue = freeUsed * (seed.price ?? 0);
+    const plantings = crop.regrow_days || crop.returns_seeds >= 1 ? 1 : r.harvestDays.length;
+    const seedsLater = (plantings - 1) * tiles;
+    // Free seeds the first planting has no room for go into the next ones.
+    const freeInBag = freeHere ? Math.floor(s.freeSeeds.qty) : 0;
+    const freeLater = Math.min(freeInBag - freeUsed, seedsLater);
+    const freeValue = (freeUsed + freeLater) * (seed.price ?? 0);
     if (tiles < 1) {
       out.push({ crop, r, tiles: 0, seed, startCost, total: 0, unaffordable: true });
       continue;
@@ -98,13 +111,12 @@ export function rankCrops(crops, data, s) {
         const withMachines = processedValue + (items - processedItems) * rawPerItem;
         if (withMachines > revenue) {
           revenue = withMachines;
-          processing = { plan: machinePlan, processedItems, rawItems: items - processedItems, days };
+          processing = { plan: machinePlan, processedItems, rawItems: items - processedItems, days, end, gain: withMachines - r.revenue * tiles };
         }
       }
     }
     const costs = ((r.seedCost ?? 0) + (r.fertilizerCost ?? 0)) * tiles - freeValue;
     const total = revenue - costs;
-    const plantings = crop.regrow_days || crop.returns_seeds >= 1 ? 1 : r.harvestDays.length;
     out.push({
       crop,
       r,
@@ -112,10 +124,12 @@ export function rankCrops(crops, data, s) {
       limitedByBudget: tiles < tilesWanted,
       seed,
       startCost,
-      spendNow: startCost * tiles - freeValue,
+      spendNow: startCost * tiles - freeUsed * (seed.price ?? 0),
       freeSeeds: freeUsed,
-      seedsLater: (plantings - 1) * tiles,
-      fertilizer: fert ? { name: fert.name, count: tiles, price: fertPrice } : null,
+      seedsLater,
+      freeLater,
+      freeValue,
+      fertilizer: fert ? { name: fert.name, count: tiles, price: fertPrice, notForSale: fertNotForSale } : null,
       items,
       processing,
       revenue,
@@ -130,17 +144,52 @@ export function rankCrops(crops, data, s) {
   return out.sort((a, b) => b.total - a.total);
 }
 
-/** Up to three plain-English reasons the best option beats the runner-up. */
-export function reasons(best, next, gold = (n) => `${Math.round(n).toLocaleString('en-US')}g`) {
+/**
+ * The steps from one raw tile to the plan's total, so the explanation ends on the number shown:
+ * all tiles sold raw, free seeds not bought, what the machines add, total.
+ */
+export function planSteps(o) {
+  const steps = [{ key: 'tiles', label: 'All tiles, sold raw', value: o.r.profit * o.tiles, detail: `${o.tiles} × the profit of one tile` }];
+  if (o.freeValue) steps.push({ key: 'free-seeds', label: 'Free seeds you do not buy', value: o.freeValue, detail: `${o.freeSeeds + o.freeLater} × ${o.seed.price}g` });
+  if (o.processing) steps.push({ key: 'machines', label: 'Added by your machines', value: o.processing.gain, detail: o.processing.plan.map((p) => `${p.outputs} ${p.productName}`).join(', ') });
+  steps.push({ key: 'total', label: 'Total profit', value: o.total });
+  return steps;
+}
+
+/** The shops that sell a fertilizer on this day, as { shop: price }. No farmYear = all of them. */
+export function fertilizerPricesOn(fert, day, yearOne) {
+  if (!day.farmYear) return fert.prices;
+  const rules = ((yearOne && yearOne.fertilizer_sale) || []).filter((x) => x.fertilizer === fert.id);
+  const open = {};
+  for (const [shop, price] of Object.entries(fert.prices)) {
+    if (shop === 'oasis' && day.oasisClosed) continue;
+    const rule = rules.find((x) => x.shop === shop);
+    if (rule) {
+      if (day.farmYear < rule.from_year) continue;
+      // First sold partway through the first season of Year 1.
+      if (rule.from_day && day.farmYear === 1 && !day.greenhouse && day.season === rule.from_season && day.today < rule.from_day) continue;
+      // Sold one day a week. The greenhouse plan has no calendar day, so it does not count on it.
+      if (rule.weekday && (day.greenhouse || day.today % 7 !== rule.weekday)) continue;
+    }
+    open[shop] = price;
+  }
+  return open;
+}
+
+/**
+ * Up to three plain-English reasons the best option beats the runner-up.
+ * @param unaffordable how many other crops could be harvested but cost more than the gold
+ */
+export function reasons(best, next, gold = (n) => `${Math.round(n).toLocaleString('en-US')}g`, unaffordable = 0) {
   if (!best) return [];
   const why = [];
   const b = best.r;
   if (!next) {
-    why.push(`It is the only crop that can still be harvested in time.`);
+    why.push(unaffordable ? 'It is the only crop you can plant with the gold you have.' : 'It is the only crop that can still be harvested in time.');
     return why;
   }
   const n = next.r;
-  if (best.freeSeeds) why.push(`You already have ${best.freeSeeds} free ${best.crop.seed || `${best.crop.name} seeds`}, so ${best.freeSeeds === best.tiles ? 'the first planting costs' : `${best.freeSeeds} of the tiles cost`} nothing.`);
+  if (best.freeSeeds) why.push(`You already have ${best.freeSeeds} free ${best.crop.seed || `${best.crop.name} seeds`}, so ${best.freeSeeds === best.tiles ? 'the first planting needs' : `${best.freeSeeds} of the tiles need`} no bought seeds.`);
   if (best.nextSeasons.length && !next.nextSeasons.length) {
     why.push(`${best.crop.name} also grows in ${best.nextSeasons.join(' and ')}, so you can keep harvesting it after this season ends: ${b.harvestDays.length} harvests against ${n.harvestDays.length} for ${next.crop.name}.`);
   } else if (b.harvestDays.length > n.harvestDays.length) {
@@ -217,8 +266,3 @@ export function processStock(crop, machinesData, o) {
 }
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || lo));
-
-function cheapest(prices = {}) {
-  const v = Object.values(prices).filter((p) => p > 0);
-  return v.length ? Math.min(...v) : null;
-}

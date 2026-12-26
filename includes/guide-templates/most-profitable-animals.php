@@ -132,7 +132,7 @@ $deluxe_c  = end( $bld['coop'] );
 </div>
 
 <h2>Every farm animal ranked by gold per day</h2>
-<p>The table ranks all <?php echo count( $rank ); ?> animals by what one of them earns on a day it produces, at five hearts (full friendship), with a normal mood, no professions and average luck. "Artisan goods" is the same animal with its products made into Mayonnaise, Cheese, Cloth or Truffle Oil and sold with the Artisan profession. A product that takes several days, like wool from a Sheep or Rabbit, is spread over those days, so every row is comparable.</p>
+<p>The table ranks all <?php echo count( $rank ); ?> animals by what one of them earns on a day it produces, at five hearts (full friendship), at their best mood (255 of 255), no professions and average luck. "Artisan goods" is the same animal with its products made into Mayonnaise, Cheese, Cloth or Truffle Oil and sold with the Artisan profession. A product that takes several days, like wool from a Sheep or Rabbit, is spread over those days, so every row is comparable.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table: scrolls sideways on small screens">
 <table class="results-table">
 	<caption>Most profitable animals in Stardew Valley at five hearts, per producing day</caption>
@@ -151,7 +151,7 @@ $deluxe_c  = end( $bld['coop'] );
 	</tbody>
 </table>
 </div>
-<p class="table-note">Five hearts, normal mood, regular feed, daily luck 0, no Rancher. Hatched animals are not sold by Marnie; you hatch them from an egg in an Incubator. Change hearts, mood and professions for any animal in the <a href="<?php echo esc_url( $calc ); ?>">Animal Profit Calculator</a>.</p>
+<p class="table-note">Five hearts, best mood (255), regular feed, daily luck 0, no Rancher. Hatched animals are not sold by Marnie; you hatch them from an egg in an Incubator. Change hearts, mood and professions for any animal in the <a href="<?php echo esc_url( $calc ); ?>">Animal Profit Calculator</a>.</p>
 <p>Three things stand out. First, the Pig is in a class of its own: <?php echo esc_html( $num( $pig['hearts5'] / $second['raw'] ) ); ?> times the next best bought animal selling raw, and <?php echo esc_html( $num( $pig['processed5'] / $rank_proc[1]['processed'] ) ); ?> times the next best with artisan goods (the <?php echo esc_html( $rank_proc[1]['name'] ); ?>, at <?php echo esc_html( $gold( $rank_proc[1]['processed'] ) ); ?>). Second, the Golden Chicken is the only other animal that comes close, and you can't buy one. Third, the animals in the middle (Cow, Goat, Sheep, Rabbit, Chicken) are within a few hundred gold of each other, so for them the price and the building matter more than the ranking.</p>
 
 <h2>Raw or processed: which animal gains most from machines?</h2>

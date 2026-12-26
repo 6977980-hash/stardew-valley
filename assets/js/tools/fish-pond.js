@@ -15,7 +15,7 @@ function render(v) {
   // pop and days arrive already inside their limits (readInt); the pond limit is set in prepare().
   const opts = { population: Math.min(fish.max_population, Math.max(1, parseInt(v.pop, 10) || 1)), days: Math.max(1, parseInt(v.days, 10) || 28), roeAs: v.roe, artisan: v.artisan };
   const r = pondOutput(fish, data, opts);
-  summary.innerHTML = `A pond of ${r.population} ${esc(fish.name)} makes something on ${pct(r.baseChance)} of days, worth about <strong>${gold(r.goldPerDay)} a day</strong> (${gold(r.gold)} in ${plural(r.days, 'day')})${r.processed ? `, with ${num(Math.ceil(r.jarsNeeded))} Preserves Jar${Math.ceil(r.jarsNeeded) > 1 ? 's' : ''} for the ${esc(r.processed.name)}` : ''}.${fish.max_population < 10 ? ' Legendary ponds hold one fish.' : ''}`;
+  summary.innerHTML = `A pond of ${r.population} ${esc(fish.name)} makes something on ${pct(r.baseChance)} of days, worth about <strong>${gold(r.goldPerDay)} a day</strong> (${gold(r.gold)} in ${plural(r.days, 'day')})${r.processed ? `, with ${num(Math.ceil(r.jarsNeeded))} Preserves Jar${Math.ceil(r.jarsNeeded) > 1 ? 's' : ''} for the ${esc(r.processed.name)}` : ''}.${fish.max_population < 10 ? ' Legendary ponds hold one fish.' : ` A new ${esc(fish.name)} pond has room for ${fish.initial}${fish.initial < fish.max_population ? `; quests raise that to ${fish.max_population}` : ''}.`}`;
   out.innerHTML = `<table class="results-table">
     <caption class="visually-hidden">What the pond produces per day</caption>
     <thead><tr><th scope="col">Item</th><th scope="col" class="num">Chance a day</th><th scope="col" class="num col-hide-sm">Per day</th><th scope="col" class="num">Gold a day</th></tr></thead>

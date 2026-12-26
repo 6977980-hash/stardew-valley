@@ -86,6 +86,21 @@ async function main() {
   const strawberry = crops.crops.find((c) => c.id === 'strawberry');
   if (shop && strawberry.seed_prices.egg_festival !== Number(shop[1])) failures.push(`Egg Festival: Strawberry Seeds ${shop[1]}g vs crops.json ${strawberry.seed_prices.egg_festival}g`);
 
+  // Fertilizer is not on sale from day 1: Pierre adds two on Spring 15 and two in Year 2, and the
+  // Oasis has Deluxe Speed-Gro one day a week (weekday 4 = Thursday; Spring 1 is a Monday).
+  const pierre = await rendered("Pierre's General Store");
+  const sale = [];
+  const onSale = (p, fertilizer, shop, re, rule) => {
+    const m = find(p, re);
+    if (m) sale.push({ fertilizer, shop, ...rule, evidence: m[0], sources: [ref(p)] });
+  };
+  const spring15 = { from_year: 1, from_season: 'spring', from_day: 15 };
+  onSale(pierre, 'basic-fertilizer', 'pierre', /Basic Fertilizer [^()]*\(Available from spring 15 of year 1 onward\)/, spring15);
+  onSale(pierre, 'quality-fertilizer', 'pierre', /Quality Fertilizer [^()]*\(Available from year 2 onward\)/, { from_year: 2 });
+  onSale(pierre, 'speed-gro', 'pierre', /(?<!Deluxe )Speed-Gro [^()]*\(Available from spring 15 of year 1 onward\)/, spring15);
+  onSale(pierre, 'deluxe-speed-gro', 'pierre', /Deluxe Speed-Gro [^()]*\(Available from year 2 onward\)/, { from_year: 2 });
+  onSale(await rendered('Deluxe Speed-Gro'), 'deluxe-speed-gro', 'oasis', /purchased from the Oasis for [^.]* on Thursdays/, { from_year: 1, weekday: 4 });
+
   if (failures.length) {
     console.error('Year one import failed:\n  ' + failures.join('\n  '));
     process.exit(1);
@@ -100,6 +115,7 @@ async function main() {
     start_seeds: { crop: 'parsnip', seed: 'Parsnip Seeds', qty: 15, not_on: ['Meadowlands Farm'], evidence: seeds[0], sources: [ref(parsnip)] },
     desert: { bus_repair_joja: Number(desert[1].replace(/,/g, '')), oasis_seeds: true, evidence: [desert[0], oasis[0]], sources: [ref(desertPage)] },
     pierre_year2_seeds: year2,
+    fertilizer_sale: sale,
     egg_festival: { season: 'spring', day: Number(day[1]), sells: 'strawberry', seed_price: Number(shop[1]), evidence: [day[0], shop[0]], sources: [ref(egg)] },
   };
   writeFileSync(join(ROOT, 'data', 'year-one.json'), JSON.stringify(out, null, 2) + '\n');

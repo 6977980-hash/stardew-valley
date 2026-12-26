@@ -71,7 +71,7 @@ function render(v) {
         const id = `math-${crop.id}`;
         const seedNote = r.seedCost === null ? '<span class="tag">seed cost not counted</span>' : '';
         return `<tr${i === 0 ? ' class="is-best"' : ''}>
-          <th scope="row">${esc(crop.name)}${seedNote}${crop.regrow_days ? '<span class="tag">regrows</span>' : ''}</th>
+          <th scope="row">${esc(crop.name)}${seedNote}${crop.regrow_days ? '<span class="tag">regrows</span>' : ''}${intoTag(crop, r, v.season)}</th>
           <td>${r.harvestDays.length}</td>
           <td class="col-hide-sm">${esc(SELL_LABEL[r.sellAs] || r.sellAs)}</td>
           <td class="num"><strong>${gold(r.profit)}</strong></td>
@@ -93,6 +93,13 @@ out.addEventListener('click', (e) => {
   btn.textContent = open ? 'Show math' : 'Hide math';
   row.hidden = open;
 });
+
+/** "into Fall" when the profit also counts harvests in the next season. */
+function intoTag(crop, r, season) {
+  const from = crop.seasons.findIndex((s) => s.toLowerCase() === season);
+  if (from < 0 || r.harvestDays[r.harvestDays.length - 1] <= data.seasons.days_per_season) return '';
+  return `<span class="tag">into ${esc(crop.seasons.slice(from + 1).join(', '))}</span>`;
+}
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 

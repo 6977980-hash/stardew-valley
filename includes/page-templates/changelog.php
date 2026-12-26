@@ -4,6 +4,15 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <p>Notable changes to <?php echo esc_html( $brand ); ?>, newest first.</p>
 
+<h2>December 26, 2026: What to Plant and Fish Finder fixes</h2>
+<ul>
+<li>Fixed: a <a href="<?php echo esc_url( home_url( '/fish-finder/' ) ); ?>">Fish Finder</a> link with a time of day opened a "not found" page.</li>
+<li><a href="<?php echo esc_url( home_url( '/what-to-plant/' ) ); ?>">What to Plant</a> only counts on fertilizer the shops sell on your day, uses spare free seeds for replanting, and shows free seeds and the gold to pay today separately. "Explain the math" now ends on the total shown, and the result names the day your machines are counted until.</li>
+<li>Clearer wording: which crops are counted over two seasons, where each fish pond starts, which animals Marnie sells, and a warning for trellis crops in the <a href="<?php echo esc_url( home_url( '/greenhouse-planner/' ) ); ?>">Greenhouse Planner</a>.</li>
+<li>The <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a> names Google Analytics and what it records.</li>
+<li>The <a href="<?php echo esc_url( home_url( '/stardew-valley-1-7-update/' ) ); ?>">1.7 update page</a> covers the December teaser of Pierre's ruined shop.</li>
+</ul>
+
 <h2>November 22, 2026: most profitable animals</h2>
 <ul>
 <li>New: <a href="<?php echo esc_url( home_url( '/animals/most-profitable-animals/' ) ); ?>">Most Profitable Animals in Stardew Valley, Ranked</a>, with every animal by gold per day raw and processed, a full barn of each over a year, and Rancher vs Artisan.</li>

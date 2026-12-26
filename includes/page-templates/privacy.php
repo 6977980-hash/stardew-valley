@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 <p>You do not need an account to use this site, and we do not ask for your name, email or password to use any tool.</p>
 
 <h2>Data saved in your browser</h2>
-<p>Some tools remember your settings, plans or checklist progress using your browser's local storage. This data stays on your device and is not sent to us. You can remove it at any time by clearing your browser's site data for <?php echo esc_html( $domain ); ?>.</p>
+<p>Some tools remember your settings, plans or checklist progress using your browser's local storage. This saved data stays on your device. Some tools also put your current settings in the page address, so that you can bookmark or share the result. The page address is part of what our server logs and Google Analytics record (see below). You can remove it at any time by clearing your browser's site data for <?php echo esc_html( $domain ); ?>.</p>
 
 <h2>Server logs</h2>
 <p>Like most websites, our hosting provider records basic technical information when you visit, such as your IP address, browser type, the page requested and the time. These logs are used to keep the site secure and working and are not used to identify you.</p>
@@ -19,11 +19,18 @@ defined( 'ABSPATH' ) || exit;
 <ul>
 <li>You can opt out of personalized advertising in <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>.</li>
 <li>Learn how Google uses information from sites that use its services: <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">How Google uses information from sites or apps that use our services</a>.</li>
-<li>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent before personalized ads are shown.</li>
+<li>Before we show personalized ads to visitors in the European Economic Area, the United Kingdom and Switzerland, we will ask for their consent.</li>
 </ul>
 
 <h2>Analytics</h2>
-<p>We may use privacy-respecting analytics to understand which tools are used, such as how often a calculator is run. If we add an analytics service, it will be named here.</p>
+<p>We use Google Analytics 4, a service of Google, to understand which pages and tools are used and to improve them. It loads on every page.</p>
+<ul>
+<li><strong>What it records:</strong> the pages you open, including any tool settings in the page address, how far you scroll, words you type in the site search, when you start to fill in a tool's form, your browser and device type, and your approximate location.</li>
+<li><strong>Cookies:</strong> it sets cookies whose names start with <code>_ga</code>, which tell visitors apart and can last up to two years.</li>
+<li><strong>What we do not send:</strong> we never send your name or email address to Google Analytics.</li>
+<li><strong>Your choice:</strong> you can block or delete these cookies in your browser, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener">Google Analytics opt-out add-on</a>. Every tool works without them.</li>
+</ul>
+<p>Google explains <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how it uses information from sites that use its services</a>.</p>
 
 <h2>Email</h2>
 <p>If you email us, we use your address and message only to reply and to fix what you reported. We do not sell or share it.</p>

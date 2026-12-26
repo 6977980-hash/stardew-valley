@@ -33,8 +33,10 @@ $find = function ( $list, $id ) {
 		$pig   = $find( $an['raw'], 'pig' );
 		$cow   = $find( $an['raw'], 'cow' );
 		$best2 = $an['processed'][1];
+		$ents   = Stardew_Tools\Data::get( 'entities' );
+		$golden = isset( $ents['animals']['golden-chicken'] ) ? $ents['animals']['golden-chicken'] : null;
 		?>
-	<p class="answer__lead"><strong>Short answer:</strong> the Pig earns the most by far: about <?php echo esc_html( $g( $pig['gold_per_day'] ) ); ?> a day in Truffles on days it can go outside (not in Winter or rain), and more as Truffle Oil. Among animals that work every day, <?php echo esc_html( $best2['name'] ); ?> is best when you process the products with Artisan (<?php echo esc_html( $g( $best2['gold_per_day'] ) ); ?> a day), while a Cow earns <?php echo esc_html( $g( $cow['gold_per_day'] ) ); ?> a day selling milk and pays for itself fastest. All at full hearts and mood, without professions unless stated.</p>
+	<p class="answer__lead"><strong>Short answer:</strong> the Pig earns the most by far: about <?php echo esc_html( $g( $pig['gold_per_day'] ) ); ?> a day in Truffles on days it can go outside (not in Winter or rain), and more as Truffle Oil. Among the other animals you can buy from Marnie, the <?php echo esc_html( $best2['name'] ); ?> is best when you process the products with Artisan (<?php echo esc_html( $g( $best2['gold_per_day'] ) ); ?> a day), while a Cow earns <?php echo esc_html( $g( $cow['gold_per_day'] ) ); ?> a day selling milk and pays for itself fastest.<?php if ( $golden ) : ?> A Golden Chicken, which Marnie does not sell, earns more than any of them except the Pig (<?php echo esc_html( $g( $golden['full']['raw'] ) ); ?> a day), but its egg only becomes available at 100% Perfection.<?php endif; ?> All at full hearts and mood, without professions unless stated.</p>
 	<?php endif; ?>
 	<p>Pick an animal and your farm's situation to see what it makes per day.</p>
 </div>
@@ -82,6 +84,7 @@ $find = function ( $list, $id ) {
 			stardew_tools_checkbox( 'coopmaster', 'Coopmaster' );
 			stardew_tools_checkbox( 'shepherd', 'Shepherd' );
 			?>
+			<p class="field__hint" data-profession-note hidden>One player cannot have all of these: Rancher leads to Coopmaster or Shepherd, and Tiller leads to Artisan. The result still counts them, for farms with more than one player or with mods.</p>
 		</div>
 	</fieldset>
 	<?php stardew_tools_form_actions(); ?>

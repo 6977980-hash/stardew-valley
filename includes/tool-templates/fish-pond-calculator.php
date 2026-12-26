@@ -34,8 +34,21 @@ $g = function ( $n ) {
 			$build['materials']
 		);
 		$last = array_pop( $mats );
+		// Fish whose pond does not start at the usual size, e.g. "1 (Angler, Blobfish) or 10 (Coral)".
+		$by_start = array();
+		foreach ( $pond['fish'] as $f ) {
+			if ( 'legendary' !== $f['kind'] && $f['initial_capacity'] !== $pond['rules']['population']['default_initial_capacity'] ) {
+				$by_start[ $f['initial_capacity'] ][] = $f['name'];
+			}
+		}
+		ksort( $by_start );
+		$starts = array();
+		foreach ( $by_start as $n => $names ) {
+			$starts[] = $n . ' (' . implode( ', ', $names ) . ')';
+		}
+		$starts = implode( ' or ', $starts );
 		?>
-	<p id="fish-pond-cost"><strong>Fish Pond cost:</strong> <?php echo esc_html( $build['builder'] ); ?> builds a Fish Pond for <strong><?php echo esc_html( $g( $build['cost'] ) ); ?></strong> plus <?php echo esc_html( implode( ', ', $mats ) . ' and ' . $last ); ?>. It takes <?php echo (int) $build['build_days']; ?> days to build and covers <?php echo (int) $build['size']['width']; ?>x<?php echo (int) $build['size']['height']; ?> tiles. Stone comes from breaking rocks on your farm and in the Mines. Seaweed and Green Algae are both caught while fishing: Seaweed in the ocean, Green Algae in rivers and lakes. Each pond holds one kind of fish and starts with room for <?php echo (int) $pond['rules']['population']['default_initial_capacity']; ?>; quests raise that to <?php echo (int) $pond['rules']['population']['max_capacity']; ?>.</p>
+	<p id="fish-pond-cost"><strong>Fish Pond cost:</strong> <?php echo esc_html( $build['builder'] ); ?> builds a Fish Pond for <strong><?php echo esc_html( $g( $build['cost'] ) ); ?></strong> plus <?php echo esc_html( implode( ', ', $mats ) . ' and ' . $last ); ?>. It takes <?php echo (int) $build['build_days']; ?> days to build and covers <?php echo (int) $build['size']['width']; ?>x<?php echo (int) $build['size']['height']; ?> tiles. Stone comes from breaking rocks on your farm and in the Mines. Seaweed and Green Algae are both caught while fishing: Seaweed in the ocean, Green Algae in rivers and lakes. Each pond holds one kind of fish. Most start with room for <?php echo (int) $pond['rules']['population']['default_initial_capacity']; ?>, but some start with <?php echo esc_html( $starts ); ?>. Quests raise the limit to <?php echo (int) $pond['rules']['population']['max_capacity']; ?>, except for legendary fish, which stay at 1.</p>
 	<?php endif; ?>
 	<p>Pick a fish and how many live in the pond to see what it produces each day.</p>
 </div>
@@ -46,7 +59,7 @@ $g = function ( $n ) {
 		<div class="field-grid">
 			<?php
 			stardew_tools_select( 'fish', 'Fish', $fish, 'sturgeon' );
-			stardew_tools_number( 'pop', 'Fish in the pond', 10, 1, 10, 'Ponds start at 3 fish; quests raise the limit to 10.' );
+			stardew_tools_number( 'pop', 'Fish in the pond', 10, 1, 10, 'Most ponds start at 3 fish; quests raise the limit to 10. The result shows where your fish starts.' );
 			stardew_tools_number( 'days', 'Days', 28, 1, 336 );
 			stardew_tools_select(
 				'roe',
