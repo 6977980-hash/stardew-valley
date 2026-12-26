@@ -41,7 +41,7 @@ class Tools {
 				'title'       => 'Stardew Valley Crop Profit Calculator',
 				'short'       => 'Crop Profit Calculator',
 				'question'    => 'Which crop earns the most?',
-				'blurb'       => 'Profit for every crop from today until the season ends, with your fertilizer, professions and sell method.',
+				'blurb'       => 'Profit for every crop from today until it dies, with your fertilizer, professions and sell method.',
 				'description' => self::answer_desc( 'crop-profit-calculator', 'Free Stardew Valley crop profit calculator for 1.6: pick your season and day, fertilizer and professions, and see profit per tile with the math shown.' ),
 				'icon'        => 'sprout',
 				'script'      => 'crop-profit',
@@ -414,11 +414,12 @@ class Tools {
 		$answers = Data::get( 'answers' );
 		$version = Config::get( 'game_version' );
 		$checked = self::checked( $tool );
+		$updated = Release::updated_on( get_the_ID(), $checked );
 		ob_start();
 		echo '<div class="tool" data-tool="' . esc_attr( $tool_id ) . '">';
-		if ( $checked ) {
+		if ( $updated ) {
 			?>
-		<p class="guide-byline"><span>Updated <time datetime="<?php echo esc_attr( $checked ); ?>"><?php echo esc_html( gmdate( 'F j, Y', strtotime( $checked ) ) ); ?></time></span> <span class="badge badge--ok">Verified for Stardew Valley <?php echo esc_html( $version ); ?></span></p>
+		<p class="guide-byline"><span>Updated <time datetime="<?php echo esc_attr( $updated ); ?>"><?php echo esc_html( gmdate( 'F j, Y', strtotime( $updated ) ) ); ?></time></span> <span class="badge badge--ok">Verified for Stardew Valley <?php echo esc_html( $version ); ?></span></p>
 			<?php
 		}
 		ob_start();
@@ -983,7 +984,7 @@ class Tools {
 		}
 		$def      = self::definitions()[ $id ];
 		$url      = get_permalink( get_queried_object_id() );
-		$modified = self::checked( $def );
+		$modified = Release::updated_on( get_queried_object_id(), self::checked( $def ) );
 		if ( isset( $def['season'] ) ) {
 			// Ranked guide pages are articles; the table on them is the content.
 			$graph[] = array(
@@ -994,7 +995,7 @@ class Tools {
 				'mainEntityOfPage' => $url,
 				'image'            => Entities::og_file( 'tool-' . $id ) ? Entities::og_file( 'tool-' . $id ) : Config::asset( Config::get( 'og_image' ) ),
 				'datePublished'    => get_the_date( 'Y-m-d', get_queried_object_id() ),
-				'dateModified'     => Data::modified( get_the_date( 'Y-m-d', get_queried_object_id() ) ),
+				'dateModified'     => $modified,
 				'author'           => Seo::author(),
 				'publisher'        => array( '@id' => home_url( '/' ) . '#organization' ),
 				'about'            => array(

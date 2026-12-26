@@ -78,6 +78,24 @@ test('new farm: the mix makes about 3,187g (solved separately for the December a
   assert.ok(mix.total > one.total * 1.1, `${mix.total} against ${one.total}`);
 });
 
+// Best possible totals from a separate solver (scipy MILP, whole tiles, its own quality and seed
+// rules), worked out for the December 2026 regression audit. The plan may fall a little short.
+const solved = [
+  [{ season: 'spring', today: 1, tiles: 15, budget: 500, farmYear: 1, farmingLevel: 13, tiller: true, freeSeeds: { crop: 'parsnip', qty: 15 } }, 4922.77],
+  [{ season: 'spring', today: 1, tiles: 15, budget: 0, farmYear: 1, freeSeeds: { crop: 'parsnip', qty: 15 } }, 3045.67],
+  [{ season: 'spring', today: 1, tiles: 1, budget: 20, farmYear: 1 }, 183.04],
+  [{ season: 'spring', today: 1, tiles: 1000, budget: 1000000, farmYear: 2 }, 244378],
+  [{ season: 'summer', today: 21, tiles: 15, budget: 200, farmYear: 1 }, 284.64],
+  [{ season: 'fall', today: 12, tiles: 30, budget: 700, farmYear: 1 }, 4925.58],
+];
+for (const [s, best] of solved) {
+  test(`mixed plan against the solved best: ${s.season} ${s.today}, ${s.tiles} tiles, ${s.budget}g`, () => {
+    const { total } = mixedPlan(crops, data, s);
+    assert.ok(total <= best + 0.01, `${total} is more than any plan can make (${best})`);
+    assert.ok(total >= best * 0.92, `${total} is far from the best ${best}`);
+  });
+}
+
 const situations = [
   { season: 'spring', today: 1, tiles: 60, budget: 500, farmYear: 1, freeSeeds: { crop: 'parsnip', qty: 15 } },
   { season: 'summer', today: 1, tiles: 100, budget: 2000, farmYear: 1 },

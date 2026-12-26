@@ -515,7 +515,7 @@ class Guides {
 		$g        = isset( $answers['guides'] ) ? $answers['guides'] : array();
 		$version  = Config::get( 'game_version' );
 		$sets     = isset( $guide['data'] ) ? $guide['data'] : array( 'crops' );
-		$checked  = Data::modified( $guide['published'], $sets, isset( $guide['updated'] ) ? $guide['updated'] : '' );
+		$checked  = Release::updated_on( get_the_ID(), Data::modified( $guide['published'], $sets, isset( $guide['updated'] ) ? $guide['updated'] : '' ) );
 		$data_checked = Data::checked( $sets );
 		$tool_url = function ( $id ) {
 			return Tools::url( $id );
@@ -673,7 +673,7 @@ class Guides {
 				'mainEntityOfPage' => $url,
 				'image'            => self::og_image( '' ) ? self::og_image( '' ) : Config::asset( Config::get( 'og_image' ) ),
 				'datePublished'    => $def['published'],
-				'dateModified'     => Data::modified( $def['published'], isset( $def['data'] ) ? $def['data'] : array( 'crops' ), isset( $def['updated'] ) ? $def['updated'] : '' ),
+				'dateModified'     => Release::updated_on( get_queried_object_id(), Data::modified( $def['published'], isset( $def['data'] ) ? $def['data'] : array( 'crops' ), isset( $def['updated'] ) ? $def['updated'] : '' ) ),
 				'author'           => Seo::author(),
 				'publisher'        => array( '@id' => home_url( '/' ) . '#organization' ),
 				'about'            => array(
@@ -709,7 +709,7 @@ class Guides {
 			'description' => $def['description'],
 			'url'          => $url,
 			'inLanguage'   => 'en',
-			'dateModified' => Data::modified( '2026-10-09', array( 'crops' ), self::HUBS_UPDATED ),
+			'dateModified' => Release::updated_on( get_queried_object_id(), Data::modified( '2026-10-09', array( 'crops' ), self::HUBS_UPDATED ) ),
 			'mainEntity'   => array(
 				'@type'           => 'ItemList',
 				'itemListElement' => $list,

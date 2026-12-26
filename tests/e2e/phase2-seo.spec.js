@@ -28,7 +28,8 @@ test.describe('phase 2 technical SEO @live', () => {
 
   test('Gift Finder shows the gifts data date', async ({ page }) => {
     await page.goto('/gift-finder/');
-    await expect(page.locator('.guide-byline time')).toHaveAttribute('datetime', '2026-10-09');
+    // The byline is the day the page changed; the data date has its own line.
+    await expect(page.locator('.tool')).toContainText('Data last checked 2026-10-09');
   });
 
   test('Bundle Tracker links each room page', async ({ page }) => {

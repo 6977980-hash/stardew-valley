@@ -45,7 +45,7 @@ $best = isset( $answers['crop_profit'] ) ? $answers['crop_profit'] : array();
 				),
 				'spring'
 			);
-			stardew_tools_number( 'today', 'Today is day', 1, 1, 28, 'Plant today; crops count until the season ends.' );
+			stardew_tools_number( 'today', 'Today is day', 1, 1, 28, 'Plant today; each crop counts until it dies, so some run into the next season.' );
 			stardew_tools_select( 'level', 'Farming level', stardew_tools_level_options(), 0 );
 			stardew_tools_select( 'fertilizer', 'Fertilizer', stardew_tools_fertilizer_options(), '' );
 			stardew_tools_select(

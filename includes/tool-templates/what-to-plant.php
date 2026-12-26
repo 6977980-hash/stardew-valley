@@ -111,7 +111,7 @@ $g  = function ( $n ) {
 		<li><strong>Machines:</strong> kegs and jars you have free are filled with the harvest when that earns more than selling raw, from the first harvest until one shared end day: the last harvest of any crop in the list. When a crop in the list carries on into the next season, the machines of every crop are counted until then, so the comparison is fair. The result names that day.</li>
 		<li><strong>One crop:</strong> the pick and the list fill your tiles with one crop. Open "Can a mix of crops earn more?" under the pick for a planting calendar with several crops.</li>
 		<li><strong>Total:</strong> the crop with the most profit across all your planted tiles wins. The reasons compare it with the runner-up.</li>
-		<li><strong>Mixed plan:</strong> it looks at every crop on every day and finds the planting calendar that earns the most, with two checks each day: you never use more tiles than you have, and you never spend gold you do not have yet. Crops and planting days that add almost nothing are left out, so the plan stays easy to follow.</li>
+		<li><strong>Mixed plan:</strong> it compares every crop on every day and builds a strong planting calendar, with two checks each day: you never use more tiles than you have, and you never spend gold you do not have yet. Crops and planting days that add almost nothing are left out, so the plan stays easy to follow. It is usually within a few percent of the best possible plan, but it is not a guaranteed maximum, and it never digs up a regrowing crop early.</li>
 	</ul>
 	<h3>Assumptions</h3>
 	<ul>

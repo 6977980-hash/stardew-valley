@@ -32,7 +32,7 @@ test.describe('phase 4 tools UX @live', () => {
   test('What to Plant counts the free Parsnip Seeds and explains Potato vs Parsnip', async ({ page }) => {
     await page.goto('/what-to-plant/');
     await expect(page.locator('.answer__lead')).toContainText('takes over from');
-    await expect(page.locator('[data-pick]')).toContainText('Plant your 15 free Parsnip Seeds too');
+    await expect(page.locator('[data-pick]')).toContainText('Plant 5 of your 15 free Parsnip Seeds too');
     await page.fill('[name="tiles"]', '40');
     await page.locator('[name="tiles"]').blur();
     await expect(page.locator('[data-summary]')).toContainText('Plant Parsnip');
