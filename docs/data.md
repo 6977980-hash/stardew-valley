@@ -115,6 +115,13 @@ all-year fish and minimum Fishing levels for legendary fish are kept as separate
 come from `bundles.json`; prices are also compared with `fishponds.json`. Hours are game hours (6 = 6am,
 26 = 2am). The Fish Finder and its reference table use `assets/js/engine/fish.js`.
 
+## Honey (`honey.json`)
+
+`tools/data/import-honey.mjs` reads the wiki's Honey, Bee House and Mead pages. Each rule (4 nights, 5 tile
+range, no Winter, type decided on collection) keeps the sentence it came from. A flower's honey price must
+agree on the Honey page, the Bee House page and the formula 100 + 2 x the flower's base price from
+`crops.json`, or the import fails. The Honey Profit Calculator uses `assets/js/engine/honey.js`.
+
 ## Gift Chart (`answers.json` "gift_chart")
 
 `tools/build/gift-chart.mjs` builds the Gift Chart page from `gifts.json`, `crops.json`, `fish.json` and

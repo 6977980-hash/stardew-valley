@@ -178,6 +178,52 @@ if ( count( $picks ) > 1 ) :
 
 <?php stardew_tools_ad( 'below-result' ); ?>
 
+<?php
+// The last day each crop can be planted, soonest first, from the same data as the crop pages.
+$ent_crops = Stardew_Tools\Data::get( 'entities' );
+$deadlines = array();
+$order     = array( 'spring' => 0, 'summer' => 28, 'fall' => 56, 'winter' => 84 );
+foreach ( 'greenhouse' !== $season && $ent_crops ? $ent_crops['crops'] : array() as $cid => $c ) {
+	if ( ! empty( $c['deadline'] ) && in_array( $season, $c['seasons'], true ) ) {
+		$deadlines[ $cid ] = $c;
+	}
+}
+uasort(
+	$deadlines,
+	function ( $a, $b ) use ( $order ) {
+		$at = function ( $c ) use ( $order ) {
+			return $order[ $c['deadline']['dates'][0]['season'] ] + $c['deadline']['dates'][0]['day'];
+		};
+		return $at( $a ) === $at( $b ) ? strcmp( $a['name'], $b['name'] ) : $at( $a ) - $at( $b );
+	}
+);
+if ( $deadlines ) {
+	$date_t = function ( $d ) {
+		return $d ? ucfirst( $d['season'] ) . ' ' . (int) $d['day'] : '–';
+	};
+	$ref    = array();
+	foreach ( $deadlines as $cid => $c ) {
+		$c_url = Stardew_Tools\Entities::url( 'crops', $cid );
+		$ref[] = array(
+			array( 'html' => $c_url ? '<a href="' . esc_url( $c_url ) . '">' . esc_html( $c['name'] ) . '</a>' : esc_html( $c['name'] ) ),
+			$date_t( $c['deadline']['dates'][0] ),
+			$date_t( $c['deadline']['dates'][1] ),
+			$date_t( $c['deadline']['dates'][2] ),
+			$date_t( $c['deadline']['paying'] ),
+		);
+	}
+	stardew_tools_reference_table(
+		'last-day-to-plant',
+		'Last day to plant each ' . $label . ' crop',
+		'Plant on or before this day and you still get one harvest before the crop dies. "To make a profit" is the last day a tile earns back its seed (farming level 0, no fertilizer, sold raw); a dash means no shop sells the seeds every day.',
+		'Last planting day for ' . $label . ' crops, soonest first',
+		array( 'Crop', 'No fertilizer', 'Speed-Gro', 'Deluxe Speed-Gro', 'To make a profit' ),
+		$ref,
+		'A date in a later season means the crop keeps growing into that season.'
+	);
+}
+?>
+
 <section class="tool-explain">
 	<h2>How this list is made</h2>
 	<ul>

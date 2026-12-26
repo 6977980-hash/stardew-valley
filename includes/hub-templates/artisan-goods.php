@@ -21,6 +21,7 @@ $g  = function ( $n ) {
 	<li>Keg or jar for a crop? <a href="<?php echo esc_url( Stardew_Tools\Tools::url( 'keg-vs-preserves-jar' ) ); ?>">Keg vs Preserves Jar</a>.</li>
 	<li>How many machines to build? <a href="<?php echo esc_url( Stardew_Tools\Guides::guide_url( 'how-many-kegs-do-i-need' ) ); ?>">How Many Kegs Do I Need?</a></li>
 	<li>Which machines are worth their materials? The <a href="<?php echo esc_url( Stardew_Tools\Tools::url( 'crafting-calculator' ) ); ?>">Crafting Calculator</a> adds up the ore and wood.</li>
+	<li>Which flower for your Bee Houses? The <a href="<?php echo esc_url( Stardew_Tools\Tools::url( 'honey-profit-calculator' ) ); ?>">Honey Profit Calculator</a>.</li>
 </ol>
 <?php if ( ! empty( $kj['keg_per_item'] ) ) : ?>
 <h2>Which machine for which crop</h2>

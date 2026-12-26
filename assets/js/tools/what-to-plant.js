@@ -1,5 +1,6 @@
 // What to Plant Today: one recommendation, the reasons, a shopping list and the full ranking.
 import { rankCrops, reasons, planSteps } from '../engine/decision.js';
+import { mixedPlan, bestOneCrop } from '../engine/mix.js';
 import { loadData, bindTool, esc, gold, num, plural, stepsHtml } from './common.js';
 
 const data = loadData();
@@ -8,6 +9,8 @@ const tool = form.closest('.tool');
 const pick = tool.querySelector('[data-pick]');
 const out = tool.querySelector('[data-results]');
 const summary = tool.querySelector('[data-summary]');
+const mixBox = tool.querySelector('[data-mix]');
+const mixOut = tool.querySelector('[data-mix-out]');
 const SHOP = { pierre: "Pierre's", jojamart: 'JojaMart', oasis: 'the Oasis' };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // The seeds Mayor Lewis gives every new farm (data/year-one.json start_seeds).
@@ -54,6 +57,8 @@ function render(v) {
       fertNote = `Without ${fertName} your gold goes further: ${top.crop.name} on ${plural(top.tiles, 'tile')} makes about ${gold(top.total)}.`;
     }
   }
+  mixBox.hidden = greenhouse || !ranked.length;
+  askMix(mixBox.hidden ? null : situation);
   const when = greenhouse ? 'in the greenhouse' : `on ${cap(v.season)} ${situation.today}`;
   form.querySelector('[name="today"]').closest('.field').hidden = greenhouse;
   if (desertField) desertField.hidden = v.farmyear !== '1';
@@ -90,7 +95,7 @@ function render(v) {
   pick.innerHTML = `<article class="pick">
     <h3>Plant ${esc(best.crop.name)}</h3>
     <p class="big">${gold(best.total)} <span class="cell-sub">profit${greenhouse ? ' over a year' : ''} on ${plural(best.tiles, 'tile')}</span></p>
-    <p class="cell-sub">This is the best single crop. A mix of crops is not compared.</p>
+    <p class="cell-sub">This is the best single crop.</p>
     ${fertNote ? `<p class="notice">${esc(fertNote)}</p>` : ''}
     ${best.fertilizer && best.fertilizer.notForSale ? `<p class="notice">${esc(fertWait(best.fertilizer.name, situation))} This plan uses the ones you already have and does not count their cost.</p>` : ''}
     ${best.limitedByBudget ? `<p class="notice">Your gold covers ${num(best.tiles)} of ${num(situation.tiles)} tiles.</p>` : ''}
@@ -113,6 +118,48 @@ function render(v) {
         <td class="num col-hide-sm">${gold(o.perTile)}</td><td class="num col-hide-sm">${o.r.harvestDays.length}</td></tr>`
       )
       .join('')}</tbody></table>`;
+}
+
+// The mixed plan takes longer than the ranking, so it is worked out only while its box is open.
+let mixFor = null;
+let mixTimer = 0;
+function askMix(situation) {
+  mixFor = situation;
+  clearTimeout(mixTimer);
+  if (!situation || !mixBox.open) return;
+  mixOut.innerHTML = '<p class="cell-sub">Working it out…</p>';
+  mixTimer = setTimeout(() => {
+    mixOut.innerHTML = mixHtml(situation);
+  }, 30);
+}
+mixBox.addEventListener('toggle', () => askMix(mixFor));
+
+function mixHtml(s) {
+  const mix = mixedPlan(data.crops, data, s);
+  const one = bestOneCrop(data.crops, data, s);
+  if (!mix || !one || mix.total <= 0) return '<p>Nothing you plant now earns back its seeds by day 28 when sold raw, so there is no mix to show.</p>';
+  const end = `${cap(s.season)} 28`;
+  const single = one.crops[0].name;
+  const rule = `Both numbers fill more tiles as sales come in, only spend gold you already have, sell raw and stop at ${end}, so they can differ from the pick above, which keeps the tiles you can afford today.`;
+  const machines = s.kegs || s.jars ? ' Your Kegs and Jars are not counted here.' : '';
+  if (mix.crops.length < 2 || mix.total < one.total * 1.005) {
+    return `<p><strong>No, not here.</strong> A mix makes no more than ${esc(single)} alone: about ${gold(one.total)} by ${end}.</p><p class="cell-sub">${rule}${machines}</p>`;
+  }
+  const names = mix.crops.map((c) => c.name);
+  const plant = (t) =>
+    t.planted
+      .slice()
+      .sort((a, b) => b.tiles - a.tiles)
+      .map((d) => `${num(d.tiles)} ${esc(d.p.crop.name)}${d.p.free ? ' (free seeds)' : ''}`)
+      .join(', ') + (t.fertilized ? `<span class="cell-sub">${num(t.fertilized)} fertilizer</span>` : '');
+  return `<p><strong>Yes: about ${gold(mix.total)}</strong> by ${end} with ${esc(names.slice(0, -1).join(', '))} and ${esc(names[names.length - 1])}. ${esc(single)} alone makes ${gold(one.total)}, so the mix adds ${gold(mix.total - one.total)}.</p>
+    <div class="table-wrap"><table class="results-table">
+    <caption>Planting calendar</caption>
+    <thead><tr><th scope="col">Day</th><th scope="col">Plant (tiles)</th><th scope="col" class="num col-hide-sm">Pay</th><th scope="col" class="num col-hide-sm">Sales</th>${s.budget === null ? '' : '<th scope="col" class="num">Gold after</th>'}</tr></thead>
+    <tbody>${mix.timeline
+      .map((t) => `<tr><th scope="row">${cap(s.season)} ${t.day}</th><td>${t.planted.length ? plant(t) : 'Harvest only'}</td><td class="num col-hide-sm">${t.cost ? gold(t.cost) : '–'}</td><td class="num col-hide-sm">${t.income ? gold(t.income) : '–'}</td>${s.budget === null ? '' : `<td class="num">${gold(t.gold)}</td>`}</tr>`)
+      .join('')}</tbody></table></div>
+    <p class="cell-sub">${rule}${machines} Harvest first on each of these days, sell, then plant. Sales are averages.</p>`;
 }
 
 /** When the free seeds are not the pick: what they add planted on tiles of their own. */

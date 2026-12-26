@@ -184,6 +184,44 @@ foreach ( $e['quality'] as $q ) {
 </div>
 
 <?php
+$dl = ! empty( $e['deadline'] ) ? $e['deadline'] : null;
+if ( $dl ) :
+	$date_t   = function ( $d ) {
+		return ucfirst( $d['season'] ) . ' ' . (int) $d['day'];
+	};
+	$dl_names = array(
+		''                 => 'No fertilizer',
+		'speed-gro'        => 'Speed-Gro',
+		'deluxe-speed-gro' => 'Deluxe Speed-Gro',
+		'hyper-speed-gro'  => 'Hyper Speed-Gro',
+	);
+	$dl_last  = $dl['dates'][0];
+	$dl_end   = ucfirst( end( $e['seasons'] ) );
+	?>
+<h2 id="last-day-to-plant">Last day to plant <?php echo esc_html( $e['name'] ); ?></h2>
+<p>Outdoors, the last day to plant <?php echo esc_html( $e['name'] ); ?> and still get a harvest is <strong><?php echo esc_html( $date_t( $dl_last ) ); ?></strong>. It takes <?php echo (int) $dl_last['growth']; ?> days to grow and dies after <?php echo esc_html( $dl_end ); ?> 28.
+	<?php
+	if ( $dl['paying'] && ( $dl['paying']['day'] !== $dl_last['day'] || $dl['paying']['season'] !== $dl_last['season'] ) ) {
+		echo 'That late you lose about ' . esc_html( $gold( -$dl['last_profit'] ) ) . ' a tile, because so few harvests do not pay for the seed. To make a profit, plant by <strong>' . esc_html( $date_t( $dl['paying'] ) ) . '</strong>.';
+	} elseif ( $dl['paying'] ) {
+		echo 'One tile planted that day still makes about ' . esc_html( $gold( $dl['paying_profit'] ) ) . ' after the seed (farming level 0, sold raw).';
+	}
+	?>
+	Miss a day of watering and the harvest moves back a day, so plant a little earlier if you can.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: scrolls sideways on small screens">
+<table class="results-table">
+	<caption>Last day to plant for one harvest</caption>
+	<thead><tr><th scope="col">Fertilizer</th><th scope="col">Days to grow</th><th scope="col">Last day</th></tr></thead>
+	<tbody>
+	<?php foreach ( $dl['dates'] as $d ) : ?>
+		<tr><th scope="row"><?php echo esc_html( $dl_names[ (string) $d['fertilizer'] ] ); ?></th><td><?php echo (int) $d['growth']; ?></td><td><?php echo esc_html( $date_t( $d ) ); ?></td></tr>
+	<?php endforeach; ?>
+	</tbody>
+</table>
+</div>
+<?php endif; ?>
+
+<?php
 $uses     = isset( $e['uses'] ) ? $e['uses'] : array();
 $q_names  = array(
 	'normal'  => '',
@@ -272,6 +310,18 @@ $gifts    = isset( $uses['gifts'] ) ? $uses['gifts'] : null;
 		}
 		?>
 		the <a href="<?php echo esc_url( $tool_url( 'gift-finder' ) ); ?>">Gift Finder</a> shows every villager.</li>
+	<?php endif; ?>
+	<?php
+	$honey_rows = array();
+	$answers    = Stardew_Tools\Data::get( 'answers' );
+	foreach ( isset( $answers['honey']['seasons'] ) ? $answers['honey']['seasons'] : array() as $h_rows ) {
+		foreach ( $h_rows as $h ) {
+			$honey_rows[ $h['name'] ] = $h;
+		}
+	}
+	if ( isset( $honey_rows[ $e['name'] ] ) ) :
+		?>
+	<li><strong>Honey:</strong> next to a Bee House it makes <?php echo esc_html( $e['name'] ); ?> Honey worth <?php echo esc_html( $gold( $honey_rows[ $e['name'] ]['price'] ) ); ?>, against <?php echo esc_html( $gold( $honey_rows['Wild Honey']['price'] ) ); ?> for Wild Honey. Compare flowers in the <a href="<?php echo esc_url( $tool_url( 'honey-profit-calculator' ) ); ?>">Honey Profit Calculator</a>.</li>
 	<?php endif; ?>
 	<li><strong>Machines:</strong>
 	<?php if ( $best_machine ) : ?>

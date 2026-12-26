@@ -115,6 +115,18 @@ class Tools {
 				'related'     => array( 'fish-pond-calculator', 'keg-vs-preserves-jar', 'what-to-plant' ),
 				'learn'       => array( 'most-profitable-animals', 'are-pigs-worth-it', 'coop-or-barn-first' ),
 			),
+			'honey-profit-calculator'    => array(
+				'title'       => 'Stardew Valley Honey Calculator: Best Flower for Bees',
+				'short'       => 'Honey Profit Calculator',
+				'question'    => 'Which flower for my Bee Houses?',
+				'blurb'       => 'The best flower for honey in each season, when to collect, and whether to sell honey or make Mead.',
+				'description' => self::answer_desc( 'honey-profit-calculator', 'Stardew Valley honey calculator (1.6): the best flower for your Bee Houses in each season, when to collect, and honey against Mead.' ),
+				'icon'        => 'jar',
+				'script'      => 'honey',
+				'data'        => array( 'crops', 'honey' ),
+				'related'     => array( 'keg-vs-preserves-jar', 'crafting-calculator', 'crop-profit-calculator' ),
+				'learn'       => array( 'how-many-kegs-do-i-need', 'crops', 'hub:artisan-goods' ),
+			),
 			'xp-calculator'              => array(
 				'title'       => 'Stardew Valley XP Calculator (Farming, Fishing)',
 				'short'       => 'XP Calculator',
@@ -227,6 +239,9 @@ class Tools {
 				}
 			} elseif ( 'animal-profit-calculator' === $id && ! empty( $a['animals']['raw'] ) ) {
 				$d = sprintf( 'Best farm animal: the %1$s, about %2$s a day at five hearts. Gold per day for every animal by hearts, raw or as artisan goods, with payback.', $a['animals']['raw'][0]['name'], $g( $a['animals']['raw'][0]['gold_per_day'] ) );
+			} elseif ( 'honey-profit-calculator' === $id && ! empty( $a['honey']['seasons'] ) ) {
+				$h = $a['honey']['seasons'];
+				$d = sprintf( 'Best flower for honey: %1$s in fall (%2$s each), %3$s in summer (%4$s), %5$s in spring (%6$s). When to collect, and honey vs Mead.', $h['fall'][0]['name'], $g( $h['fall'][0]['price'] ), $h['summer'][0]['name'], $g( $h['summer'][0]['price'] ), $h['spring'][0]['name'], $g( $h['spring'][0]['price'] ) );
 			} elseif ( 'xp-calculator' === $id && ! empty( $a['xp']['level_10'] ) ) {
 				$d = sprintf( 'Level 10 takes %1$s XP. See the XP for every Farming and Fishing level, how many harvests or fish you need, and the fastest crops (1.6).', number_format( $a['xp']['level_10'] ) );
 			} elseif ( preg_match( '/^best-(spring|summer|fall|greenhouse)-crops$/', $id, $m ) && ! empty( $a['best_crops'][ $m[1] ] ) ) {
@@ -334,7 +349,7 @@ class Tools {
 	public static function categories() {
 		return array(
 			'Decision tools' => array( 'what-to-plant', 'keg-vs-preserves-jar', 'ancient-fruit-vs-starfruit', 'greenhouse-planner' ),
-			'Calculators'    => array( 'crop-profit-calculator', 'fish-pond-calculator', 'animal-profit-calculator', 'crafting-calculator', 'xp-calculator' ),
+			'Calculators'    => array( 'crop-profit-calculator', 'fish-pond-calculator', 'animal-profit-calculator', 'honey-profit-calculator', 'crafting-calculator', 'xp-calculator' ),
 			'Best crops'     => array( 'best-spring-crops', 'best-summer-crops', 'best-fall-crops', 'best-greenhouse-crops' ),
 			'Finders'        => array( 'gift-finder', 'fish-finder' ),
 			'Trackers'       => array( 'bundle-tracker' ),
@@ -539,6 +554,8 @@ class Tools {
 				$data[ $set ] = self::slim_skills();
 			} elseif ( 'fishponds' === $set ) {
 				$data[ $set ] = self::slim_fishponds();
+			} elseif ( 'honey' === $set ) {
+				$data[ $set ] = self::slim_honey();
 			} elseif ( 'crafting' === $set ) {
 				$data[ $set ] = self::slim_crafting();
 			} elseif ( 'gifts' === $set ) {
@@ -676,6 +693,28 @@ class Tools {
 			'quality'      => array_intersect_key( $d['quality'], array_flip( array( 'friendship_divisor', 'mood_divisor', 'profession_bonus', 'iridium_min_score' ) ) ),
 			'deluxe_rules' => array( 'rules' => $d['deluxe_rules']['rules'] ),
 			'feeding'      => array( 'hay' => $d['feeding']['hay'] ),
+		);
+	}
+
+	/** Honey rules and prices without the wiki quotes. */
+	public static function slim_honey() {
+		$d = Data::get( 'honey' );
+		if ( ! $d ) {
+			return null;
+		}
+		return array(
+			'rules'   => array_map(
+				function ( $r ) {
+					return array( 'value' => $r['value'] );
+				},
+				$d['rules']
+			),
+			'flowers' => array_map(
+				function ( $f ) {
+					return array_intersect_key( $f, array_flip( array( 'crop', 'name', 'honey_price' ) ) );
+				},
+				$d['flowers']
+			),
 		);
 	}
 

@@ -8,6 +8,36 @@ import { allocate } from './machines.js';
 const SHOPS = ['pierre', 'jojamart', 'oasis'];
 
 /**
+ * What the player can buy today: every crop that can be planted, with its cheapest open shop, and
+ * the fertilizer's price. Shared by the ranking and the mixed plan so both sell the same seeds.
+ * @returns { offers: [{ crop, seed: { source, price } }], fertilizerPrice, fertilizerNotForSale }
+ */
+export function shopOffers(crops, data, s) {
+  const greenhouse = s.season === 'greenhouse';
+  const shopOnly = s.shopOnly !== false;
+  const fert = s.fertilizer ? data.fertilizers.fertilizers.find((f) => f.id === s.fertilizer) : null;
+  const notYet = new Set(s.farmYear === 1 && data.yearOne ? data.yearOne.pierre_year2_seeds.map((x) => x.crop) : []);
+  const oasisClosed = s.farmYear === 1 && !s.desert;
+  const open = (k, crop) => !(k === 'pierre' && notYet.has(crop.id)) && !(k === 'oasis' && oasisClosed);
+
+  const fertPrices = fert ? fertilizerPricesOn(fert, { greenhouse, today: s.today, season: s.season, farmYear: s.farmYear, oasisClosed }, data.yearOne) : {};
+  const fertilizerPrice = fert ? cheapestPrice(fertPrices) : 0;
+  const fertilizerNotForSale = !!fert && fertilizerPrice == null && cheapestPrice(fert.prices) != null;
+
+  const offers = [];
+  for (const crop of crops) {
+    const seasons = crop.seasons.map((x) => x.toLowerCase());
+    if (!greenhouse && (!seasons.includes(s.season) || crop.indoor_only)) continue;
+    const shop = SHOPS.filter((k) => crop.seed_prices[k] > 0 && open(k, crop)).sort((a, b) => crop.seed_prices[a] - crop.seed_prices[b])[0] || null;
+    if (shopOnly && !shop) continue;
+    const seed = shop ? { source: shop, price: crop.seed_prices[shop] } : seedPrice(crop);
+    if (!shop && seed.source && SHOPS.includes(seed.source) && !open(seed.source, crop)) continue;
+    offers.push({ crop, seed });
+  }
+  return { offers, fertilizerPrice, fertilizerNotForSale };
+}
+
+/**
  * @param crops     crop records
  * @param data      { fertilizers, machines, seasons }
  * @param s         situation: season ('spring'…'winter' | 'greenhouse'), today (1-28), tiles,
@@ -30,27 +60,13 @@ export function rankCrops(crops, data, s) {
   const horizon = greenhouse ? data.seasons.days_per_season * data.seasons.seasons.length : null;
   const lastDay = greenhouse ? horizon : data.seasons.days_per_season;
   const fert = s.fertilizer ? data.fertilizers.fertilizers.find((f) => f.id === s.fertilizer) : null;
-  const shopOnly = s.shopOnly !== false;
   const tilesWanted = Math.max(1, Math.floor(s.tiles || 1));
   const counts = { keg: Math.max(0, s.kegs || 0), 'preserves-jar': Math.max(0, s.jars || 0) };
   const hasMachines = counts.keg + counts['preserves-jar'] > 0;
-  const notYet = new Set(s.farmYear === 1 && data.yearOne ? data.yearOne.pierre_year2_seeds.map((x) => x.crop) : []);
-  const oasisClosed = s.farmYear === 1 && !s.desert;
-  const open = (k, crop) => !(k === 'pierre' && notYet.has(crop.id)) && !(k === 'oasis' && oasisClosed);
-
-  const fertPrices = fert ? fertilizerPricesOn(fert, { greenhouse, today, season: s.season, farmYear: s.farmYear, oasisClosed }, data.yearOne) : {};
-  const fertPrice = fert ? cheapestPrice(fertPrices) : 0;
-  const fertNotForSale = !!fert && fertPrice == null && cheapestPrice(fert.prices) != null;
+  const { offers, fertilizerPrice: fertPrice, fertilizerNotForSale: fertNotForSale } = shopOffers(crops, data, { ...s, today });
 
   const candidates = [];
-  for (const crop of crops) {
-    const seasons = crop.seasons.map((x) => x.toLowerCase());
-    if (!greenhouse && (!seasons.includes(s.season) || crop.indoor_only)) continue;
-    const shop = SHOPS.filter((k) => crop.seed_prices[k] > 0 && open(k, crop)).sort((a, b) => crop.seed_prices[a] - crop.seed_prices[b])[0] || null;
-    if (shopOnly && !shop) continue;
-    const seed = shop ? { source: shop, price: crop.seed_prices[shop] } : seedPrice(crop);
-    if (!shop && seed.source && SHOPS.includes(seed.source) && !open(seed.source, crop)) continue;
-
+  for (const { crop, seed } of offers) {
     const r = cropProfit(crop, data, {
       plantSeason: greenhouse ? 'spring' : s.season,
       plantDay: today,

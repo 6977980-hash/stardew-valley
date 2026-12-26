@@ -15,6 +15,7 @@ import { buildGuides } from './guides.mjs';
 import { buildEntities, buildCsv } from './entities.mjs';
 import { buildToolTables } from './tool-tables.mjs';
 import { buildGiftChart } from './gift-chart.mjs';
+import { rankHoney, honeyPrice, meadPrice } from '../../assets/js/engine/honey.js';
 import { fishXp, farmingXpPerDay, actionsFor } from '../../assets/js/engine/skills.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -173,10 +174,29 @@ export function buildAnswers(data) {
     };
   }
 
+  // Honey: every flower of each season for one Bee House placed on day 1.
+  let honey = null;
+  if (data.honey) {
+    const row = (x) => ({
+      id: x.crop ? x.crop.id : null,
+      name: x.crop ? x.crop.name : 'Wild Honey',
+      price: honeyPrice(data.honey, x.crop && x.crop.id),
+      artisan: honeyPrice(data.honey, x.crop && x.crop.id, { artisan: true }),
+      bloom: x.bloom,
+      days: x.days.map((d) => d.day),
+      honeys: x.days.length,
+      flower_honeys: x.days.filter((d) => d.flower).length,
+      seed: x.seedCost,
+      per_house: x.perHouse,
+      total: x.total,
+    });
+    honey = { mead: meadPrice(data.honey), mead_artisan: meadPrice(data.honey, { artisan: true }), seasons: Object.fromEntries(['spring', 'summer', 'fall'].map((s) => [s, rankHoney(data.honey, crops, s).map(row)])) };
+  }
+
   const guides = buildGuides(data, crops, data.crafting, gh);
   // The Year 1 guide explains why What to Plant Today (15 tiles) can pick another crop.
   if (guides.year_one) guides.year_one.tool_pick = { tiles: newFarm.tiles, best: decision.new_farm.best.name, crossover };
-  return { game_version: data.crops.game_version, crop_profit: seasons, keg_vs_jar: kegVsJar, af_vs_starfruit: afVsSf, greenhouse: { tiles, ...gh }, best_crops: bestCrops, best_crops_festival: bestCropsFestival, decision, fishpond, animals, guides, xp, tables: buildToolTables(data, crops), gift_chart: buildGiftChart(data, crops) };
+  return { game_version: data.crops.game_version, crop_profit: seasons, keg_vs_jar: kegVsJar, af_vs_starfruit: afVsSf, greenhouse: { tiles, ...gh }, best_crops: bestCrops, best_crops_festival: bestCropsFestival, decision, fishpond, animals, honey, guides, xp, tables: buildToolTables(data, crops), gift_chart: buildGiftChart(data, crops) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -184,6 +204,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   data.yearone = load('year-one.json');
   data.gingerisland = load('ginger-island.json');
   data.fish = load('fish.json');
+  data.honey = load('honey.json');
   data.yearOne = data.yearone;
   const entities = buildEntities(data, data.crops.crops.filter((c) => c.verification_status === 'cross-checked'));
   const outputs = {

@@ -115,9 +115,18 @@ light and dark mode via `prefers-color-scheme`, WCAG 2.1 AA. Reads brand values 
 | AdSense code | Adds the AdSense loader for site review |
 | Ad slots | Renders slots that have a slot ID; each reserves height and shows "Advertisement" |
 
-With slots off, nothing ad-related is printed. Slots never render on 404s or search results, and are
-placed only after content or results, never between inputs and buttons. EEA/UK consent uses
-Google's own CMP, configured in AdSense > Privacy & messaging.
+With slots off, nothing ad-related is printed. Slots never render on 404s, search results or
+/data/ (its downloads carry the wiki's non-commercial license), and are placed only after content or
+results, never between inputs and buttons.
+
+## Consent
+
+`includes/class-analytics.php` decides in the browser, because pages are cached for every country alike.
+A European time zone means Google Analytics waits for an answer (`assets/js/consent.js`, saved as
+`st:consent`); elsewhere it loads at once. Consent mode defaults to denied in the EEA, UK and Switzerland
+as a second check. When the AdSense code is on, our question steps aside for Google's own certified
+message: set it up in AdSense > Privacy & messaging > European regulations and tick consent mode for
+advertising and analytics, or Analytics stays off for those visitors.
 
 ## SEO identity defaults
 

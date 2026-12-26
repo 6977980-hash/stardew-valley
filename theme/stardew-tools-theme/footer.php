@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
 			?>
 		</nav>
 		<p class="site-footer__notice"><?php echo esc_html( st_theme_brand( 'disclaimer' ) ); ?></p>
-		<p class="site-footer__copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( st_theme_brand( 'brand_name', get_bloginfo( 'name' ) ) ); ?> · <a href="mailto:<?php echo esc_attr( st_theme_brand( 'contact_email' ) ); ?>"><?php echo esc_html( st_theme_brand( 'contact_email' ) ); ?></a></p>
+		<p class="site-footer__copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( st_theme_brand( 'brand_name', get_bloginfo( 'name' ) ) ); ?> · <a href="mailto:<?php echo esc_attr( st_theme_brand( 'contact_email' ) ); ?>"><?php echo esc_html( st_theme_brand( 'contact_email' ) ); ?></a><span data-consent-link hidden> · <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>#cookie-choice" data-consent-open>Cookie settings</a></span></p>
 	</div>
 </footer>
 <?php wp_footer(); ?>
