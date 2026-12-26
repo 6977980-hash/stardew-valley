@@ -87,6 +87,16 @@ $bad = Ads::sanitize(
 st_assert( '' === $bad['client'] && ! $bad['load_script'] && ! $bad['show_slots'], 'sanitize: bad client disables everything' );
 
 update_option( Ads::OPTION, $clean );
+ob_start();
+Stardew_Tools\Analytics::head();
+st_assert( false !== strpos( ob_get_clean(), '"cmp":true' ), 'with AdSense on, Google\'s certified message asks instead of ours' );
+$GLOBALS['wp_query']->is_page = true;
+$GLOBALS['wp_query']->queried_object = get_page_by_path( 'data' );
+$GLOBALS['wp_query']->queried_object_id = $GLOBALS['wp_query']->queried_object ? $GLOBALS['wp_query']->queried_object->ID : 0;
+st_assert( is_page( 'data' ) && ! Ads::allowed_here(), 'no ads on /data/' );
+$GLOBALS['wp_query']->is_page = false;
+$GLOBALS['wp_query']->queried_object = null;
+$GLOBALS['wp_query']->queried_object_id = 0;
 $html = Ads::render( 'below-content' );
 st_assert( false !== strpos( $html, 'data-ad-slot="1234567890"' ) && false !== strpos( $html, 'Advertisement' ), 'enabled: slot renders with label' );
 st_assert( '' === Ads::render( 'home-mid' ), 'enabled: slot without an ID renders nothing' );
@@ -148,7 +158,8 @@ st_assert( ! isset( apply_filters( 'wp_headers', array( 'X-Pingback' => 'x' ) )[
 ob_start();
 Stardew_Tools\Analytics::head();
 $ga = ob_get_clean();
-st_assert( 1 === has_action( 'wp_head', array( 'Stardew_Tools\Analytics', 'head' ) ) && false !== strpos( $ga, 'googletagmanager.com/gtag/js?id=G-ZYXVVT76GG' ) && false !== strpos( $ga, "gtag('config','G-ZYXVVT76GG')" ), 'GA4 tag printed first in the head for visitors' );
+st_assert( 1 === has_action( 'wp_head', array( 'Stardew_Tools\Analytics', 'head' ) ) && false !== strpos( $ga, 'googletagmanager.com/gtag/js?id=' ) && false !== strpos( $ga, '"id":"G-ZYXVVT76GG"' ), 'GA4 tag printed first in the head for visitors' );
+st_assert( false === strpos( $ga, '<script async' ) && strpos( $ga, "'consent','default'" ) < strpos( $ga, "'config'" ) && false !== strpos( $ga, '"cmp":false' ), 'Google is only loaded by the consent rule, with denied as the default in Europe' );
 $admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
 wp_set_current_user( (int) $admins[0] );
 ob_start();
@@ -397,7 +408,7 @@ foreach ( array( 'crops-and-farming', 'artisan-goods', 'animals', 'fishing', 'gr
 }
 
 echo "Phase 6 content: tables, villagers, bundles, share images, llms.txt\n";
-foreach ( array( 'crop-profit-calculator', 'what-to-plant', 'keg-vs-preserves-jar', 'ancient-fruit-vs-starfruit', 'greenhouse-planner', 'fish-pond-calculator', 'animal-profit-calculator', 'xp-calculator', 'gift-finder', 'bundle-tracker', 'crafting-calculator' ) as $tid ) {
+foreach ( array( 'crop-profit-calculator', 'what-to-plant', 'keg-vs-preserves-jar', 'ancient-fruit-vs-starfruit', 'greenhouse-planner', 'fish-pond-calculator', 'animal-profit-calculator', 'honey-profit-calculator', 'xp-calculator', 'gift-finder', 'bundle-tracker', 'crafting-calculator' ) as $tid ) {
 	$tool_html = do_shortcode( '[stardew_tool id="' . $tid . '"]' );
 	st_assert( false !== strpos( $tool_html, 'tool-reference' ) && substr_count( $tool_html, '<tr' ) >= 3, "tool $tid sends a filled reference table in the HTML" );
 }
@@ -571,6 +582,9 @@ wp_update_post( array( 'ID' => $pp_id, 'post_content' => wp_slash( '<p>If we add
 Stardew_Tools\Pages::install();
 $pp_new = get_post( $pp_id )->post_content;
 st_assert( false !== strpos( $pp_new, 'Google Analytics 4' ) && false === strpos( $pp_new, 'it will be named here' ), 'A deploy replaces the first privacy policy with the one that names Google Analytics' );
+wp_update_post( array( 'ID' => $pp_id, 'post_content' => wp_slash( '<p>We use Google Analytics 4, a service of Google, to understand which pages and tools are used and to improve them. It loads on every page.</p>' ) ) );
+Stardew_Tools\Pages::install();
+st_assert( false !== strpos( get_post( $pp_id )->post_content, 'data-consent-open' ), 'A deploy replaces the policy that says Analytics loads on every page' );
 wp_update_post( array( 'ID' => $pp_id, 'post_content' => '<p>My own policy.</p>' ) );
 Stardew_Tools\Pages::install();
 st_assert( '<p>My own policy.</p>' === get_post( $pp_id )->post_content, 'A rewritten privacy policy is left alone' );

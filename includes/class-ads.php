@@ -70,9 +70,12 @@ class Ads {
 		return $out;
 	}
 
-	/** Whether ads may appear on the current request (never on 404s or search results). */
+	/**
+	 * Whether ads may appear on the current request: never on 404s or search results, and never on
+	 * /data/, whose downloads carry the wiki's non-commercial license (CC BY-NC-SA 3.0).
+	 */
 	public static function allowed_here() {
-		if ( is_admin() || is_feed() || is_404() || is_search() ) {
+		if ( is_admin() || is_feed() || is_404() || is_search() || is_page( 'data' ) ) {
 			return false;
 		}
 		return (bool) apply_filters( 'stardew_tools_ads_allowed', true );
