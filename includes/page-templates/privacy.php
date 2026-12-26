@@ -25,8 +25,8 @@ defined( 'ABSPATH' ) || exit;
 <h2 id="cookie-choice">Analytics</h2>
 <p>We use Google Analytics 4, a service of Google, to understand which pages and tools are used and to improve them.</p>
 <ul>
-<li><strong>What it records:</strong> the pages you open, including any tool settings in the page address, how far you scroll, words you type in the site search, when you start to fill in a tool's form, your browser and device type, and your approximate location.</li>
-<li><strong>Consent:</strong> if your browser's time zone is in Europe or the United Kingdom, we ask first. Until you accept, Google Analytics does not load and sets no cookies. In other places it loads with the page.</li>
+<li><strong>What it records:</strong> the pages you open, including any tool settings in the page address, how far you scroll, words you type in the site search, when you start to fill in a tool's form, files you download, links you follow to other sites, your browser and device type, and your approximate location.</li>
+<li><strong>Consent:</strong> if your browser's time zone is in Europe or the United Kingdom, we ask first. Until you accept, Google Analytics does not load and sets no cookies. Everywhere else it loads with the page. If your browser's time zone is not European but Google sees a European address, Google Analytics still receives the visit, without setting cookies, until you accept.</li>
 <li><strong>Cookies:</strong> it sets cookies whose names start with <code>_ga</code>, which tell visitors apart and can last up to two years.</li>
 <li><strong>What we do not send:</strong> we never send your name or email address to Google Analytics.</li>
 <li><strong>Your choice:</strong> you can <a href="#cookie-choice" data-consent-open>accept or reject analytics cookies here</a> at any time, wherever you live. We save your answer in your browser's local storage. You can also block or delete these cookies in your browser, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener">Google Analytics opt-out add-on</a>. Every tool works without them.</li>

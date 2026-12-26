@@ -4,6 +4,13 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <p>Notable changes to <?php echo esc_html( $brand ); ?>, newest first.</p>
 
+<h2>December 26, 2026: clearer wording</h2>
+<ul>
+<li><a href="<?php echo esc_url( home_url( '/what-to-plant/' ) ); ?>">What to Plant</a> says how many free seeds to plant now and how many to keep, and explains that the mixed plan is a strong plan rather than a guaranteed maximum. Profit numbers are unchanged.</li>
+<li>Every page shows the day it last changed. The day its data was checked is listed separately.</li>
+<li>The <a href="<?php echo esc_url( home_url( '/farm-animals/golden-chicken/' ) ); ?>">Golden Chicken</a> page explains how to get the egg, and the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a> lists more of what Google Analytics records.</li>
+</ul>
+
 <h2>December 26, 2026: honey, last planting days and mixed crops</h2>
 <ul>
 <li>New tool: the <a href="<?php echo esc_url( home_url( '/honey-profit-calculator/' ) ); ?>">Honey Profit Calculator</a> finds the best flower for your Bee Houses and the days to collect.</li>

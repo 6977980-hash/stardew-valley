@@ -220,15 +220,16 @@ class Pages {
 
 	/**
 	 * Legal pages keep their text and date on a deploy. The one exception: a privacy policy that
-	 * still has a sentence the site has outgrown (the promise to name an analytics service, or that
-	 * it loads on every page before visitors in Europe were asked) is replaced by the current text.
+	 * still has a sentence the site has outgrown (the promise to name an analytics service, that it
+	 * loads on every page before visitors in Europe were asked, or that nothing is sent elsewhere
+	 * without cookies) is replaced by the current text.
 	 * Once replaced (or rewritten by the owner) the sentence is gone and this does nothing.
 	 *
 	 * @param \WP_Post $post    The privacy policy page.
 	 * @param string   $content The current text, with today's date.
 	 */
 	public static function name_analytics( $post, $content ) {
-		$old = array( 'If we add an analytics service, it will be named here.', 'to improve them. It loads on every page.' );
+		$old = array( 'If we add an analytics service, it will be named here.', 'to improve them. It loads on every page.', 'In other places it loads with the page.' );
 		if ( str_replace( $old, '', $post->post_content ) !== $post->post_content ) {
 			wp_update_post( array( 'ID' => $post->ID, 'post_content' => wp_slash( $content ) ) );
 		}

@@ -68,6 +68,10 @@ $how_url  = $ent_url( 'animals', '' ) ? $ent_url( 'animals', '' ) . '#how-we-cou
 	<?php endif; ?>
 	<?php else : ?>
 	<p class="answer__lead"><strong>Short answer:</strong> the <?php echo esc_html( $e['name'] ); ?> is not sold in any shop: you hatch it from an egg<?php echo $bld ? ' in a ' . esc_html( $bld['name'] ) . ' (' . esc_html( $gold( $bld['total']['gold'] ) ) . ' to build from an empty plot)' : ''; ?>. At five hearts it earns about <?php echo esc_html( $gold( $full['raw'] ) ); ?> a day selling its products raw.</p>
+	<?php $egg = ! empty( $e['acquisition']['egg']['price'] ) ? $e['acquisition']['egg'] : null; ?>
+	<?php if ( $egg ) : ?>
+	<p>How to get the egg: <?php echo ! empty( $egg['requirement'] ) ? 'reach 100% Perfection first; after that you can' : 'you can'; ?> buy it <?php echo esc_html( ( 'marnie' === $egg['shop'] ? "at Marnie's Ranch" : 'from ' . ucfirst( $egg['shop'] ) ) . ' for ' . $gold( $egg['price'] ) ); ?>.</p>
+	<?php endif; ?>
 	<?php endif; ?>
 </div>
 

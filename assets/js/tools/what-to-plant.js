@@ -172,7 +172,14 @@ function extraFree(best, situation) {
   const own = rankCrops(data.crops, data, { ...situation, tiles, budget: 0, fertilizer: null, kegs: 0, jars: 0 }).find((o) => o.crop.id === free.crop && !o.unaffordable);
   if (!own) return '';
   const where = room > 0 ? `on the ${plural(tiles, 'tile')} this leaves empty` : `if you can clear ${num(tiles)} more tiles`;
-  return `<p class="notice">Plant your ${num(free.qty)} free ${esc(own.crop.seed || `${own.crop.name} seeds`)} too, ${where}: about ${gold(own.total)} more profit by the end of ${cap(situation.season)}. With more empty soil than gold, the free seeds plus cheap seeds can beat this pick; raise "Tiles you can plant" to see.</p>`;
+  const seeds = esc(own.crop.seed || `${own.crop.name} seeds`);
+  const unused = free.qty - tiles - own.freeLater;
+  const which = tiles < free.qty ? `${num(tiles)} of your ${num(free.qty)} free ${seeds}` : `your ${num(free.qty)} free ${seeds}`;
+  const later = own.freeLater ? `, and keep ${num(own.freeLater)} to replant there` : '';
+  const spare = unused > 0 ? ` ${num(unused)} of the free seeds stay${unused === 1 ? 's' : ''} unused.` : '';
+  // Empty soil here always means the gold ran out first, so only then can cheaper seeds win.
+  const cheap = room > 0 ? ' With more empty soil than gold, the free seeds plus cheap seeds can beat this pick; raise "Tiles you can plant" to see.' : '';
+  return `<p class="notice">Plant ${which} too, ${where}${later}: about ${gold(own.total)} more profit by the end of ${cap(situation.season)}.${spare}${cheap}</p>`;
 }
 
 /** When the shops start to sell this fertilizer, in words. */

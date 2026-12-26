@@ -38,6 +38,9 @@ class Release {
 	const HASH_META    = '_stardew_tools_content_hash';
 	const LASTMOD_META = '_stardew_tools_lastmod';
 
+	/** True while stamp_pages() renders, so a page's own date is not part of its hash. */
+	private static $stamping = false;
+
 	/** Folders whose files change what visitors see. */
 	const WATCHED = array( 'includes', 'data', 'assets/js', 'assets/css', 'theme' );
 
@@ -155,6 +158,25 @@ class Release {
 	}
 
 	/**
+	 * When a page last changed, as a Unix time: the newer of its stamp (below) and a hand edit.
+	 * Same rule as Seo::sitemap_lastmod(), so the "Updated" line and dateModified match the
+	 * sitemap. 0 when unknown.
+	 */
+	public static function changed_at( $post_id ) {
+		$stamp = strtotime( (string) get_post_meta( $post_id, self::LASTMOD_META, true ) );
+		return max( (int) $stamp, (int) get_post_modified_time( 'U', true, $post_id ) );
+	}
+
+	/**
+	 * The same as Y-m-d. $fallback (the date written in the code) is used when the time is unknown
+	 * and while pages are being stamped; otherwise a new date would count as a change of the page.
+	 */
+	public static function updated_on( $post_id, $fallback = '' ) {
+		$time = self::$stamping ? 0 : self::changed_at( $post_id );
+		return $time ? gmdate( 'Y-m-d', $time ) : $fallback;
+	}
+
+	/**
 	 * Page text comes from templates and data, so post_modified does not move when it changes.
 	 * Render each published page, and move its lastmod only when the rendered title, description
 	 * and content differ from the last deploy, so a release that changes one tool does not tell
@@ -174,6 +196,7 @@ class Release {
 				'posts_per_page' => -1,
 			)
 		);
+		self::$stamping = true;
 		foreach ( $pages as $page ) {
 			$post = $page; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			setup_postdata( $page );
@@ -187,7 +210,8 @@ class Release {
 				$changed[] = $page->ID;
 			}
 		}
-		$post = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		self::$stamping = false;
+		$post           = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		if ( $saved ) {
 			setup_postdata( $saved );
 		}

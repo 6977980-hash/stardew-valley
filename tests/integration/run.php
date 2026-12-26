@@ -229,6 +229,11 @@ st_assert( 0 === strpos( Release::fingerprint(), STARDEW_TOOLS_VERSION . ':' ), 
 $other = get_page_by_path( 'crafting-calculator', OBJECT, 'page' );
 st_assert( '' !== get_post_meta( $edited->ID, Release::LASTMOD_META, true ) && '' !== get_post_meta( $other->ID, Release::LASTMOD_META, true ), 'deploy stamps a lastmod on each page' );
 st_assert( array() === Release::stamp_pages(), 'an unchanged deploy moves no lastmod' );
+update_post_meta( $other->ID, Release::LASTMOD_META, '2031-05-06T00:00:00+00:00' );
+$GLOBALS['post'] = $other; // phpcs:ignore
+$byline = apply_filters( 'the_content', $other->post_content );
+st_assert( false !== strpos( $byline, 'Updated <time datetime="2031-05-06">' ), 'the Updated line shows the day the page last changed' );
+st_assert( array() === Release::stamp_pages(), 'a new date on the page is not itself a change' );
 update_post_meta( $edited->ID, Release::LASTMOD_META, '2026-01-02T00:00:00+00:00' );
 update_post_meta( $other->ID, Release::LASTMOD_META, '2026-01-02T00:00:00+00:00' );
 wp_update_post( array( 'ID' => $edited->ID, 'post_title' => 'My planner' ) );
@@ -588,6 +593,13 @@ st_assert( false !== strpos( get_post( $pp_id )->post_content, 'data-consent-ope
 wp_update_post( array( 'ID' => $pp_id, 'post_content' => '<p>My own policy.</p>' ) );
 Stardew_Tools\Pages::install();
 st_assert( '<p>My own policy.</p>' === get_post( $pp_id )->post_content, 'A rewritten privacy policy is left alone' );
+wp_update_post( array( 'ID' => $pp_id, 'post_content' => wp_slash( $pp_now ) ) );
+wp_update_post( array( 'ID' => $pp_id, 'post_content' => wp_slash( '<p>Until you accept, Google Analytics does not load and sets no cookies. In other places it loads with the page.</p>' ) ) );
+Stardew_Tools\Pages::install();
+$pp_new = get_post( $pp_id )->post_content;
+st_assert( false !== strpos( $pp_new, 'files you download' ) && false !== strpos( $pp_new, 'without setting cookies' ), 'A deploy replaces the policy that leaves out downloads and visits without cookies' );
+Stardew_Tools\Pages::install();
+st_assert( get_post( $pp_id )->post_content === $pp_new, 'The new policy is not replaced again' );
 wp_update_post( array( 'ID' => $pp_id, 'post_content' => wp_slash( $pp_now ) ) );
 $vars = Tools::free_field_names( array( 'pagename' => 'fish-finder', 'page' => '', 'hour' => '9' ) );
 st_assert( ! isset( $vars['hour'] ) && 'fish-finder' === $vars['pagename'], 'A tool page keeps ?hour= for its own form' );

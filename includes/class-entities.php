@@ -533,7 +533,7 @@ class Entities {
 		$all      = $data;
 		$version  = Config::get( 'game_version' );
 		$sets     = self::data_sets( $type );
-		$checked  = Data::modified( '2026-10-10', $sets, self::UPDATED );
+		$checked  = Release::updated_on( get_the_ID(), Data::modified( '2026-10-10', $sets, self::UPDATED ) );
 		$data_checked = Data::checked( $sets );
 		$tool_url = function ( $tool ) {
 			return Tools::url( $tool );
@@ -793,7 +793,7 @@ class Entities {
 				'isAccessibleForFree' => true,
 				'keywords'            => array( 'Stardew Valley', 'crops', 'farm animals', 'artisan machines', 'profit', 'CSV' ),
 				'version'             => Config::get( 'game_version' ),
-				'dateModified'        => Data::modified( '2026-10-10' ),
+				'dateModified'        => Release::updated_on( get_queried_object_id(), Data::modified( '2026-10-10' ) ),
 				'inLanguage'          => 'en',
 				'isBasedOn'           => 'https://stardewvalleywiki.com/',
 				'creator'             => Seo::author(),
@@ -838,7 +838,7 @@ class Entities {
 				'description'  => $def['description'],
 				'url'          => $url,
 				'inLanguage'   => 'en',
-				'dateModified' => $chart ? Data::modified( '2026-10-26', array( 'gifts', 'crops', 'fish', 'year-one' ), self::UPDATED ) : Data::modified( '2026-10-21', array( 'animals', 'buildings' ), self::UPDATED ),
+				'dateModified' => Release::updated_on( get_queried_object_id(), $chart ? Data::modified( '2026-10-26', array( 'gifts', 'crops', 'fish', 'year-one' ), self::UPDATED ) : Data::modified( '2026-10-21', array( 'animals', 'buildings' ), self::UPDATED ) ),
 				'mainEntity'   => array(
 					'@type'           => 'ItemList',
 					'itemListElement' => $items,
@@ -856,7 +856,7 @@ class Entities {
 				'mainEntityOfPage' => $url,
 				'image'            => self::og_image( '' ) ? self::og_image( '' ) : Config::asset( Config::get( 'og_image' ) ),
 				'datePublished'    => self::types()[ $cur[1] ]['published'],
-				'dateModified'     => Data::modified( '2026-10-10', self::data_sets( $cur[1] ), self::UPDATED ),
+				'dateModified'     => Release::updated_on( get_queried_object_id(), Data::modified( '2026-10-10', self::data_sets( $cur[1] ), self::UPDATED ) ),
 				'author'           => Seo::author(),
 				'publisher'        => array( '@id' => home_url( '/' ) . '#organization' ),
 				'about'            => array(
@@ -885,7 +885,7 @@ class Entities {
 			'description'  => $def['description'],
 			'url'          => $url,
 			'inLanguage'   => 'en',
-			'dateModified' => Data::modified( $def['published'], self::data_sets( $cur[1] ), self::UPDATED ),
+			'dateModified' => Release::updated_on( get_queried_object_id(), Data::modified( $def['published'], self::data_sets( $cur[1] ), self::UPDATED ) ),
 			'mainEntity'   => array(
 				'@type'           => 'ItemList',
 				'itemListElement' => $items,

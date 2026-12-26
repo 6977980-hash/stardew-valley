@@ -2,7 +2,7 @@
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.30.0
+Stable tag: 0.30.1
 License: GPL-2.0-or-later
 
 Core plugin for StardewTools.net: brand identity, SEO foundation, ad slots, site pages and the bundled Stardew Tools Theme.
@@ -15,6 +15,12 @@ After each deploy the plugin re-runs its page installers once and purges LiteSpe
 itself. The Hostinger CDN is separate: purge it in hPanel > Website > Cache Manager.
 
 == Changelog ==
+
+= 0.30.1 (2026-12-26) =
+* One change date: the "Updated" line and dateModified follow the sitemap lastmod (Release::changed_at()). "Data last checked" stays the day the data was checked.
+* What to Plant: the note about free seeds says how many are planted now, kept for replanting and left unused. The mixed plan is described as a strong plan, not a guaranteed maximum. No engine change.
+* Crop Profit Calculator: the hint and the tool description say crops count until they die. Golden Chicken page and Coop or Barn guide: the egg needs 100% Perfection.
+* Privacy policy: names file downloads, links to other sites and visits measured without cookies.
 
 = 0.30.0 (2026-12-26) =
 * New tool /honey-profit-calculator/: best flower for Bee Houses by season, days to collect (including when to leave honey inside until the bloom), Artisan and Mead. Data in honey.json (tools/data/import-honey.mjs), engine/honey.js.

@@ -22,6 +22,13 @@ foreach ( $g['buildings'] as $b ) {
 		$by[ $a['id'] ] = $a;
 	}
 }
+$golden_egg = 0;
+$animals    = Stardew_Tools\Data::get( 'animals' );
+foreach ( $animals ? $animals['animals'] : array() as $a ) {
+	if ( 'golden-chicken' === $a['id'] ) {
+		$golden_egg = $a['acquisition']['egg']['price'];
+	}
+}
 $chicken = $by['chicken'];
 $cow     = $by['cow'];
 $duck    = $by['duck'];
@@ -168,7 +175,7 @@ usort(
 	</tbody>
 </table>
 </div>
-<p>The Golden Chicken is the standout, earning <?php echo esc_html( $gold( $eggs['golden-chicken']['hearts5'] ) ); ?> a day raw, five times a regular chicken. You get it by hatching a Golden Egg in an Incubator, and it needs a Big Coop. The Ostrich is the other one worth a look when its goods are processed (<?php echo esc_html( $gold( $eggs['ostrich']['processed5'] ) ); ?> a day), while the Void Chicken and Dinosaur earn little. None of them is a reason to pick a building.</p>
+<p>The Golden Chicken is the standout, earning <?php echo esc_html( $gold( $eggs['golden-chicken']['hearts5'] ) ); ?> a day raw, five times a regular chicken. You get it by hatching a Golden Egg in an Incubator, and it needs a Big Coop. Golden Eggs only become available at 100% Perfection, when Marnie sells them for <?php echo esc_html( $gold( $golden_egg ) ); ?>, so this is no early-game animal. The Ostrich is the other one worth a look when its goods are processed (<?php echo esc_html( $gold( $eggs['ostrich']['processed5'] ) ); ?> a day), while the Void Chicken and Dinosaur earn little. None of them is a reason to pick a building.</p>
 
 <h2>A simple order to follow</h2>
 <ol>
