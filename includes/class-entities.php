@@ -155,7 +155,7 @@ class Entities {
 			'season' => true,
 		),
 		'sweet-gem-berry' => array(
-			'title' => 'Sweet Gem Berry in Stardew Valley: Rare Seeds, Price and Profit',
+			'title' => 'Sweet Gem Berry in Stardew Valley: Rare Seeds and Profit',
 			'end'   => 'Where to get Rare Seeds, whether to sell or process it and profit per tile.',
 		),
 	);
@@ -786,14 +786,10 @@ class Entities {
 				'dateModified'        => Data::modified( '2026-10-10' ),
 				'inLanguage'          => 'en',
 				'isBasedOn'           => 'https://stardewvalleywiki.com/',
-				'creator'             => array(
-					'@type'  => 'Person',
-					'name'   => Config::get( 'author' ),
-					'url'    => home_url( '/about/' ),
-					'sameAs' => array( Config::get( 'author_linkedin' ) ),
-				),
+				'creator'             => Seo::author(),
 				'publisher'           => array(
 					'@type' => 'Organization',
+					'@id'   => home_url( '/' ) . '#organization',
 					'name'  => Config::get( 'brand_name' ),
 					'url'   => home_url( '/' ),
 				),
@@ -851,12 +847,7 @@ class Entities {
 				'image'            => self::og_image( '' ) ? self::og_image( '' ) : Config::asset( Config::get( 'og_image' ) ),
 				'datePublished'    => self::types()[ $cur[1] ]['published'],
 				'dateModified'     => Data::modified( '2026-10-10', self::data_sets( $cur[1] ), self::UPDATED ),
-				'author'           => array(
-					'@type' => 'Person',
-					'name'   => Config::get( 'author' ),
-					'url'    => home_url( '/about/' ),
-					'sameAs' => array( Config::get( 'author_linkedin' ) ),
-				),
+				'author'           => Seo::author(),
 				'publisher'        => array( '@id' => home_url( '/' ) . '#organization' ),
 				'about'            => array(
 					'@type' => 'VideoGame',

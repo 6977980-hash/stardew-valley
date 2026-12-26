@@ -350,7 +350,6 @@ class Seo {
 				'mainEntity'   => array_merge(
 					self::author(),
 					array(
-						'@id'      => $about . '#author',
 						'jobTitle' => 'Founder',
 						'worksFor' => array( '@id' => $home . '#organization' ),
 						'knowsAbout' => array( 'Stardew Valley', 'Stardew Valley farming', 'Game data' ),
@@ -380,15 +379,16 @@ class Seo {
 				'height' => 512,
 			),
 			'email'   => Config::get( 'contact_email' ),
-			'sameAs'  => array( Config::get( 'author_linkedin' ) ),
+			// No sameAs: the only public profile is the founder's own, and it belongs to the Person.
 			'founder' => self::author(),
 		);
 	}
 
-	/** The author of every page, as a schema.org Person. */
+	/** The author of every page, as a schema.org Person with one id across the site. */
 	public static function author() {
 		return array(
 			'@type'  => 'Person',
+			'@id'    => home_url( '/about/' ) . '#author',
 			'name'   => Config::get( 'author' ),
 			'url'    => home_url( '/about/' ),
 			'sameAs' => array( Config::get( 'author_linkedin' ) ),

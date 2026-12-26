@@ -36,7 +36,7 @@ test.describe('phase 4 tools UX @live', () => {
     await page.fill('[name="tiles"]', '40');
     await page.locator('[name="tiles"]').blur();
     await expect(page.locator('[data-summary]')).toContainText('Plant Parsnip');
-    await expect(page.locator('[data-pick]')).toContainText('15 of the seeds are your free ones');
+    await expect(page.locator('[data-pick]')).toContainText('15 Parsnip Seeds: your free ones');
     // Not a Year 1 spring: the box is hidden and not counted.
     await page.selectOption('[name="season"]', 'summer');
     await expect(page.locator('[data-free-seeds]')).toBeHidden();

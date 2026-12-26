@@ -8,6 +8,7 @@ const tool = form.closest('.tool');
 const out = tool.querySelector('[data-results]');
 const ranking = tool.querySelector('[data-ranking]');
 const summary = tool.querySelector('[data-summary]');
+const professionNote = tool.querySelector('[data-profession-note]');
 
 function opts(v) {
   return {
@@ -29,6 +30,8 @@ function render(v) {
   const animal = data.animals.find((a) => a.id === v.animal) || data.animals[0];
   const o = opts(v);
   const r = animalOutput(animal, data, o);
+  // Level 5 is Rancher or Tiller; level 10 is Coopmaster or Shepherd after Rancher, Artisan after Tiller.
+  professionNote.hidden = !((v.coopmaster && v.shepherd) || (v.artisan && (v.rancher || v.coopmaster || v.shepherd)));
   const forage = animal.produce.mode === 'outdoor-forage';
   summary.innerHTML = `${num(r.count)} ${esc(animal.name)}${r.count > 1 ? 's' : ''}: about <strong>${gold(r.goldPerDay * r.count)} a day</strong>${forage ? ` on days the pig can go outside (about ${gold(r.yearGoldPerDay * r.count)} a day averaged over the year: no truffles in Winter, fewer on rainy days)` : ''}, ${gold(r.total)} over ${plural(r.days, forage ? 'outdoor day' : 'day')}${r.hayCost ? ` after ${gold(r.hayCost * r.count)} of hay` : ''}.${animal.purchase_price ? ` One costs ${gold(animal.purchase_price)} at Marnie's and ${r.paybackDays ? `pays for itself in about ${num(Math.ceil(r.paybackDays))} days` : 'never pays for itself with these settings (it earns nothing after hay)'}.` : ' Not sold at Marnie\'s.'}`;
   const machines = r.machines.length ? `<p>To keep up: ${r.machines.map((m) => `${num(Math.ceil(m.perAnimal * r.count))} ${esc(m.name)}${Math.ceil(m.perAnimal * r.count) > 1 ? 's' : ''}`).join(', ')}.</p>` : '';

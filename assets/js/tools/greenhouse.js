@@ -54,6 +54,10 @@ function render(v) {
     if (tiles) plan.push({ id: crop.id, crop, tiles, index: plan.length, ...cropResult(crop, v) });
   }
   if (left > 0 && plan.length) warnings.push(`${num(left)} plantable tile${left > 1 ? 's are' : ' is'} empty.`);
+  const trellis = plan.filter((p) => p.crop.trellis);
+  if (trellis.length) {
+    warnings.push(`${trellis.map((p) => esc(p.crop.name)).join(' and ')} grow${trellis.length > 1 ? '' : 's'} on a trellis you cannot walk through. The profit counts every tile as harvested, so leave paths next to them and enter fewer tiles.`);
+  }
   if (layout.radius === 0) warnings.push('Without sprinklers you water all 120 tiles by hand every day.');
   for (const p of plan) if (!p.r.harvestDays.length) warnings.push(`${esc(p.crop.name)} is not harvested within one greenhouse year.`);
   for (const p of plan) if (p.r.seedCost === null && p.r.harvestDays.length) warnings.push(`${esc(p.crop.name)} seeds have no gold price, so their cost is not counted.`);

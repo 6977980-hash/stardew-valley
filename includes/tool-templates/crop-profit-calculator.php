@@ -111,10 +111,14 @@ $best = isset( $answers['crop_profit'] ) ? $answers['crop_profit'] : array();
 	</ul>
 </section>
 <?php
-$ref = array();
+$ref   = array();
+$y1    = Stardew_Tools\Data::get( 'year-one' );
+$year2 = $y1 ? wp_list_pluck( $y1['pierre_year2_seeds'], 'crop' ) : array();
 foreach ( array( 'spring', 'summer', 'fall' ) as $season ) {
 	foreach ( array_slice( isset( $answers['best_crops'][ $season ] ) ? $answers['best_crops'][ $season ] : array(), 0, 6 ) as $row ) {
-		$ref[] = array( $row['name'], ucfirst( $season ), number_format( $row['profit'] ) . 'g', $row['harvests'], number_format( $row['seed_price'] ) . 'g' );
+		$name  = $row['name'] . ( 'pierre' === $row['seed_source'] && in_array( $row['id'], $year2, true ) ? ' (Year 2+)' : '' );
+		$until = $row['continues'] ? end( $row['continues'] ) : ucfirst( $season );
+		$ref[] = array( $name, ucfirst( $season ), 'End of ' . $until, number_format( $row['profit'] ) . 'g', $row['harvests'], number_format( $row['seed_price'] ) . 'g' );
 	}
 }
 $links = array();
@@ -127,8 +131,8 @@ foreach ( array( 'best-spring-crops', 'best-summer-crops', 'best-fall-crops' ) a
 stardew_tools_reference_table(
 	'ref-crop-profit',
 	'Top crops per season at the default settings',
-	'These are the six best crops of each season with the calculator as it opens: planted on day 1, seeds from the cheapest shop, no fertilizer, farming level 0, sold raw, no professions. Profit is per tile for the whole season, after seeds.' . ( $links ? ' Full lists: ' . implode( ', ', $links ) . '.' : '' ),
+	'These are the six best crops of each season with the calculator as it opens: planted on day 1, seeds from the cheapest shop, no fertilizer, farming level 0, sold raw, no professions. Profit is per tile after seeds, from day 1 until the crop dies. "Counted until" shows where that is: a crop that also grows in the next season is counted to the end of it, so its profit covers two seasons.' . ( $links ? ' Full lists: ' . implode( ', ', $links ) . '.' : '' ),
 	'Most profitable crops per tile by season, default settings',
-	array( 'Crop', 'Season', '#Profit per tile', '#Harvests', '#Seed price' ),
+	array( 'Crop', 'Planted', 'Counted until', '#Profit per tile', '#Harvests', '#Seed price' ),
 	$ref
 );

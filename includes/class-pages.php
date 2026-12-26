@@ -185,6 +185,9 @@ class Pages {
 			if ( $existing && 'draft' !== $existing->post_status ) {
 				// Page text is refreshed only where the plugin keeps it current (not the legal pages, which show a date).
 				self::sync_generated( $existing->ID, $def[0], $def[2], in_array( $slug, array( 'about', 'methodology', 'changelog', 'contact' ), true ) ? $content : null );
+				if ( 'privacy-policy' === $slug ) {
+					self::name_analytics( $existing, $content );
+				}
 				continue;
 			}
 			if ( $existing && ! self::may_republish( $existing ) ) {
@@ -213,6 +216,20 @@ class Pages {
 			}
 		}
 		update_option( self::VERSION_OPTION, STARDEW_TOOLS_VERSION );
+	}
+
+	/**
+	 * Legal pages keep their text and date on a deploy. The one exception: a privacy policy that
+	 * still has the first version's promise to name an analytics service is replaced by the version
+	 * that names it. Once replaced (or rewritten by the owner) the promise is gone and this does nothing.
+	 *
+	 * @param \WP_Post $post    The privacy policy page.
+	 * @param string   $content The current text, with today's date.
+	 */
+	public static function name_analytics( $post, $content ) {
+		if ( false !== strpos( $post->post_content, 'If we add an analytics service, it will be named here.' ) ) {
+			wp_update_post( array( 'ID' => $post->ID, 'post_content' => wp_slash( $content ) ) );
+		}
 	}
 
 	private static function author_id() {

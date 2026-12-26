@@ -11,8 +11,12 @@ require_once __DIR__ . '/_controls.php';
 
 $gh    = isset( $answers['greenhouse'] ) ? $answers['greenhouse'] : array();
 $crops = array( '' => '(none)' );
+$trellis = array();
 foreach ( Stardew_Tools\Data::crops() as $id => $c ) {
 	$crops[ $id ] = $c['name'];
+	if ( ! empty( $c['trellis'] ) ) {
+		$trellis[] = $c['id'];
+	}
 }
 asort( $crops );
 $g = function ( $n ) {
@@ -21,7 +25,7 @@ $g = function ( $n ) {
 ?>
 <div class="answer">
 	<?php if ( $gh ) : ?>
-	<p class="answer__lead"><strong>Short answer:</strong> with 6 Iridium Sprinklers (two of them on the wooden border) you keep <?php echo esc_html( $gh['tiles'] ); ?> of the 120 soil tiles for crops. Sold raw, <?php echo esc_html( $gh['raw'][0]['name'] ); ?> is the best greenhouse crop at about <?php echo esc_html( $g( $gh['raw'][0]['per_tile'] ) ); ?> per tile a year once the plants are grown (Year 2+), at Farming level 0 with no professions. If you can process everything (Artisan), <?php echo esc_html( $gh['processed'][0]['name'] ); ?> as <?php echo 'pale-ale' === $gh['processed'][0]['sell_as'] ? 'Pale Ale' : 'Wine'; ?> earns more (<?php echo esc_html( $g( $gh['processed'][0]['per_tile'] ) ); ?> per tile) but a full greenhouse of it needs about <?php echo esc_html( $gh['processed'][0]['machines'] ); ?> kegs; Ancient Fruit Wine needs about <?php echo esc_html( $gh['processed'][1]['machines'] ); ?>.</p>
+	<p class="answer__lead"><strong>Short answer:</strong> with 6 Iridium Sprinklers (two of them on the wooden border) you keep <?php echo esc_html( $gh['tiles'] ); ?> of the 120 soil tiles for crops. Sold raw, <?php echo esc_html( $gh['raw'][0]['name'] ); ?> is the best greenhouse crop at about <?php echo esc_html( $g( $gh['raw'][0]['per_tile'] ) ); ?> per tile a year once the plants are grown (Year 2+), at Farming level 0 with no professions. If you can process everything (Artisan), <?php echo esc_html( $gh['processed'][0]['name'] ); ?> as <?php echo 'pale-ale' === $gh['processed'][0]['sell_as'] ? 'Pale Ale' : 'Wine'; ?> earns more (<?php echo esc_html( $g( $gh['processed'][0]['per_tile'] ) ); ?> per tile) but a full greenhouse of it needs about <?php echo esc_html( $gh['processed'][0]['machines'] ); ?> kegs<?php echo in_array( $gh['processed'][0]['id'], $trellis, true ) ? ', and it grows on a trellis you cannot walk through, so you can harvest fewer tiles than that' : ''; ?>; Ancient Fruit Wine needs about <?php echo esc_html( $gh['processed'][1]['machines'] ); ?>.</p>
 	<?php endif; ?>
 	<p>The planner below opens on a first year from seed at Farming level 10 with Tiller and Artisan, so its total is not the same number; the line above the result says what it assumes. Pick your sprinklers and up to three crops to see the layout, a year of profit and the machines you need.</p>
 </div>

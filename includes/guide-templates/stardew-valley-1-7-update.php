@@ -36,7 +36,7 @@ $gift_url  = $tool_url( 'gift-finder' );
 $chart_url = Entities::chart_url();
 ?>
 <div class="answer">
-	<p class="answer__lead"><strong>Short answer:</strong> Stardew Valley 1.7 is real and in development, but it has <strong>no release date</strong> as of November 2026. The closest thing to a window: on 25 October 2026 ConcernedApe told a concert crowd it will <strong>"probably come out some time next year"</strong>, so <strong>2027</strong>, and that it is "looking to be the largest Stardew Valley update ever". He has confirmed two new marriage candidates, <strong>Clint and Sandy</strong>, and a <strong>new farm type</strong>. He has also said he is trying to make children more interesting, and that a farm map editor is an idea he may or may not add. The newest version you can play is still <strong>1.6.15</strong> (20 December 2024). A small bug-fix patch, 1.6.16, is planned but also has no date.</p>
+	<p class="answer__lead"><strong>Short answer:</strong> Stardew Valley 1.7 is real and in development, but it has <strong>no release date</strong> as of December 2026. The closest thing to a window: on 25 October 2026 ConcernedApe told a concert crowd it will <strong>"probably come out some time next year"</strong>, so <strong>2027</strong>, and that it is "looking to be the largest Stardew Valley update ever". He has confirmed two new marriage candidates, <strong>Clint and Sandy</strong>, and a <strong>new farm type</strong>. He has also said he is trying to make children more interesting, and that a farm map editor is an idea he may or may not add. The newest version you can play is still <strong>1.6.15</strong> (20 December 2024). A small bug-fix patch, 1.6.16, is planned but also has no date.</p>
 	<p>Below: every confirmed fact with its date and source, what is only a hint or a rumour, how to get Clint and Sandy's friendship started now, and what will change on this site when 1.7 arrives.</p>
 </div>
 
@@ -55,11 +55,12 @@ $chart_url = Entities::chart_url();
 		<tr><th scope="row">12 May 2026</th><td>He works on Stardew Valley two days a week and Haunted Chocolatier five. He would like to revisit festivals, is interested in the Quest Board and Special Orders, and wants more interaction between married characters.</td><td>Game Informer interview</td></tr>
 		<tr><th scope="row">Early October 2026</th><td>A riddle: "two paths will be extended, three will become four, the mermaid's fruit will go free." He has not explained it.</td><td>Official Stardew Valley Discord</td></tr>
 		<tr><th scope="row">25 October 2026</th><td>On stage he said 1.7 is "looking to be the largest Stardew Valley update ever" and that it will "probably come out some time next year", meaning 2027. No month, platforms or new features were named.</td><td>Symphony of Seasons concert at Red Rocks, from an audience recording, reported by Automaton and GamesRadar+</td></tr>
+		<tr><th scope="row">1 December 2026</th><td>A screenshot with no caption: Pierre's General Store in ruins, with near-empty shelves, trash on the floor, damaged walls and someone in Joja clothing. He has not said what it shows, or that it is from 1.7.</td><td>Post on X, reported by Game Rant and Player.One</td></tr>
 	</tbody>
 </table>
 </div>
 <p class="table-note">Dates are the day of the post or interview where known, otherwise the month it was reported. Links to the reports are under Sources at the end of this page.</p>
-<p>Fourteen months after the announcement, there is still no date, no trailer and no patch notes, only a rough "probably next year". That is normal for this game. ConcernedApe has always said a version is done when it is done, and he is building 1.7 alongside a whole new game.</p>
+<p>Almost sixteen months after the announcement, there is still no date, no trailer and no patch notes, only a rough "probably next year". That is normal for this game. ConcernedApe has always said a version is done when it is done, and he is building 1.7 alongside a whole new game.</p>
 
 <h2>Confirmed, hinted or rumour?</h2>
 <p>Most "1.7 features" you see in videos and on social media are guesses. Here is the honest status of each one that comes up often.</p>
@@ -75,6 +76,7 @@ $chart_url = Entities::chart_url();
 		<tr><th scope="row">"Character/social stuff"</th><td>Confirmed, vague</td><td>His own words from late 2025. The new marriage candidates are part of it; the rest is unknown.</td></tr>
 		<tr><th scope="row">Farm map editor</th><td>Maybe</td><td>An idea he has considered, possibly with a way to share maps. He said he doesn't know if it will happen.</td></tr>
 		<tr><th scope="row">Festival changes, Quest Board, Special Orders</th><td>Ideas only</td><td>Things he said he is interested in revisiting, not promised features.</td></tr>
+		<tr><th scope="row">A longer Joja route</th><td>Fan theory</td><td>Based on the December 2026 picture of Pierre's ruined shop and the "two paths" riddle. ConcernedApe has not confirmed it.</td></tr>
 		<tr><th scope="row">Marrying already-married villagers</th><td>No</td><td>He has said he won't make married characters such as Robin or Caroline available.</td></tr>
 		<tr><th scope="row">The biggest update yet</th><td>Said, not measured</td><td>"Looking to be the largest Stardew Valley update ever", in his words at the October 2026 concert. 1.6 was already very large, so this is a high bar, but no feature list backs it up yet.</td></tr>
 		<tr><th scope="row">Release date</th><td>Rough window only</td><td>"Probably" some time in 2027, said on stage in October 2026. No month, no exact date, and "probably" is not a promise.</td></tr>
@@ -114,10 +116,11 @@ $chart_url = Entities::chart_url();
 <p>The farm map editor is a different idea. In his February 2026 interview he described letting players build their own farm map instead of choosing a preset, and possibly sharing their designs with each other, as a way to make the game more replayable without using AI. He was clear that he had not decided whether it will make it into the update. Treat it as a possibility, not a feature.</p>
 <p>For planning tools like ours, a new farm type matters less than it sounds. Crops, machines, animals and fish behave the same on every farm. What changes is space, soil and forage, so a new layout mostly changes how many tiles you can plant, not what each tile earns.</p>
 
-<h2>Children, festivals and the riddle</h2>
+<h2>Children, festivals, the riddle and Pierre's shop</h2>
 <p>Children are the most requested change in the community. In 1.6.15 a child grows into a toddler and then stops: they follow you around the house and little else. ConcernedApe has said he is trying to do something with that. He has given no details, so any list of "child features" is a guess.</p>
 <p>In May 2026 he also talked about revisiting the festivals, so they stay fun for players who have seen each one many times, and about the Quest Board and the Special Orders board. He said he would like married characters to have more interactions too. These are directions he is interested in, not promises.</p>
 <p>Then there is the riddle he posted on the official Discord in early October 2026: <em>"two paths will be extended, three will become four, the mermaid's fruit will go free."</em> Fans have guessed at the Community Center and Joja routes getting longer, a fourth child or a fourth of something else, and a fruit linked to the mermaid. None of these guesses has been confirmed, and he has not explained the riddle.</p>
+<p>On 1 December 2026 he added a picture without a word of explanation: Pierre's General Store wrecked and almost empty, with a character in Joja clothing inside. Many players connect it to the riddle's "two paths" and expect a bigger Joja route, where siding with JojaMart has real consequences for Pierre. It is a reasonable guess, but still a guess. He has not said that the scene is part of 1.7, that Joja caused the damage or that Pierre's shop will close.</p>
 
 <h2>What is 1.6.16?</h2>
 <p>1.6.16 is a smaller patch planned before 1.7, mainly to fix bugs. The Stardew Valley Wiki's page for mod authors describes it as a potential patch with no planned release date, so it isn't out yet either. Most of what that page lists is under the hood: data fields for modders, sprite options and fixes to a few stats. It does not list any change to crop, fish, animal or machine prices, so none of the numbers on this site are affected by it.</p>
@@ -157,11 +160,12 @@ $chart_url = Entities::chart_url();
 <?php
 \Stardew_Tools\Guides::quick_questions(
 	array(
-		'Is Stardew Valley 1.7 out?'                 => 'No. As of November 2026 the newest version is 1.6.15, released on 20 December 2024. 1.7 has been announced but has no release date.',
+		'Is Stardew Valley 1.7 out?'                 => 'No. As of December 2026 the newest version is 1.6.15, released on 20 December 2024. 1.7 has been announced but has no release date.',
 		'What is the 1.7 release date?'              => 'There is no date. In October 2026 ConcernedApe said it will "probably come out some time next year", so most likely in 2027, but he gave no month and made no promise.',
 		'Will 1.7 be a big update?'                  => 'ConcernedApe said in October 2026 that it is "looking to be the largest Stardew Valley update ever".',
 		'Who are the new marriage candidates in 1.7?' => 'Clint, the blacksmith, and Sandy, who runs the Oasis in the Calico Desert. They were revealed in the 10th anniversary video on 26 February 2026.',
 		'Is there a new farm in 1.7?'                => 'Yes, ConcernedApe has confirmed a new farm type, but it has not been shown or named yet.',
+		'What happened to Pierre\'s shop in the 1.7 teaser?' => 'In December 2026 ConcernedApe posted a picture of the shop in ruins with no caption. Fans think it hints at a longer Joja route, but he has not confirmed that.',
 		'Is 1.6.16 out?'                             => 'No. It is a planned bug-fix patch before 1.7 with no release date. It doesn\'t change any prices.',
 		'Will 1.7 be free?'                          => 'Every Stardew Valley update so far has been free, and 1.7 is expected to be free as well.',
 	)

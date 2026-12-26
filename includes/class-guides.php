@@ -79,7 +79,7 @@ class Guides {
 				'blurb'       => 'Probably 2027, no exact date. What is confirmed (Clint, Sandy, a new farm), what is only hinted, and what 1.6.16 is.',
 				'description' => 'Stardew Valley 1.7 has no release date, but ConcernedApe says probably 2027 and its largest update yet. Confirmed: Clint, Sandy and a new farm type.',
 				'published'   => '2026-11-02',
-				'updated'     => '2026-11-08',
+				'updated'     => '2026-12-26',
 				'data'        => array( 'gifts' ),
 				'tools'       => array( 'gift-finder', 'bundle-tracker' ),
 				'sources'     => array(
@@ -97,6 +97,8 @@ class Guides {
 					array( 'Game Rant: official Stardew Valley arcade machines (October 2026)', 'https://gamerant.com/stardew-valley-arcade-machines-october-25-2026/' ),
 					array( 'GamesRadar+: 1.7 is "looking to be the largest" and will probably come out next year (November 2026)', 'https://www.gamesradar.com/games/simulation/stardew-valley-update-1-7-is-looking-to-be-the-largest-yet-concernedape-says-and-itll-probably-come-out-sometime-next-year/' ),
 					array( 'Power Up Gaming: 1.7 biggest update yet, 2027 tentatively teased (November 2026)', 'https://powerupgaming.co.uk/2026/11/04/stardew-valley-1-7-could-be-its-biggest-update-yet-with-2027-tentatively-teased/' ),
+					array( 'Game Rant: ConcernedApe shares a cryptic teaser, possibly for 1.7 (December 2026)', 'https://gamerant.com/stardew-valley-update-1-7-teaser/' ),
+					array( 'Player.One: Pierre\'s damaged shop and the Joja route theories (December 2026)', 'https://www.player.one/pierres-shop-trouble-stardew-valley-17-teaser-fuels-joja-route-theories-164697' ),
 				),
 			),
 			'speed-gro-vs-fertilizer'    => array(
@@ -672,12 +674,7 @@ class Guides {
 				'image'            => self::og_image( '' ) ? self::og_image( '' ) : Config::asset( Config::get( 'og_image' ) ),
 				'datePublished'    => $def['published'],
 				'dateModified'     => Data::modified( $def['published'], isset( $def['data'] ) ? $def['data'] : array( 'crops' ), isset( $def['updated'] ) ? $def['updated'] : '' ),
-				'author'           => array(
-					'@type' => 'Person',
-					'name'   => Config::get( 'author' ),
-					'url'    => home_url( '/about/' ),
-					'sameAs' => array( Config::get( 'author_linkedin' ) ),
-				),
+				'author'           => Seo::author(),
 				'publisher'        => array( '@id' => home_url( '/' ) . '#organization' ),
 				'about'            => array(
 					'@type' => 'VideoGame',
