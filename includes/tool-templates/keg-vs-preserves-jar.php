@@ -66,7 +66,9 @@ asort( $crops );
 			<?php
 			stardew_tools_checkbox( 'artisan', 'Artisan (+40% wine, jelly…)' );
 			stardew_tools_checkbox( 'tiller', 'Tiller (+10% raw crops)' );
+			stardew_tools_checkbox( 'mornings', 'I refill my machines once each morning' );
 			?>
+			<p class="field__hint">Leave the last box empty to count machines that are refilled the moment they finish.</p>
 		</div>
 	</fieldset>
 	<?php stardew_tools_form_actions(); ?>
@@ -87,6 +89,7 @@ asort( $crops );
 	<ol>
 		<li>Each machine makes its best product from your crop: Wine or Juice in the Keg (Beer from Wheat, Pale Ale from Hops, Coffee from 5 Coffee Beans), Jelly or Pickles in the Jar.</li>
 		<li>A machine runs back to back for the days you give it. A day counts as 1,600 game minutes, as the wiki uses, so Wine (10,000 minutes) fits 4 runs in 28 days and Jelly (4,000 minutes) fits 11.</li>
+		<li>With "I refill my machines once each morning" ticked, a run also waits for the next morning, so its time is rounded up to whole days: Wine takes 7 days (still 4 runs in 28 days), Jelly 3 (9 runs instead of 11) and Pale Ale 2 (14 instead of 19). The short answer above and the table below use the first method.</li>
 		<li>Your crops go first to the machine that adds the most per item over selling raw, until it is full, then to the other machine. Anything left is sold raw.</li>
 		<li>"Per machine per day" shows what one machine adds when it never sits empty. If you have more crops than machines can handle, this is the number that tells you which machine to build more of.</li>
 	</ol>

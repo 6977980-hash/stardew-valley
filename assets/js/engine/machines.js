@@ -13,9 +13,18 @@ export function runsIn(days, minutes, minutesPerDay = 1600) {
 }
 
 /**
+ * Game minutes one run really takes. `mornings`: the player refills the machines once each
+ * morning, so a run also waits for the next morning: 2,250 minutes (Pale Ale) becomes two days.
+ */
+export function runMinutes(minutes, minutesPerDay = 1600, mornings = false) {
+  return mornings ? Math.ceil(minutes / minutesPerDay - 1e-9) * minutesPerDay : minutes;
+}
+
+/**
  * @param crop
  * @param machinesData data/machines.json
- * @param o { items, counts: { keg, 'preserves-jar' }, days, artisan, tiller, rawQuality }
+ * @param o { items, counts: { keg, 'preserves-jar' }, days, artisan, tiller, rawQuality,
+ *            mornings (refill once each morning; default: the moment a run ends) }
  * @returns { rawPrice, options:[...], plan:[...], total, allRaw, extra }
  */
 export function allocate(crop, machinesData, o) {
@@ -32,14 +41,16 @@ export function allocate(crop, machinesData, o) {
   }
   const options = [...byMachine.values()].map((p) => {
     const count = Math.max(0, Math.floor((o.counts || {})[p.machine] || 0));
-    const runs = runsIn(o.days ?? 28, p.minutes, machinesData.minutes_per_day);
+    const cycle = runMinutes(p.minutes, machinesData.minutes_per_day, !!o.mornings);
+    const runs = runsIn(o.days ?? 28, cycle, machinesData.minutes_per_day);
     return {
       ...p,
       count,
       runsPerMachine: runs,
+      cycleDays: cycle / machinesData.minutes_per_day,
       capacityItems: count * runs * p.inputCount,
-      // Extra gold one machine earns per day over selling raw, when it is never idle.
-      gainPerMachineDay: ((p.price - p.inputCount * rawPrice) * machinesData.minutes_per_day) / p.minutes,
+      // Extra gold one machine earns per day over selling raw, refilled as early as `mornings` allows.
+      gainPerMachineDay: ((p.price - p.inputCount * rawPrice) * machinesData.minutes_per_day) / cycle,
     };
   });
 

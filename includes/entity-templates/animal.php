@@ -181,6 +181,9 @@ $five = $e['by_hearts'][5]['gold'];
 <h2>Related</h2>
 <ul class="related-list">
 	<li><a href="<?php echo esc_url( $tool_url( 'animal-profit-calculator' ) ); ?>">Animal Profit Calculator</a></li>
+	<?php if ( $guide_url( 'most-profitable-animals' ) ) : ?>
+	<li><a href="<?php echo esc_url( $guide_url( 'most-profitable-animals' ) ); ?>">Most Profitable Animals</a></li>
+	<?php endif; ?>
 	<?php if ( $prices_u ) : ?>
 	<li><a href="<?php echo esc_url( $prices_u ); ?>">Animal prices</a></li>
 	<?php endif; ?>

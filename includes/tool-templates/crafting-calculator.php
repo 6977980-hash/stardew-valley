@@ -70,6 +70,10 @@ foreach ( $crafting && ! empty( $crafting['shop_prices'] ) ? $crafting['shop_pri
 		<li><strong>Made ingredients:</strong> an Iron Bar is five Iron Ore and a Coal from a furnace, so a Crab Pot's three bars turn into 15 ore and 3 coal. Where one craft makes several items (Fertilizer, Fences), crafts are rounded up.</li>
 		<li><strong>Prices:</strong> only items a shop always sells get a price. Wood, Stone, Copper Ore, Iron Ore, Gold Ore, Coal and a few more are priced; things you find or catch aren't, so the total is what you would pay if you bought everything on offer.</li>
 		<li><strong>Coal:</strong> every smelting run uses one Coal, whatever the metal.</li>
+		<?php $br_url = Stardew_Tools\Entities::url( 'bundles', 'boiler-room' ); ?>
+		<?php if ( $br_url ) : ?>
+		<li><strong>Before you spend your first bars:</strong> the Blacksmith's Bundle in the <a href="<?php echo esc_url( $br_url ); ?>">Boiler Room</a> takes one Copper Bar, one Iron Bar and one Gold Bar, so keep one of each.</li>
+		<?php endif; ?>
 	</ul>
 	<h3>Assumptions</h3>
 	<ul>

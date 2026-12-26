@@ -579,6 +579,23 @@ $vars = Tools::free_field_names( array( 'pagename' => 'fish-finder', 'page' => '
 st_assert( ! isset( $vars['hour'] ) && 'fish-finder' === $vars['pagename'], 'A tool page keeps ?hour= for its own form' );
 st_assert( isset( Tools::free_field_names( array( 'year' => '2026', 'hour' => '9' ) )['hour'] ), 'Other requests keep their date query' );
 
+echo "Wiki versions\n";
+$revs = Stardew_Tools\Data::revisions( array( 'bundles' ) );
+st_assert( 195343 === $revs['https://stardewvalleywiki.com/Bundles'], 'The bundle data keeps the revision of the Bundles page' );
+st_assert( 'https://stardewvalleywiki.com/Marnie\'s_Ranch' === Stardew_Tools\Data::wiki_key( 'https://stardewvalleywiki.com/Marnie%27s_Ranch#Livestock' ), 'A wiki page has one key however its address is written' );
+$no_rev = array();
+foreach ( array( 'crops', 'animals', 'machines', 'villagers', 'bundles' ) as $st_type ) {
+	foreach ( array_keys( Stardew_Tools\Entities::data()[ $st_type ] ) as $st_id ) {
+		$st_html = do_shortcode( '[stardew_entity type="' . $st_type . '" id="' . $st_id . '"]' );
+		$st_src  = substr( $st_html, (int) strpos( $st_html, 'id="entity-sources"' ) );
+		$st_src  = substr( $st_src, 0, (int) strpos( $st_src, '</section>' ) );
+		if ( substr_count( $st_src, 'oldid=' ) < 2 || substr_count( $st_src, 'oldid=' ) !== substr_count( $st_src, 'rel="noopener">version' ) ) {
+			$no_rev[] = $st_id;
+		}
+	}
+}
+st_assert( ! $no_rev, 'Every entity page links at least two wiki versions: ' . implode( ', ', $no_rev ) );
+
 echo "Theme\n";
 $theme = wp_get_theme( 'stardew-tools-theme' );
 st_assert( $theme->exists() && ! $theme->errors(), 'bundled theme is registered and valid' );

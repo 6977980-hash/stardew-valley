@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 <li>Reports from players, which are checked against the wiki before any value is changed.</li>
 </ul>
 <p>We have not yet published our own in-game test records (screenshots or save files). Until we do, no page claims a value was tested in the game; the source of each value is the wiki.</p>
+<p>The wiki changes as players edit it. The crop, animal, villager, machine and Community Center pages show the version number of each wiki page their data was read from, and the number opens the page as it was that day.</p>
 
 <h2>Verification status</h2>
 <p>One rule applies to every number on the site: a value is used only when two separate wiki sources agree, for example the item's own page and a list page, or the rendered page and the wiki's copy of the game's raw data. Each record in our data has a status:</p>

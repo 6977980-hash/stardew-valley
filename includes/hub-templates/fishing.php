@@ -117,7 +117,7 @@ $where = array(
 
 <?php if ( isset( $rec['crab-pot'] ) ) : ?>
 <h2>Crab pots: fishing without the minigame</h2>
-<p>A Crab Pot (<?php echo esc_html( $mats( 'crab-pot' ) ); ?>, recipe at Fishing level 3) sits in any water and catches something every day if it has bait in it. In the ocean it catches crabs, lobsters, clams, cockles, mussels, oysters and shrimp; in rivers and lakes, crayfish, snails and periwinkles. The Fish Tank bundles need several of these, so a few pots early in the game fill the Crab Pot Bundle without effort.</p>
+<p>A Crab Pot (<?php echo esc_html( $mats( 'crab-pot' ) ); ?>, recipe at Fishing level 3) sits in any water and catches something every day if it has bait in it. In the ocean it catches crabs, lobsters, clams, cockles, mussels, oysters and shrimp; in rivers and lakes, crayfish, snails and periwinkles. The <?php $ft_url = Stardew_Tools\Entities::url( 'bundles', 'fish-tank' ); ?><?php echo $ft_url ? '<a href="' . esc_url( $ft_url ) . '">Fish Tank bundles</a>' : 'Fish Tank bundles'; ?> need several of these, so a few pots early in the game fill the Crab Pot Bundle without effort.</p>
 <p>At Fishing level 10 the Luremaster profession makes crab pots work without bait, and the Mariner profession stops them catching trash. Pots are slow money on their own, but a row of them along the beach adds steady Fishing XP every day you empty them.</p>
 <?php endif; ?>
 

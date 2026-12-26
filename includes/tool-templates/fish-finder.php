@@ -129,6 +129,10 @@ $nm = $fish ? $fish['rules']['night_market']['days'] : null;
 		<li><strong>Place:</strong> rivers, the Mountain Lake and the ocean have different fish even in the same season. Ginger Island has its own weather, and some ocean fish bite there all year.</li>
 		<li><strong>Magic Bait</strong> ignores season, time and weather: with it, any fish of the place can bite.</li>
 		<li><strong>Crab Pots</strong> catch the same creatures in every season and weather; the table only says whether they need ocean or fresh water.</li>
+		<?php $ft_url = Stardew_Tools\Entities::url( 'bundles', 'fish-tank' ); ?>
+		<?php if ( $ft_url ) : ?>
+		<li><strong>Bundles:</strong> the bundle that takes a fish is named under it. The <a href="<?php echo esc_url( $ft_url ); ?>">Fish Tank</a> page lists all of that room's fish with their season and place, and the ones you can only catch in one season.</li>
+		<?php endif; ?>
 	</ul>
 	<h3>Assumptions</h3>
 	<ul>

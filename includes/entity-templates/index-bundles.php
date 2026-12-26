@@ -67,7 +67,7 @@ $cc_rooms = count( $rooms ) - ( isset( $rooms['abandoned-jojamart'] ) ? 1 : 0 );
 <ol>
 	<li><strong>Crafts Room first.</strong> It is open from the start and the foraging bundles fill as you walk around.</li>
 	<li><strong>Pantry by the end of Fall, Year 1.</strong> Keep one of each crop from Spring, Summer and Fall and a few gold-quality ones for the Quality Crops Bundle; the Fall Crops and Artisan bundles need Fall harvests. Finishing it gives you the Greenhouse.</li>
-	<li><strong>Fish Tank and Boiler Room alongside.</strong> Fish come from the right place and season; minerals and Boiler Room items come from the Mines.</li>
+	<li><strong><?php echo $link( 'bundles', 'fish-tank', 'Fish Tank' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in $link. ?> and <?php echo $link( 'bundles', 'boiler-room', 'Boiler Room' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in $link. ?> alongside.</strong> Fish come from the right place and season; minerals and Boiler Room items come from the Mines.</li>
 	<li><strong>Bulletin Board</strong> needs cooked dishes, dyes and animal products. It rewards friendship with the whole town.</li>
 	<li><strong>Vault last.</strong> The four gold bundles are easy once your farm earns well.</li>
 </ol>

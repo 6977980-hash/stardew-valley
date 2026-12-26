@@ -2,7 +2,7 @@
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.28.0
+Stable tag: 0.29.0
 License: GPL-2.0-or-later
 
 Core plugin for StardewTools.net: brand identity, SEO foundation, ad slots, site pages and the bundled Stardew Tools Theme.
@@ -15,6 +15,11 @@ After each deploy the plugin re-runs its page installers once and purges LiteSpe
 itself. The Hostinger CDN is separate: purge it in hPanel > Website > Cache Manager.
 
 == Changelog ==
+
+= 0.29.0 (2026-12-26) =
+* What to Plant: "The bus is repaired, so the desert is open" (Year 1 only, off by default) adds the Oasis seeds and its Thursday Deluxe Speed-Gro. Keg vs Preserves Jar: "I refill my machines once each morning" (off by default) rounds each run up to whole days; allocate() takes `mornings`. Results with both boxes empty are unchanged.
+* Pages made from the wiki show the version of each wiki page their data was read from (the revid the importers store), linked to that version.
+* Internal links to pages Google had not crawled: room pages link each other; Fish Finder and the fishing topic link the Fish Tank, Crafting Calculator the Boiler Room; animal pages link Most Profitable Animals; the Pantry, All Crops and Best Crops pages link the Year 1 and fruit tree guides.
 
 = 0.28.0 (2026-12-26) =
 * Tool fixes from the December 2026 audit: ?hour= on tool pages no longer reaches the WordPress date query (Fish Finder links gave a 404); What to Plant holds fertilizer back until a shop sells it (year-one.json fertilizer_sale, imported from the wiki), spends spare free seeds on later plantings, lists free and bought seeds with the gold to pay today, and its math ends on the plan total; bundle table shows room rewards instead of "undefined".
