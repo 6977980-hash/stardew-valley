@@ -101,4 +101,10 @@ foreach ( $rows as $r ) {
 	<li><a href="<?php echo esc_url( $tool_url( 'crop-profit-calculator' ) ); ?>">Crop Profit Calculator</a><span>Your level, fertilizer and professions.</span></li>
 	<li><a href="<?php echo esc_url( $tool_url( 'what-to-plant' ) ); ?>">What to Plant Today</a><span>Best crop for today's date and budget.</span></li>
 	<li><a href="<?php echo esc_url( $tool_url( 'xp-calculator' ) ); ?>">XP Calculator</a><span>Farming XP per crop.</span></li>
+	<?php if ( $guide_url( 'how-to-make-money-year-1' ) ) : ?>
+	<li><a href="<?php echo esc_url( $guide_url( 'how-to-make-money-year-1' ) ); ?>">Making Money in Year 1</a><span>Which of these crops to buy first, season by season.</span></li>
+	<?php endif; ?>
+	<?php if ( $guide_url( 'best-fruit-trees' ) ) : ?>
+	<li><a href="<?php echo esc_url( $guide_url( 'best-fruit-trees' ) ); ?>">Best Fruit Trees</a><span>Fruit that grows on trees is not a crop: prices and payback.</span></li>
+	<?php endif; ?>
 </ul>

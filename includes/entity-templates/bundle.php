@@ -100,6 +100,24 @@ $reward = function ( $r ) {
 </ul>
 <?php endif; ?>
 
+<?php
+// Fruit tree fruit in this room, and the guide on which trees to plant for it.
+$tree_data = Stardew_Tools\Data::get( 'fruittrees' );
+$tree_days = $tree_data ? array_column( $tree_data['trees'], 'days_to_mature', 'name' ) : array();
+$tree_here = array();
+foreach ( $e['bundles'] as $b ) {
+	$tree_here = array_merge( $tree_here, array_intersect( array_column( $b['items'], 'name' ), array_keys( $tree_days ) ) );
+}
+$trees_url = $guide_url( 'best-fruit-trees' );
+$year1_url = $guide_url( 'how-to-make-money-year-1' );
+?>
+<?php if ( count( $tree_here ) > 2 && $trees_url ) : ?>
+<p><?php echo esc_html( implode( ', ', array_unique( $tree_here ) ) ); ?> grow on fruit trees, which need <?php echo (int) max( $tree_days ); ?> days before the first fruit. <a href="<?php echo esc_url( $trees_url ); ?>">Best Fruit Trees</a> shows when to plant each one and what it earns after the bundle is done.</p>
+<?php endif; ?>
+<?php if ( 'pantry' === $e['id'] && $year1_url ) : ?>
+<p>Most of these crops fit into a normal first year: <a href="<?php echo esc_url( $year1_url ); ?>">Making Money in Year 1</a> plans them season by season next to the crops that pay.</p>
+<?php endif; ?>
+
 <h2>Related</h2>
 <ul class="related-list">
 	<?php if ( $tracker ) : ?>
@@ -112,3 +130,15 @@ $reward = function ( $r ) {
 	<li><a href="<?php echo esc_url( $tool_url( 'what-to-plant' ) ); ?>">What to Plant Today</a><span>Fit the bundle crops into a profitable season.</span></li>
 	<?php endif; ?>
 </ul>
+<?php
+// Every other room, so each room page is one click from the rest.
+$rooms = array();
+foreach ( $all['bundles'] as $rid => $room ) {
+	if ( $rid !== $e['id'] && $ent_url( 'bundles', $rid ) ) {
+		$rooms[] = $link( 'bundles', $rid, $room['name'] );
+	}
+}
+if ( $rooms ) {
+	echo '<p class="entity-links">Other rooms: ' . implode( ' · ', $rooms ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in $link.
+}
+?>

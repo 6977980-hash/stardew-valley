@@ -19,6 +19,7 @@ function render(v) {
     artisan: v.artisan,
     tiller: v.tiller,
     rawQuality: v.quality,
+    mornings: v.mornings,
   });
   const opts = [...r.options].sort((a, b) => b.gainPerItem - a.gainPerItem);
   const perItem = opts[0];
@@ -47,7 +48,7 @@ function render(v) {
       <tr><th scope="row">Sell raw<span class="cell-sub">${esc(crop.name)}</span></th><td class="num">${gold(r.rawPrice)}</td><td class="num">—</td><td class="num">—</td><td class="num col-hide-sm">—</td></tr>
       ${opts
         .map(
-          (o) => `<tr${o === perItem ? ' class="is-best"' : ''}><th scope="row">${esc(o.machineName)}<span class="cell-sub">${esc(o.productName)}${o.inputCount > 1 ? ` (${o.inputCount} ${esc(crop.name)} each)` : ''}</span></th><td class="num">${gold(o.price)}</td><td class="num">${gold(o.gainPerItem)}</td><td class="num">${gold(o.gainPerMachineDay)}</td><td class="num col-hide-sm">${num(o.runsPerMachine)} (${num(o.days, 1)} days each)</td></tr>`,
+          (o) => `<tr${o === perItem ? ' class="is-best"' : ''}><th scope="row">${esc(o.machineName)}<span class="cell-sub">${esc(o.productName)}${o.inputCount > 1 ? ` (${o.inputCount} ${esc(crop.name)} each)` : ''}</span></th><td class="num">${gold(o.price)}</td><td class="num">${gold(o.gainPerItem)}</td><td class="num">${gold(o.gainPerMachineDay)}</td><td class="num col-hide-sm">${num(o.runsPerMachine)} (${num(o.cycleDays, 1)} ${o.cycleDays === 1 ? 'day' : 'days'} each)</td></tr>`,
         )
         .join('')}
     </tbody></table></div>
@@ -56,7 +57,7 @@ function render(v) {
         <li>Raw ${esc(crop.name)} (${esc(v.quality)}${v.tiller ? ', Tiller' : ''}): <strong>${gold(r.rawPrice)}</strong></li>
         ${opts
           .map(
-            (o) => `<li>${esc(o.productName)}: ${gold(o.price)}${o.inputCount > 1 ? ` for ${o.inputCount} beans` : ''}${v.artisan && o.product !== 'coffee' ? ' with Artisan' : ''}. Adds ${gold(o.price)} − ${o.inputCount} × ${gold(r.rawPrice)} = ${gold(o.price - o.inputCount * r.rawPrice)} per run. A run takes ${num(o.minutes)} minutes = ${num(o.days, 1)} days, so ${gold(o.gainPerMachineDay)} per machine per day. ${num(o.count)} machines × ${num(o.runsPerMachine)} runs = room for ${num(o.capacityItems)} items.</li>`,
+            (o) => `<li>${esc(o.productName)}: ${gold(o.price)}${o.inputCount > 1 ? ` for ${o.inputCount} beans` : ''}${v.artisan && o.product !== 'coffee' ? ' with Artisan' : ''}. Adds ${gold(o.price)} − ${o.inputCount} × ${gold(r.rawPrice)} = ${gold(o.price - o.inputCount * r.rawPrice)} per run. A run takes ${num(o.minutes)} minutes = ${num(o.days, 1)} days${o.cycleDays !== o.days ? `, and the refill waits for a morning: ${plural(o.cycleDays, 'day')} a run` : ''}, so ${gold(o.gainPerMachineDay)} per machine per day. ${num(o.count)} machines × ${num(o.runsPerMachine)} runs = room for ${num(o.capacityItems)} items.</li>`,
           )
           .join('')}
         ${r.plan.map((p) => `<li>${p.machine ? `${num(p.items)} → ${esc(p.machineName)}: ${num(p.outputs)} × ${esc(p.productName)}` : `${num(p.items)} sold raw`} = <strong>${gold(p.value)}</strong></li>`).join('')}
@@ -65,4 +66,4 @@ function render(v) {
     </details>`;
 }
 
-bindTool({ form, storageKey: 'st:keg-jar', render, assumes: (v) => ({ first: [`${v.quality === 'regular' ? 'normal' : v.quality} quality crops`] }) });
+bindTool({ form, storageKey: 'st:keg-jar', render, assumes: (v) => ({ first: [`${v.quality === 'regular' ? 'normal' : v.quality} quality crops`], then: [v.mornings ? 'machines refilled once each morning' : ''] }) });

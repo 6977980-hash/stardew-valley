@@ -12,9 +12,13 @@ const SHOP = { pierre: "Pierre's", jojamart: 'JojaMart', oasis: 'the Oasis' };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // The seeds Mayor Lewis gives every new farm (data/year-one.json start_seeds).
 const start = data.yearOne && data.yearOne.start_seeds;
+const desertField = form.querySelector('[data-desert]');
 const freeField = form.querySelector('[data-free-seeds]');
 // The free seeds only count on a Year 1 spring, when the box is ticked.
 const freeSeedsFor = (v) => (start && v.free && v.farmyear === '1' && v.season === 'spring' ? { crop: start.crop, qty: start.qty } : null);
+
+// The Oasis is always open from Year 2; in Year 1 it waits for this box.
+const desertFor = (v) => v.farmyear === '1' && !!v.desert;
 
 function render(v) {
   const greenhouse = v.season === 'greenhouse';
@@ -31,6 +35,7 @@ function render(v) {
     artisan: v.artisan,
     agriculturist: v.agri,
     farmYear: v.farmyear === '1' ? 1 : 2,
+    desert: desertFor(v),
     freeSeeds: freeSeedsFor(v),
   };
   let all = rankCrops(data.crops, data, situation);
@@ -51,6 +56,7 @@ function render(v) {
   }
   const when = greenhouse ? 'in the greenhouse' : `on ${cap(v.season)} ${situation.today}`;
   form.querySelector('[name="today"]').closest('.field').hidden = greenhouse;
+  if (desertField) desertField.hidden = v.farmyear !== '1';
   if (freeField) freeField.hidden = !(start && v.farmyear === '1' && v.season === 'spring');
 
   if (!ranked.length) {
@@ -129,7 +135,7 @@ function fertWait(name, s) {
     .filter((x) => x.fertilizer === fert.id)
     .map((x) => {
       const shop = x.shop === 'oasis' ? 'the Oasis' : 'Pierre';
-      if (x.weekday) return `${shop} sells it on Thursdays${s.farmYear === 1 ? ' once the bus is repaired' : ''}`;
+      if (x.weekday) return `${shop} sells it on Thursdays${s.farmYear === 1 && !s.desert ? ' once the bus is repaired' : ''}`;
       return `${shop} sells it from ${x.from_day ? `${cap(x.from_season)} ${x.from_day}` : `Year ${x.from_year}`}`;
     });
   return `No shop sells ${name} today${when.length ? `: ${when.join(' and ')}` : ''}.`;
@@ -150,6 +156,6 @@ bindTool({
     const jars = parseInt(v.jars, 10) || 0;
     const machines = kegs || jars ? [kegs && plural(kegs, 'Keg'), jars && plural(jars, 'Preserves Jar')].filter(Boolean).join(' and ') : 'no Kegs or Jars';
     const free = freeSeedsFor(v);
-    return { first: [v.farmyear === '1' ? 'Year 1' : 'Year 2 or later'], then: [machines, free ? `your ${free.qty} free ${start.seed}` : ''] };
+    return { first: [v.farmyear === '1' ? 'Year 1' : 'Year 2 or later'], then: [desertFor(v) ? 'desert open' : '', machines, free ? `your ${free.qty} free ${start.seed}` : ''] };
   },
 });

@@ -49,6 +49,8 @@ $year2_rows = array_values(
 	<p class="answer__lead"><strong>Short answer:</strong> planted on day 1<?php echo 'greenhouse' === $season ? ' and replanted all year' : ''; ?>, the most profitable <?php echo esc_html( 'greenhouse' === $season ? 'greenhouse' : strtolower( $label ) ); ?> crops per tile are <strong><?php echo esc_html( $top[0]['name'] ); ?></strong> (<?php echo esc_html( $g( $top[0]['profit'] ) ); ?>), <?php echo esc_html( $top[1]['name'] ); ?> (<?php echo esc_html( $g( $top[1]['profit'] ) ); ?>) and <?php echo esc_html( $top[2]['name'] ); ?> (<?php echo esc_html( $g( $top[2]['profit'] ) ); ?>), sold raw with no professions or fertilizer.</p>
 	<?php endif; ?>
 	<?php
+	$year1_url  = Stardew_Tools\Guides::guide_url( 'how-to-make-money-year-1' );
+	$year1_more = $year1_url ? ' A full first-year plan: <a href="' . esc_url( $year1_url ) . '">Making Money in Year 1</a>.' : '';
 	// Availability: Oasis seeds need the bus repaired, so name the best crop without it.
 	if ( $top && 'oasis' === $top[0]['seed_source'] ) {
 		$no_bus = null;
@@ -59,11 +61,11 @@ $year2_rows = array_values(
 			}
 		}
 		if ( $no_bus ) {
-			echo '<p><strong>Year 1 note:</strong> ' . esc_html( $top[0]['name'] ) . ' seeds are sold only at the Oasis, which you can reach once the bus is repaired. Without it, the best is ' . esc_html( $no_bus['name'] ) . ' (' . esc_html( $g( $no_bus['profit'] ) ) . ')' . ( $year2_rows ? '. ' . esc_html( implode( ' and ', wp_list_pluck( $year2_rows, 'name' ) ) ) . ' seeds are sold by Pierre only from Year 2, marked "Year 2+" in the table' : '' ) . '.</p>';
+			echo '<p><strong>Year 1 note:</strong> ' . esc_html( $top[0]['name'] ) . ' seeds are sold only at the Oasis, which you can reach once the bus is repaired. Without it, the best is ' . esc_html( $no_bus['name'] ) . ' (' . esc_html( $g( $no_bus['profit'] ) ) . ')' . ( $year2_rows ? '. ' . esc_html( implode( ' and ', wp_list_pluck( $year2_rows, 'name' ) ) ) . ' seeds are sold by Pierre only from Year 2, marked "Year 2+" in the table' : '' ) . '.' . $year1_more . '</p>';
 		}
 	}
 	if ( $year2_rows && ! ( $top && 'oasis' === $top[0]['seed_source'] ) && 'greenhouse' !== $season ) {
-		echo '<p><strong>Year 1 note:</strong> Pierre sells ' . esc_html( implode( ' and ', wp_list_pluck( $year2_rows, 'name' ) ) ) . ' seeds only from Year 2, so ' . ( count( $year2_rows ) > 1 ? 'they are' : 'it is' ) . ' marked "Year 2+" in the table. In Year 1 skip ' . ( count( $year2_rows ) > 1 ? 'those rows' : 'that row' ) . '.</p>';
+		echo '<p><strong>Year 1 note:</strong> Pierre sells ' . esc_html( implode( ' and ', wp_list_pluck( $year2_rows, 'name' ) ) ) . ' seeds only from Year 2, so ' . ( count( $year2_rows ) > 1 ? 'they are' : 'it is' ) . ' marked "Year 2+" in the table. In Year 1 skip ' . ( count( $year2_rows ) > 1 ? 'those rows' : 'that row' ) . '.' . $year1_more . '</p>';
 	}
 	if ( 'spring' === $season ) {
 		$sb     = isset( $answers['best_crops_festival']['strawberry'] ) ? $answers['best_crops_festival']['strawberry'] : null;

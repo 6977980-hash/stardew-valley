@@ -4,6 +4,13 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <p>Notable changes to <?php echo esc_html( $brand ); ?>, newest first.</p>
 
+<h2>December 26, 2026: desert and morning refills</h2>
+<ul>
+<li>New in <a href="<?php echo esc_url( home_url( '/what-to-plant/' ) ); ?>">What to Plant</a>: tick that your bus is repaired in Year 1 and the desert's seeds, such as Starfruit, are counted.</li>
+<li>New in <a href="<?php echo esc_url( home_url( '/keg-vs-preserves-jar/' ) ); ?>">Keg vs Preserves Jar</a>: tick that you refill your machines once each morning to see how many runs really fit. Results without the tick are the same as before.</li>
+<li>Crop, animal, villager, machine and Community Center pages show which version of each wiki page their numbers come from.</li>
+</ul>
+
 <h2>December 26, 2026: What to Plant and Fish Finder fixes</h2>
 <ul>
 <li>Fixed: a <a href="<?php echo esc_url( home_url( '/fish-finder/' ) ); ?>">Fish Finder</a> link with a time of day opened a "not found" page.</li>

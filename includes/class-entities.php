@@ -20,7 +20,7 @@ class Entities {
 	const TABLE_LABEL = 'Table: scrolls sideways on small screens';
 
 	/** Day the page templates' text last changed (shown as "Updated" with the data check date). */
-	const UPDATED = '2026-10-26';
+	const UPDATED = '2026-12-26';
 
 	/** Data files an entity type's pages are built from. */
 	public static function data_sets( $type ) {
@@ -573,14 +573,24 @@ class Entities {
 			} elseif ( 'animals' === $type && ! empty( $e['name'] ) ) {
 				$sources = array( $wiki . str_replace( ' ', '_', $e['name'] ), $wiki . 'Animals', $wiki . 'Marnie%27s_Ranch' );
 			}
+			if ( ! $sources && 'bundles' === $type ) {
+				$sources = array( $wiki . 'Bundles', $wiki . 'Remixed_Bundles' );
+			} elseif ( ! $sources && 'machines' === $type && ! empty( $e['name'] ) ) {
+				$sources = array( $wiki . str_replace( ' ', '_', $e['name'] ), $wiki . 'Artisan_Goods' );
+			}
+			// The exact version of each wiki page the data was read from, so a reader can see what
+			// it said then even if the wiki has been edited since.
+			$revisions = Data::revisions( $sets );
 			$src_links = array();
 			foreach ( $sources as $src ) {
 				$title       = str_replace( '_', ' ', rawurldecode( preg_replace( '/#.*$/', '', substr( $src, strlen( $wiki ) ) ) ) );
-				$src_links[] = '<a href="' . esc_url( $src ) . '" rel="noopener">' . esc_html( $title ) . '</a>';
+				$key         = Data::wiki_key( $src );
+				$rev         = isset( $revisions[ $key ] ) ? $revisions[ $key ] : 0;
+				$src_links[] = '<a href="' . esc_url( $src ) . '" rel="noopener">' . esc_html( $title ) . '</a>' . ( $rev ? ' (<a href="' . esc_url( $wiki . 'mediawiki/index.php?oldid=' . $rev ) . '" rel="noopener">version ' . (int) $rev . '</a>)' : '' );
 			}
 			$src_links = array_values( array_unique( $src_links ) );
 			?>
-			<p><?php if ( $src_links ) : ?>Source: the Stardew Valley Wiki pages <?php echo implode( ', ', $src_links ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>; each value is cross-checked on two wiki sources.<?php else : ?>Source: the <a href="https://stardewvalleywiki.com/" rel="noopener">Stardew Valley Wiki</a>; each value is cross-checked on two wiki sources.<?php endif; ?> Checked <?php echo esc_html( $data_checked ); ?>.<?php echo in_array( $type, self::AUTOLINK_TYPES, true ) ? ' Profit comes from our calculator engine.' : ''; ?> <a href="<?php echo esc_url( home_url( '/methodology/' ) ); ?>">Methodology</a> · <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Report a wrong number</a><?php echo $index ? ' · <a href="' . esc_url( $index ) . '">' . esc_html( self::types()[ $type ]['short'] ) . '</a>' : ''; ?></p>
+			<p><?php if ( $src_links ) : ?>Source: the Stardew Valley Wiki pages <?php echo implode( ', ', $src_links ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>; each value is cross-checked on two wiki sources. A version number opens the page as it was when we read it.<?php else : ?>Source: the <a href="https://stardewvalleywiki.com/" rel="noopener">Stardew Valley Wiki</a>; each value is cross-checked on two wiki sources.<?php endif; ?> Checked <?php echo esc_html( $data_checked ); ?>.<?php echo in_array( $type, self::AUTOLINK_TYPES, true ) ? ' Profit comes from our calculator engine.' : ''; ?> <a href="<?php echo esc_url( home_url( '/methodology/' ) ); ?>">Methodology</a> · <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Report a wrong number</a><?php echo $index ? ' · <a href="' . esc_url( $index ) . '">' . esc_html( self::types()[ $type ]['short'] ) . '</a>' : ''; ?></p>
 		</section>
 			<?php
 		}

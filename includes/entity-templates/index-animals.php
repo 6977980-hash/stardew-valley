@@ -57,6 +57,9 @@ $top = $rows[ $ids[0] ];
 <h2>Related</h2>
 <ul class="related-list">
 	<li><a href="<?php echo esc_url( $tool_url( 'animal-profit-calculator' ) ); ?>">Animal Profit Calculator</a><span>Hearts, mood and professions.</span></li>
+	<?php if ( $guide_url( 'most-profitable-animals' ) ) : ?>
+	<li><a href="<?php echo esc_url( $guide_url( 'most-profitable-animals' ) ); ?>">Most Profitable Animals</a><span>Every animal per day and per building, and which to buy first.</span></li>
+	<?php endif; ?>
 	<?php if ( $prices_u ) : ?>
 	<li><a href="<?php echo esc_url( $prices_u ); ?>">Animal Prices</a><span>Prices, Coop and Barn costs, payback with the building.</span></li>
 	<?php endif; ?>

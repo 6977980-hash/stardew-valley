@@ -51,10 +51,14 @@ $g  = function ( $n ) {
 				'spring'
 			);
 			stardew_tools_number( 'today', 'Day of the season', 1, 1, 28 );
-			stardew_tools_select( 'farmyear', 'Year', array( '1' => 'Year 1', '2' => 'Year 2 or later' ), '1', 'Pierre sells Garlic, Rice, Red Cabbage and Artichoke seeds from Year 2. In Year 1 the Oasis is left out: the desert opens once the bus is repaired. Fertilizer follows the same dates.' );
+			stardew_tools_select( 'farmyear', 'Year', array( '1' => 'Year 1', '2' => 'Year 2 or later' ), '1', 'Pierre sells Garlic, Rice, Red Cabbage and Artichoke seeds from Year 2. In Year 1 the Oasis is left out until you tick that the bus is repaired. Fertilizer follows the same dates.' );
 			stardew_tools_number( 'budget', 'Gold to spend on seeds', 500, 0, 10000000, 'Seeds and fertilizer for the first planting. Replanting is paid from your sales. Leave it empty for no limit.', true );
 			stardew_tools_number( 'tiles', 'Tiles you can plant', 15, 1, 5000 );
 			?>
+		</div>
+		<div class="check-row" data-desert>
+			<?php stardew_tools_checkbox( 'desert', 'The bus is repaired, so the desert is open' ); ?>
+			<p class="field__hint">Adds the Oasis: Starfruit, Rhubarb, Beet and Cactus Fruit seeds every day, and Deluxe Speed-Gro on Thursdays.</p>
 		</div>
 		<?php if ( $free ) : ?>
 		<div class="check-row" data-free-seeds>
@@ -106,7 +110,7 @@ $g  = function ( $n ) {
 	</ul>
 	<h3>Assumptions</h3>
 	<ul>
-		<li>Seeds come from the cheapest shop that sells them every day (Pierre's, JojaMart or the Oasis).</li>
+		<li>Seeds come from the cheapest shop that sells them every day (Pierre's, JojaMart or the Oasis). In Year 1 the Oasis only counts when you tick that the bus is repaired; from Year 2 it always counts.</li>
 		<li>Single-harvest crops are replanted on harvest day, first with free seeds you have left and then with seeds paid from sales. The plan does not check that the gold is in hand that day: goods still in a keg or jar are paid for later, so keep some gold back.</li>
 		<li>Pierre sells Basic Fertilizer and Speed-Gro from Spring 15 of Year 1, and Quality Fertilizer and Deluxe Speed-Gro from Year 2. The Oasis sells Deluxe Speed-Gro on Thursdays. On other days the plan counts on fertilizer you already have.</li>
 		<li>Machine products ignore crop quality, as in the game.</li>
