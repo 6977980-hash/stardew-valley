@@ -1,0 +1,274 @@
+{
+ "schema": "stardew-tools/honey@1",
+ "game_version": "1.6.15",
+ "generated": "2026-12-26",
+ "last_verified": "2026-12-26",
+ "source": "Stardew Valley Wiki (CC BY-NC-SA 3.0)",
+ "sources": [
+  {
+   "title": "Honey",
+   "url": "https://stardewvalleywiki.com/Honey",
+   "revid": 193293
+  },
+  {
+   "title": "Bee House",
+   "url": "https://stardewvalleywiki.com/Bee_House",
+   "revid": 191201
+  },
+  {
+   "title": "Mead",
+   "url": "https://stardewvalleywiki.com/Mead",
+   "revid": 190688
+  }
+ ],
+ "rules": {
+  "nights": {
+   "value": 4,
+   "evidence": "place a Bee House on the farm during any season but winter, and wait 4 nights",
+   "sources": [
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ]
+  },
+  "no_winter": {
+   "value": true,
+   "evidence": "produced by the Bee House every 4 days in every season other than Winter in the valley, and in every season on Ginger Island",
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    }
+   ]
+  },
+  "not_indoors": {
+   "value": true,
+   "evidence": "Bee houses can be placed indoors ( e.g., in the Greenhouse ) but will not produce honey there",
+   "sources": [
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ]
+  },
+  "range": {
+   "value": 5,
+   "evidence": "within 5 tiles in any cardinal direction of a blooming flower (for a total area of 60, excluding the tile the Bee House is placed on)",
+   "sources": [
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ]
+  },
+  "range_tiles": {
+   "value": 60,
+   "evidence": "for a total area of 60, excluding the tile the Bee House is placed on",
+   "sources": [
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ]
+  },
+  "closest_flower": {
+   "value": true,
+   "evidence": "When there is more than one type of flower within range, the closest flower takes priority",
+   "sources": [
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ]
+  },
+  "type_at_harvest": {
+   "value": true,
+   "evidence": "The honey type is determined when harvested, rather than when it becomes ready",
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    }
+   ]
+  },
+  "flower_kept": {
+   "value": true,
+   "evidence": "Flowers are not consumed when a hive produces honey, and multiple hives can make honey from the same flower",
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    }
+   ]
+  },
+  "flower_factor": {
+   "value": 2,
+   "evidence": "base honey sell price + (base flower sell price &#215; 2)",
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    }
+   ]
+  },
+  "wild_price": {
+   "value": 100,
+   "evidence": "N/A (Wild Honey) Spring Summer Fall N/A 100g",
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    }
+   ]
+  },
+  "mead_price": {
+   "value": 300,
+   "evidence": "The sell price of Mead is 300g",
+   "sources": [
+    {
+     "title": "Mead",
+     "url": "https://stardewvalleywiki.com/Mead",
+     "revid": 190688
+    }
+   ]
+  },
+  "mead_hours": {
+   "value": 10,
+   "evidence": "made from placing Honey inside a Keg , taking 10 hours",
+   "sources": [
+    {
+     "title": "Mead",
+     "url": "https://stardewvalleywiki.com/Mead",
+     "revid": 190688
+    }
+   ]
+  }
+ },
+ "flowers": [
+  {
+   "crop": "blue-jazz",
+   "name": "Blue Jazz",
+   "honey_price": 200,
+   "artisan_price": 280,
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    },
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ],
+   "verification_status": "cross-checked"
+  },
+  {
+   "crop": "fairy-rose",
+   "name": "Fairy Rose",
+   "honey_price": 680,
+   "artisan_price": 952,
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    },
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ],
+   "verification_status": "cross-checked"
+  },
+  {
+   "crop": "poppy",
+   "name": "Poppy",
+   "honey_price": 380,
+   "artisan_price": 532,
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    },
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ],
+   "verification_status": "cross-checked"
+  },
+  {
+   "crop": "summer-spangle",
+   "name": "Summer Spangle",
+   "honey_price": 280,
+   "artisan_price": 392,
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    },
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ],
+   "verification_status": "cross-checked"
+  },
+  {
+   "crop": "sunflower",
+   "name": "Sunflower",
+   "honey_price": 260,
+   "artisan_price": 364,
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    },
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ],
+   "verification_status": "cross-checked"
+  },
+  {
+   "crop": "tulip",
+   "name": "Tulip",
+   "honey_price": 160,
+   "artisan_price": 224,
+   "sources": [
+    {
+     "title": "Honey",
+     "url": "https://stardewvalleywiki.com/Honey",
+     "revid": 193293
+    },
+    {
+     "title": "Bee House",
+     "url": "https://stardewvalleywiki.com/Bee_House",
+     "revid": 191201
+    }
+   ],
+   "verification_status": "cross-checked"
+  }
+ ]
+}

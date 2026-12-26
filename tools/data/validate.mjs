@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const load = (f) => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'));
 
-export function validate({ crops, fertilizers, machines, professions, seasons, greenhouse, fishponds, animals, skills, crafting, gifts, bundles, casks, dehydrator, buildings, fruittrees, yearone, gingerisland, fish }) {
+export function validate({ crops, fertilizers, machines, professions, seasons, greenhouse, fishponds, animals, skills, crafting, gifts, bundles, casks, dehydrator, buildings, fruittrees, yearone, gingerisland, fish, honey }) {
   const errors = [];
   const err = (where, msg) => errors.push(`${where}: ${msg}`);
   const isInt = (n, min = 0) => Number.isInteger(n) && n >= min;
@@ -22,7 +22,7 @@ export function validate({ crops, fertilizers, machines, professions, seasons, g
     }
   };
 
-  for (const [file, d] of Object.entries({ crops, fertilizers, machines, professions, seasons, greenhouse, fishponds, animals, skills, crafting, gifts, bundles, casks, dehydrator, buildings, fruittrees, yearone, gingerisland, fish }).filter(([, d]) => d)) {
+  for (const [file, d] of Object.entries({ crops, fertilizers, machines, professions, seasons, greenhouse, fishponds, animals, skills, crafting, gifts, bundles, casks, dehydrator, buildings, fruittrees, yearone, gingerisland, fish, honey }).filter(([, d]) => d)) {
     if (!/^stardew-tools\/\w+@\d+$/.test(d.schema || '')) err(file, 'missing schema tag');
     if (!/^\d+\.\d+(\.\d+)?$/.test(d.game_version || '')) err(file, 'missing game_version');
   }
@@ -269,6 +269,18 @@ export function validate({ crops, fertilizers, machines, professions, seasons, g
     }
     for (const k of ['start_gold', 'start_seeds', 'egg_festival']) checkSources(`year-one ${k}`, yearone[k].sources);
   }
+  if (honey) {
+    for (const [k, r] of Object.entries(honey.rules)) {
+      if (!r.evidence || r.value == null) err('honey', `rule ${k}`);
+      checkSources(`honey ${k}`, r.sources);
+    }
+    for (const f of honey.flowers) {
+      const c = crops.crops.find((x) => x.id === f.crop);
+      if (!c || c.category !== 'flower') err('honey', `unknown flower ${f.crop}`);
+      else if (f.honey_price !== honey.rules.wild_price.value + honey.rules.flower_factor.value * c.base_price) err('honey', `${f.crop} price`);
+      if (f.sources.length < 2) err('honey', `${f.crop} needs two sources`);
+    }
+  }
   if (gingerisland) {
     const gi = gingerisland;
     const facts = [gi.getting_there.boat_repair, gi.getting_there.ticket, gi.walnuts.total, gi.walnuts.all_unlocks, ...Object.values(gi.farm), ...gi.walnuts.unlocks];
@@ -330,10 +342,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     yearone: load('year-one.json'),
     gingerisland: load('ginger-island.json'),
     fish: load('fish.json'),
+    honey: load('honey.json'),
   });
   if (errors.length) {
     console.error(`Data validation failed (${errors.length}):\n  ` + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('Data valid: crops, fertilizers, machines, professions, seasons, greenhouse, fishponds, animals, skills, crafting, gifts, bundles, casks, dehydrator, buildings, fruittrees, year-one, ginger-island, fish');
+  console.log('Data valid: crops, fertilizers, machines, professions, seasons, greenhouse, fishponds, animals, skills, crafting, gifts, bundles, casks, dehydrator, buildings, fruittrees, year-one, ginger-island, fish, honey');
 }

@@ -2,7 +2,7 @@
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.29.0
+Stable tag: 0.30.0
 License: GPL-2.0-or-later
 
 Core plugin for StardewTools.net: brand identity, SEO foundation, ad slots, site pages and the bundled Stardew Tools Theme.
@@ -15,6 +15,13 @@ After each deploy the plugin re-runs its page installers once and purges LiteSpe
 itself. The Hostinger CDN is separate: purge it in hPanel > Website > Cache Manager.
 
 == Changelog ==
+
+= 0.30.0 (2026-12-26) =
+* New tool /honey-profit-calculator/: best flower for Bee Houses by season, days to collect (including when to leave honey inside until the bloom), Artisan and Mead. Data in honey.json (tools/data/import-honey.mjs), engine/honey.js.
+* Last day to plant: a section on every outdoor crop page (by Speed-Gro type, and the last day that still pays for the seed) and a table on Best Spring, Summer and Fall Crops (entities.json `deadline`).
+* What to Plant: "Can a mix of crops earn more?" under the pick, a planting calendar with several crops that checks tiles and gold in hand every day (engine/mix.js, a small linear program rounded to whole tiles). The single-crop ranking is unchanged.
+* Consent: visitors whose browser is in a European time zone are asked before Google Analytics loads (assets/js/consent.js); consent mode defaults to denied for the EEA, UK and Switzerland. With AdSense on, Google's own certified message takes over: switch on consent mode under AdSense > Privacy & messaging. The privacy policy says so.
+* Ads never show on /data/, whose downloads carry the wiki's non-commercial license.
 
 = 0.29.0 (2026-12-26) =
 * What to Plant: "The bus is repaired, so the desert is open" (Year 1 only, off by default) adds the Oasis seeds and its Thursday Deluxe Speed-Gro. Keg vs Preserves Jar: "I refill my machines once each morning" (off by default) rounds each run up to whole days; allocate() takes `mornings`. Results with both boxes empty are unchanged.

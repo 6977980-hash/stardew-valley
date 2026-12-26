@@ -94,6 +94,10 @@ $g  = function ( $n ) {
 	<p class="result-assumes" data-assumes></p>
 	<p class="result-summary" data-summary role="status" aria-live="polite"></p>
 	<div data-pick></div>
+	<details class="math-details" data-mix>
+		<summary>Can a mix of crops earn more?</summary>
+		<div data-mix-out role="status" aria-live="polite"></div>
+	</details>
 	<div class="table-wrap" data-results></div>
 </section>
 
@@ -105,8 +109,9 @@ $g  = function ( $n ) {
 		<li><strong>Time:</strong> only crops that can still be harvested before they die are considered. Crops that also grow next season keep going into it.</li>
 		<li><strong>Gold:</strong> your gold pays for one seed (and fertilizer) per tile today. If it does not cover every tile, the crop is planted on as many tiles as you can afford.</li>
 		<li><strong>Machines:</strong> kegs and jars you have free are filled with the harvest when that earns more than selling raw, from the first harvest until one shared end day: the last harvest of any crop in the list. When a crop in the list carries on into the next season, the machines of every crop are counted until then, so the comparison is fair. The result names that day.</li>
-		<li><strong>One crop:</strong> each plan fills your tiles with one crop. A mix of crops can earn more and is not compared here.</li>
+		<li><strong>One crop:</strong> the pick and the list fill your tiles with one crop. Open "Can a mix of crops earn more?" under the pick for a planting calendar with several crops.</li>
 		<li><strong>Total:</strong> the crop with the most profit across all your planted tiles wins. The reasons compare it with the runner-up.</li>
+		<li><strong>Mixed plan:</strong> it looks at every crop on every day and finds the planting calendar that earns the most, with two checks each day: you never use more tiles than you have, and you never spend gold you do not have yet. Crops and planting days that add almost nothing are left out, so the plan stays easy to follow.</li>
 	</ul>
 	<h3>Assumptions</h3>
 	<ul>
@@ -114,6 +119,7 @@ $g  = function ( $n ) {
 		<li>Single-harvest crops are replanted on harvest day, first with free seeds you have left and then with seeds paid from sales. The plan does not check that the gold is in hand that day: goods still in a keg or jar are paid for later, so keep some gold back.</li>
 		<li>Pierre sells Basic Fertilizer and Speed-Gro from Spring 15 of Year 1, and Quality Fertilizer and Deluxe Speed-Gro from Year 2. The Oasis sells Deluxe Speed-Gro on Thursdays. On other days the plan counts on fertilizer you already have.</li>
 		<li>Machine products ignore crop quality, as in the game.</li>
+		<li>The mixed plan sells every harvest raw on the day it is picked (use the shipping bin and the gold comes the next morning, so sell to Pierre when you need it the same day). It leaves Kegs and Jars out and counts nothing after day 28. Harvests are averages, so your gold can differ by a little on a given day.</li>
 	</ul>
 </section>
 <?php

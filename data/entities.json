@@ -126,6 +126,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 7,
+            "season": "fall",
+            "day": 21
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 5,
+            "season": "fall",
+            "day": 23
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "fall",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 21
+        },
+        "paying_profit": 81,
+        "last_profit": 81
+      },
       "products": [
         {
           "machine": "Keg",
@@ -454,6 +488,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 28,
+            "season": "summer",
+            "day": 28
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 25,
+            "season": "fall",
+            "day": 3
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 21,
+            "season": "fall",
+            "day": 7
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 18,
+            "season": "fall",
+            "day": 10
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -661,6 +726,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 8,
+            "season": "fall",
+            "day": 20
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 7,
+            "season": "fall",
+            "day": 21
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 5,
+            "season": "fall",
+            "day": 23
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 20
+        },
+        "paying_profit": 132,
+        "last_profit": 132
+      },
       "products": [
         {
           "machine": "Keg",
@@ -874,6 +973,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 5,
+            "season": "fall",
+            "day": 23
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 4,
+            "season": "fall",
+            "day": 24
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "fall",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 22
+        },
+        "paying_profit": 81,
+        "last_profit": 81
+      },
       "products": [
         {
           "machine": "Keg",
@@ -1093,6 +1226,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 7,
+            "season": "spring",
+            "day": 21
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 6,
+            "season": "spring",
+            "day": 22
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 5,
+            "season": "spring",
+            "day": 23
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 21
+        },
+        "paying_profit": 20,
+        "last_profit": 20
+      },
       "products": [],
       "machine_gain": [],
       "greenhouse": {
@@ -1288,6 +1455,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 13,
+            "season": "summer",
+            "day": 15
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 11,
+            "season": "summer",
+            "day": 17
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 9,
+            "season": "summer",
+            "day": 19
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 15
+        },
+        "paying_profit": 72,
+        "last_profit": 72
+      },
       "products": [
         {
           "machine": "Keg",
@@ -1507,6 +1708,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 4,
+            "season": "fall",
+            "day": 24
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 3,
+            "season": "fall",
+            "day": 25
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 3,
+            "season": "fall",
+            "day": 25
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 2,
+            "season": "fall",
+            "day": 26
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 24
+        },
+        "paying_profit": 31,
+        "last_profit": 31
+      },
       "products": [
         {
           "machine": "Keg",
@@ -1717,6 +1952,37 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 8,
+            "season": "fall",
+            "day": 20
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 7,
+            "season": "fall",
+            "day": 21
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 5,
+            "season": "fall",
+            "day": 23
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -1876,6 +2142,7 @@
         }
       ],
       "plantings": [],
+      "deadline": null,
       "products": [
         {
           "machine": "Keg",
@@ -2081,6 +2348,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 3,
+            "season": "spring",
+            "day": 25
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 2,
+            "season": "spring",
+            "day": 26
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 2,
+            "season": "spring",
+            "day": 26
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 2,
+            "season": "spring",
+            "day": 26
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -2300,6 +2598,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 12,
+            "season": "spring",
+            "day": 16
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 10,
+            "season": "spring",
+            "day": 18
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 9,
+            "season": "spring",
+            "day": 19
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 8,
+            "season": "spring",
+            "day": 20
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 16
+        },
+        "paying_profit": 97,
+        "last_profit": 97
+      },
       "products": [
         {
           "machine": "Keg",
@@ -2606,6 +2938,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 10,
+            "season": "summer",
+            "day": 18
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 7,
+            "season": "summer",
+            "day": 21
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -2831,6 +3194,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 14,
+            "season": "fall",
+            "day": 14
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 12,
+            "season": "fall",
+            "day": 16
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 10,
+            "season": "fall",
+            "day": 18
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 9,
+            "season": "fall",
+            "day": 19
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 6
+        },
+        "paying_profit": 1,
+        "last_profit": -100
+      },
       "products": [
         {
           "machine": "Keg",
@@ -3051,6 +3448,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 7,
+            "season": "fall",
+            "day": 21
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 5,
+            "season": "fall",
+            "day": 23
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "fall",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 16
+        },
+        "paying_profit": 78,
+        "last_profit": -81
+      },
       "products": [
         {
           "machine": "Keg",
@@ -3245,6 +3676,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 5,
+            "season": "fall",
+            "day": 23
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 4,
+            "season": "fall",
+            "day": 24
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 3,
+            "season": "fall",
+            "day": 25
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 3,
+            "season": "fall",
+            "day": 25
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 23
+        },
+        "paying_profit": 41,
+        "last_profit": 41
+      },
       "products": [
         {
           "machine": "Keg",
@@ -3471,6 +3936,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 12,
+            "season": "fall",
+            "day": 16
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 10,
+            "season": "fall",
+            "day": 18
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 9,
+            "season": "fall",
+            "day": 19
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 8,
+            "season": "fall",
+            "day": 20
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 16
+        },
+        "paying_profit": 93,
+        "last_profit": 93
+      },
       "products": [],
       "machine_gain": [],
       "greenhouse": {
@@ -3674,6 +4173,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 3,
+            "season": "spring",
+            "day": 25
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 3,
+            "season": "spring",
+            "day": 25
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 2,
+            "season": "spring",
+            "day": 26
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 24
+        },
+        "paying_profit": 21,
+        "last_profit": 21
+      },
       "products": [
         {
           "machine": "Keg",
@@ -3897,6 +4430,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 10,
+            "season": "fall",
+            "day": 18
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 8,
+            "season": "fall",
+            "day": 20
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 7,
+            "season": "fall",
+            "day": 21
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 18
+        },
+        "paying_profit": 21,
+        "last_profit": 21
+      },
       "products": [
         {
           "machine": "Keg",
@@ -4108,6 +4675,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 10,
+            "season": "spring",
+            "day": 18
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 8,
+            "season": "spring",
+            "day": 20
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 7,
+            "season": "spring",
+            "day": 21
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 6,
+            "season": "spring",
+            "day": 22
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 15
+        },
+        "paying_profit": 21,
+        "last_profit": -20
+      },
       "products": [
         {
           "machine": "Keg",
@@ -4349,6 +4950,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 11,
+            "season": "summer",
+            "day": 17
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 9,
+            "season": "summer",
+            "day": 19
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 7,
+            "season": "summer",
+            "day": 21
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 15
+        },
+        "paying_profit": 16,
+        "last_profit": -35
+      },
       "products": [
         {
           "machine": "Keg",
@@ -4539,6 +5174,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 5,
+            "season": "summer",
+            "day": 23
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 4,
+            "season": "summer",
+            "day": 24
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 3,
+            "season": "summer",
+            "day": 25
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 3,
+            "season": "summer",
+            "day": 25
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 23
+        },
+        "paying_profit": 2,
+        "last_profit": 2
+      },
       "products": [
         {
           "machine": "Keg",
@@ -4750,6 +5419,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 6,
+            "season": "spring",
+            "day": 22
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 5,
+            "season": "spring",
+            "day": 23
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 22
+        },
+        "paying_profit": 41,
+        "last_profit": 41
+      },
       "products": [
         {
           "machine": "Keg",
@@ -4969,6 +5672,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 12,
+            "season": "summer",
+            "day": 16
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 10,
+            "season": "summer",
+            "day": 18
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 9,
+            "season": "summer",
+            "day": 19
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 16
+        },
+        "paying_profit": 172,
+        "last_profit": 172
+      },
       "products": [
         {
           "machine": "Keg",
@@ -5179,6 +5916,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 3,
+            "season": "spring",
+            "day": 25
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 3,
+            "season": "spring",
+            "day": 25
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 2,
+            "season": "spring",
+            "day": 26
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 24
+        },
+        "paying_profit": 15,
+        "last_profit": 15
+      },
       "products": [
         {
           "machine": "Keg",
@@ -5398,6 +6169,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 14,
+            "season": "summer",
+            "day": 14
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 12,
+            "season": "summer",
+            "day": 16
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 10,
+            "season": "summer",
+            "day": 18
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 9,
+            "season": "summer",
+            "day": 19
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -5587,6 +6389,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 7,
+            "season": "summer",
+            "day": 21
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 5,
+            "season": "summer",
+            "day": 23
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "summer",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 21
+        },
+        "paying_profit": 41,
+        "last_profit": 41
+      },
       "products": [],
       "machine_gain": [],
       "greenhouse": {
@@ -5777,6 +6613,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 6,
+            "season": "spring",
+            "day": 22
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 5,
+            "season": "spring",
+            "day": 23
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 22
+        },
+        "paying_profit": 51,
+        "last_profit": 51
+      },
       "products": [
         {
           "machine": "Keg",
@@ -5976,6 +6846,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 7,
+            "season": "winter",
+            "day": 21
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 6,
+            "season": "winter",
+            "day": 22
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 5,
+            "season": "winter",
+            "day": 23
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "winter",
+            "day": 24
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -6171,6 +7072,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 13,
+            "season": "fall",
+            "day": 15
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 11,
+            "season": "fall",
+            "day": 17
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 9,
+            "season": "fall",
+            "day": 19
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 8,
+            "season": "fall",
+            "day": 20
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 15
+        },
+        "paying_profit": 223,
+        "last_profit": 223
+      },
       "products": [
         {
           "machine": "Keg",
@@ -6405,6 +7340,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 5,
+            "season": "summer",
+            "day": 23
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 4,
+            "season": "summer",
+            "day": 24
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "summer",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 22
+        },
+        "paying_profit": 51,
+        "last_profit": 51
+      },
       "products": [
         {
           "machine": "Keg",
@@ -6612,6 +7581,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 9,
+            "season": "summer",
+            "day": 19
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 19
+        },
+        "paying_profit": 163,
+        "last_profit": 163
+      },
       "products": [
         {
           "machine": "Keg",
@@ -6816,6 +7819,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 13,
+            "season": "spring",
+            "day": 15
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 11,
+            "season": "spring",
+            "day": 17
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 9,
+            "season": "spring",
+            "day": 19
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 8,
+            "season": "spring",
+            "day": 20
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 15
+        },
+        "paying_profit": 122,
+        "last_profit": 122
+      },
       "products": [
         {
           "machine": "Keg",
@@ -6996,6 +8033,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 13,
+            "season": "summer",
+            "day": 15
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 11,
+            "season": "summer",
+            "day": 17
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 9,
+            "season": "summer",
+            "day": 19
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 15
+        },
+        "paying_profit": 357,
+        "last_profit": 357
+      },
       "products": [
         {
           "machine": "Keg",
@@ -7189,6 +8260,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 8,
+            "season": "spring",
+            "day": 20
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 7,
+            "season": "spring",
+            "day": 21
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 6,
+            "season": "spring",
+            "day": 22
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 5,
+            "season": "spring",
+            "day": 23
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -7373,6 +8475,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 7,
+            "season": "summer",
+            "day": 21
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 5,
+            "season": "summer",
+            "day": 23
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 20
+        },
+        "paying_profit": 41,
+        "last_profit": 41
+      },
       "products": [],
       "machine_gain": [],
       "greenhouse": {
@@ -7568,6 +8704,37 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 5,
+            "season": "summer",
+            "day": 23
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 4,
+            "season": "summer",
+            "day": 24
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "summer",
+            "day": 24
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -7856,6 +9023,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 8,
+            "season": "fall",
+            "day": 20
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 7,
+            "season": "fall",
+            "day": 21
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 5,
+            "season": "fall",
+            "day": 23
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 12
+        },
+        "paying_profit": 37,
+        "last_profit": -44
+      },
       "products": [],
       "machine_gain": [],
       "greenhouse": {
@@ -8046,6 +9247,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 24,
+            "season": "fall",
+            "day": 4
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 21,
+            "season": "fall",
+            "day": 7
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 18,
+            "season": "fall",
+            "day": 10
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 16,
+            "season": "fall",
+            "day": 12
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [],
       "machine_gain": [],
       "greenhouse": {
@@ -8221,6 +9453,37 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 10,
+            "season": "summer",
+            "day": 18
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 7,
+            "season": "summer",
+            "day": 21
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 6,
+            "season": "summer",
+            "day": 22
+          }
+        ],
+        "paying": null,
+        "paying_profit": null,
+        "last_profit": null
+      },
       "products": [
         {
           "machine": "Keg",
@@ -8434,6 +9697,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 11,
+            "season": "summer",
+            "day": 17
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 9,
+            "season": "summer",
+            "day": 19
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 8,
+            "season": "summer",
+            "day": 20
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 7,
+            "season": "summer",
+            "day": 21
+          }
+        ],
+        "paying": {
+          "season": "summer",
+          "day": 17
+        },
+        "paying_profit": 14,
+        "last_profit": 14
+      },
       "products": [
         {
           "machine": "Keg",
@@ -8648,6 +9945,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 6,
+            "season": "spring",
+            "day": 22
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 5,
+            "season": "spring",
+            "day": 23
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 4,
+            "season": "spring",
+            "day": 24
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 22
+        },
+        "paying_profit": 10,
+        "last_profit": 10
+      },
       "products": [],
       "machine_gain": [],
       "greenhouse": {
@@ -8830,6 +10161,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 8,
+            "season": "spring",
+            "day": 20
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 7,
+            "season": "spring",
+            "day": 21
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 6,
+            "season": "spring",
+            "day": 22
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 5,
+            "season": "spring",
+            "day": 23
+          }
+        ],
+        "paying": {
+          "season": "spring",
+          "day": 20
+        },
+        "paying_profit": 9,
+        "last_profit": 9
+      },
       "products": [
         {
           "machine": "Keg",
@@ -9114,6 +10479,40 @@
           "paying_fertilizers": []
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 4,
+            "season": "fall",
+            "day": 24
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 3,
+            "season": "fall",
+            "day": 25
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 3,
+            "season": "fall",
+            "day": 25
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 2,
+            "season": "fall",
+            "day": 26
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 24
+        },
+        "paying_profit": 15,
+        "last_profit": 15
+      },
       "products": [
         {
           "machine": "Keg",
@@ -9298,6 +10697,40 @@
           ]
         }
       ],
+      "deadline": {
+        "dates": [
+          {
+            "fertilizer": null,
+            "growth": 10,
+            "season": "fall",
+            "day": 18
+          },
+          {
+            "fertilizer": "speed-gro",
+            "growth": 8,
+            "season": "fall",
+            "day": 20
+          },
+          {
+            "fertilizer": "deluxe-speed-gro",
+            "growth": 7,
+            "season": "fall",
+            "day": 21
+          },
+          {
+            "fertilizer": "hyper-speed-gro",
+            "growth": 6,
+            "season": "fall",
+            "day": 22
+          }
+        ],
+        "paying": {
+          "season": "fall",
+          "day": 18
+        },
+        "paying_profit": 102,
+        "last_profit": 102
+      },
       "products": [
         {
           "machine": "Keg",

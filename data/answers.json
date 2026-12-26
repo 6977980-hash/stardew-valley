@@ -1319,6 +1319,218 @@
       }
     ]
   },
+  "honey": {
+    "mead": 300,
+    "mead_artisan": 420,
+    "seasons": {
+      "spring": [
+        {
+          "id": "blue-jazz",
+          "name": "Blue Jazz",
+          "price": 200,
+          "artisan": 280,
+          "bloom": 8,
+          "days": [
+            8,
+            12,
+            16,
+            20,
+            24,
+            28
+          ],
+          "honeys": 6,
+          "flower_honeys": 6,
+          "seed": 30,
+          "per_house": 1200,
+          "total": 1170
+        },
+        {
+          "id": "tulip",
+          "name": "Tulip",
+          "price": 160,
+          "artisan": 224,
+          "bloom": 7,
+          "days": [
+            7,
+            11,
+            15,
+            19,
+            23,
+            27
+          ],
+          "honeys": 6,
+          "flower_honeys": 6,
+          "seed": 20,
+          "per_house": 960,
+          "total": 940
+        },
+        {
+          "id": null,
+          "name": "Wild Honey",
+          "price": 100,
+          "artisan": 140,
+          "bloom": null,
+          "days": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25
+          ],
+          "honeys": 6,
+          "flower_honeys": 0,
+          "seed": 0,
+          "per_house": 600,
+          "total": 600
+        }
+      ],
+      "summer": [
+        {
+          "id": "poppy",
+          "name": "Poppy",
+          "price": 380,
+          "artisan": 532,
+          "bloom": 8,
+          "days": [
+            8,
+            12,
+            16,
+            20,
+            24,
+            28
+          ],
+          "honeys": 6,
+          "flower_honeys": 6,
+          "seed": 100,
+          "per_house": 2280,
+          "total": 2180
+        },
+        {
+          "id": "summer-spangle",
+          "name": "Summer Spangle",
+          "price": 280,
+          "artisan": 392,
+          "bloom": 9,
+          "days": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25
+          ],
+          "honeys": 6,
+          "flower_honeys": 5,
+          "seed": 50,
+          "per_house": 1500,
+          "total": 1450
+        },
+        {
+          "id": "sunflower",
+          "name": "Sunflower",
+          "price": 260,
+          "artisan": 364,
+          "bloom": 9,
+          "days": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25
+          ],
+          "honeys": 6,
+          "flower_honeys": 5,
+          "seed": 125,
+          "per_house": 1400,
+          "total": 1275
+        },
+        {
+          "id": null,
+          "name": "Wild Honey",
+          "price": 100,
+          "artisan": 140,
+          "bloom": null,
+          "days": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25
+          ],
+          "honeys": 6,
+          "flower_honeys": 0,
+          "seed": 0,
+          "per_house": 600,
+          "total": 600
+        }
+      ],
+      "fall": [
+        {
+          "id": "fairy-rose",
+          "name": "Fairy Rose",
+          "price": 680,
+          "artisan": 952,
+          "bloom": 13,
+          "days": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25
+          ],
+          "honeys": 6,
+          "flower_honeys": 4,
+          "seed": 200,
+          "per_house": 2920,
+          "total": 2720
+        },
+        {
+          "id": "sunflower",
+          "name": "Sunflower",
+          "price": 260,
+          "artisan": 364,
+          "bloom": 9,
+          "days": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25
+          ],
+          "honeys": 6,
+          "flower_honeys": 5,
+          "seed": 125,
+          "per_house": 1400,
+          "total": 1275
+        },
+        {
+          "id": null,
+          "name": "Wild Honey",
+          "price": 100,
+          "artisan": 140,
+          "bloom": null,
+          "days": [
+            5,
+            9,
+            13,
+            17,
+            21,
+            25
+          ],
+          "honeys": 6,
+          "flower_honeys": 0,
+          "seed": 0,
+          "per_house": 600,
+          "total": 600
+        }
+      ]
+    }
+  },
   "guides": {
     "kegs": [
       {

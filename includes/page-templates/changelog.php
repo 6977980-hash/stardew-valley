@@ -4,6 +4,14 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <p>Notable changes to <?php echo esc_html( $brand ); ?>, newest first.</p>
 
+<h2>December 26, 2026: honey, last planting days and mixed crops</h2>
+<ul>
+<li>New tool: the <a href="<?php echo esc_url( home_url( '/honey-profit-calculator/' ) ); ?>">Honey Profit Calculator</a> finds the best flower for your Bee Houses and the days to collect.</li>
+<li>New in <a href="<?php echo esc_url( home_url( '/what-to-plant/' ) ); ?>">What to Plant</a>: open "Can a mix of crops earn more?" for a planting calendar with several crops that fits your gold and tiles every day.</li>
+<li>Crop pages and the Best Spring, Summer and Fall Crops pages show the last day to plant each crop, and the last day that still pays for the seed.</li>
+<li>Visitors in Europe and the United Kingdom are asked before Google Analytics loads. Anyone can change the choice in the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>.</li>
+</ul>
+
 <h2>December 26, 2026: desert and morning refills</h2>
 <ul>
 <li>New in <a href="<?php echo esc_url( home_url( '/what-to-plant/' ) ); ?>">What to Plant</a>: tick that your bus is repaired in Year 1 and the desert's seeds, such as Starfruit, are counted.</li>

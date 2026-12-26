@@ -42,6 +42,30 @@ export function buildEntities(data, crops) {
     return { last_planting_day: d.day, last_planting_season: d.season };
   };
 
+  // The deadline page answer: the last date for one harvest with each speed fertilizer, and the last
+  // date a planting still earns back its seed (raw, level 0, no fertilizer), counted over every
+  // season the crop lives through.
+  const speedFerts = [null, 'speed-gro', 'deluxe-speed-gro', 'hyper-speed-gro'];
+  const deadline = (c) => {
+    const s = c.seasons.map((x) => x.toLowerCase())[0];
+    const opts = { plantSeason: s, seasons, daysPerSeason: data.seasons.days_per_season };
+    const date = (n) => (n ? dayToSeasonDay(n, s, opts) : null);
+    const last = lastPlantingDay(c, opts);
+    if (!last) return null;
+    let paying = null;
+    if (SHOPS.some((k) => c.seed_prices[k] > 0)) for (let d = last; d >= 1 && !paying; d--) if (profit(c, { plantSeason: s, plantDay: d }).profit > 0) paying = d;
+    return {
+      dates: speedFerts.map((id) => {
+        const f = id ? data.fertilizers.fertilizers.find((x) => x.id === id) : null;
+        const speed = f ? f.speed : 0;
+        return { fertilizer: id, growth: growthDays(c, { fertilizerSpeed: speed }), ...date(lastPlantingDay(c, { ...opts, fertilizerSpeed: speed })) };
+      }),
+      paying: date(paying),
+      paying_profit: paying ? r0(profit(c, { plantSeason: s, plantDay: paying }).profit) : null,
+      last_profit: paying ? r0(profit(c, { plantSeason: s, plantDay: last }).profit) : null,
+    };
+  };
+
   // What else a crop is for: Community Center bundles, crafting recipes and gifts. Each part is
   // empty when its data file isn't loaded.
   const roomName = new Map(((data.bundles || {}).rooms || []).map((r) => [r.id, r.name]));
@@ -142,6 +166,7 @@ export function buildEntities(data, crops) {
       items_per_harvest: { level0: r2(expectedItems(c, 0)), level10: r2(expectedItems(c, 10)) },
       quality: [0, 5, 10].map((lv) => ({ level: lv, chances: Object.fromEntries(Object.entries(qualityChances(lv, 0)).map(([k, v]) => [k, r2(v * 100)])) })),
       plantings,
+      deadline: c.indoor_only ? null : deadline(c),
       products,
       machine_gain: gain,
       greenhouse: { established: r0(ghEst.profit), first_year: r0(ghFirst.profit), harvests: ghEst.harvestDays.length },

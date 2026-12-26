@@ -39,7 +39,7 @@ class Guides {
 				'short'       => 'Artisan Goods',
 				'blurb'       => 'Kegs or jars, how many machines you need, and what to craft.',
 				'description' => 'Stardew Valley artisan goods in 1.6: Keg vs Preserves Jar, how many kegs you need for each crop, and the crafting materials for every machine.',
-				'tools'       => array( 'keg-vs-preserves-jar', 'crafting-calculator', 'greenhouse-planner' ),
+				'tools'       => array( 'keg-vs-preserves-jar', 'honey-profit-calculator', 'crafting-calculator', 'greenhouse-planner' ),
 			),
 			'animals'           => array(
 				'title'       => 'Stardew Valley Animals: Profit, Products and Upgrades',
