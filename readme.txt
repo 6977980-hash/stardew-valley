@@ -2,7 +2,7 @@
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.30.1
+Stable tag: 0.30.2
 License: GPL-2.0-or-later
 
 Core plugin for StardewTools.net: brand identity, SEO foundation, ad slots, site pages and the bundled Stardew Tools Theme.
@@ -15,6 +15,9 @@ After each deploy the plugin re-runs its page installers once and purges LiteSpe
 itself. The Hostinger CDN is separate: purge it in hPanel > Website > Cache Manager.
 
 == Changelog ==
+
+= 0.30.2 (2026-12-29) =
+* New Year wording: the 1.7 guide names 2027 instead of a bare "next year"; the tool-page date test accepts any year.
 
 = 0.30.1 (2026-12-26) =
 * One change date: the "Updated" line and dateModified follow the sitemap lastmod (Release::changed_at()). "Data last checked" stays the day the data was checked.
