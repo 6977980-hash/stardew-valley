@@ -95,7 +95,7 @@ class Guides {
 					array( 'Haunted Chocolatier development blog', 'https://www.hauntedchocolatier.net/' ),
 					array( 'OpenCritic / Screen Rant: Haunted Chocolatier size and gameplay (October 2026)', 'https://opencritic.com/news/37671/stardew-valley-creator-gives-official-update-on-haunted-chocolatier-size-and-gameplay' ),
 					array( 'Game Rant: official Stardew Valley arcade machines (October 2026)', 'https://gamerant.com/stardew-valley-arcade-machines-october-25-2026/' ),
-					array( 'GamesRadar+: 1.7 is "looking to be the largest" and will probably come out next year (November 2026)', 'https://www.gamesradar.com/games/simulation/stardew-valley-update-1-7-is-looking-to-be-the-largest-yet-concernedape-says-and-itll-probably-come-out-sometime-next-year/' ),
+					array( 'GamesRadar+: 1.7 is "looking to be the largest" and will probably come out in 2027 (November 2026)', 'https://www.gamesradar.com/games/simulation/stardew-valley-update-1-7-is-looking-to-be-the-largest-yet-concernedape-says-and-itll-probably-come-out-sometime-next-year/' ),
 					array( 'Power Up Gaming: 1.7 biggest update yet, 2027 tentatively teased (November 2026)', 'https://powerupgaming.co.uk/2026/11/04/stardew-valley-1-7-could-be-its-biggest-update-yet-with-2027-tentatively-teased/' ),
 					array( 'Game Rant: ConcernedApe shares a cryptic teaser, possibly for 1.7 (December 2026)', 'https://gamerant.com/stardew-valley-update-1-7-teaser/' ),
 					array( 'Player.One: Pierre\'s damaged shop and the Joja route theories (December 2026)', 'https://www.player.one/pierres-shop-trouble-stardew-valley-17-teaser-fuels-joja-route-theories-164697' ),

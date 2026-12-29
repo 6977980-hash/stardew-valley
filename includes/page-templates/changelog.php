@@ -4,6 +4,11 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <p>Notable changes to <?php echo esc_html( $brand ); ?>, newest first.</p>
 
+<h2>December 29, 2026: years spelled out</h2>
+<ul>
+<li>The <a href="<?php echo esc_url( home_url( '/stardew-valley-1-7-update/' ) ); ?>">Stardew Valley 1.7 Update</a> page names the year (2027) wherever it repeats ConcernedApe's "next year" from October 2026, so it still reads correctly after New Year. No facts changed.</li>
+</ul>
+
 <h2>December 26, 2026: clearer wording</h2>
 <ul>
 <li><a href="<?php echo esc_url( home_url( '/what-to-plant/' ) ); ?>">What to Plant</a> says how many free seeds to plant now and how many to keep, and explains that the mixed plan is a strong plan rather than a guaranteed maximum. Profit numbers are unchanged.</li>

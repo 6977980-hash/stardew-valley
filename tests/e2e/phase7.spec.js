@@ -57,7 +57,7 @@ test.describe('phase 7 UX @live', () => {
   });
   test('tool pages show when the data was checked at the top', async ({ page }) => {
     await page.goto('/keg-vs-preserves-jar/');
-    await expect(page.locator('.tool > .guide-byline').first()).toContainText(/Updated .*2026.*Verified for Stardew Valley/);
+    await expect(page.locator('.tool > .guide-byline').first()).toContainText(/Updated .*20\d\d.*Verified for Stardew Valley/);
   });
   test('level and professions carry over between tools, a shared link does not overwrite them', async ({ page }) => {
     await page.goto('/best-crops-by-season/');

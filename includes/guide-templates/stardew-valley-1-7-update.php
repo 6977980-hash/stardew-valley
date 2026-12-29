@@ -60,7 +60,7 @@ $chart_url = Entities::chart_url();
 </table>
 </div>
 <p class="table-note">Dates are the day of the post or interview where known, otherwise the month it was reported. Links to the reports are under Sources at the end of this page.</p>
-<p>Almost sixteen months after the announcement, there is still no date, no trailer and no patch notes, only a rough "probably next year". That is normal for this game. ConcernedApe has always said a version is done when it is done, and he is building 1.7 alongside a whole new game.</p>
+<p>More than a year after the August 2025 announcement, there is still no date, no trailer and no patch notes, only a rough "probably" for 2027. That is normal for this game. ConcernedApe has always said a version is done when it is done, and he is building 1.7 alongside a whole new game.</p>
 
 <h2>Confirmed, hinted or rumour?</h2>
 <p>Most "1.7 features" you see in videos and on social media are guesses. Here is the honest status of each one that comes up often.</p>
@@ -127,7 +127,7 @@ $chart_url = Entities::chart_url();
 <p>Two notes in it are worth knowing. The hard cap of 10 on a fish pond's maximum population is lifted in the game's code, so mods can allow bigger ponds; a normal pond in the base game still holds 10 fish. And gold coin stacks are no longer capped at 999. If either one changes something you can see in an unmodded game when 1.6.16 ships, our <a href="<?php echo esc_url( $tool_url( 'fish-pond-calculator' ) ); ?>">Fish Pond Calculator</a> and the data behind it will be updated.</p>
 
 <h2>When will 1.7 come out?</h2>
-<p>Probably in 2027. At the Red Rocks concert on 25 October 2026 ConcernedApe said it will "probably come out some time next year". That is the first time frame he has given since announcing it with "no release date, no estimate" in August 2025, and it is still not a date. Three things suggest it will not be early in 2027:</p>
+<p>Probably in 2027. At the Red Rocks concert on 25 October 2026 ConcernedApe said it will "probably come out some time next year", meaning 2027. That is the first time frame he has given since announcing it with "no release date, no estimate" in August 2025, and it is still not a date. Three things suggest it will not be early in 2027:</p>
 <ul>
 	<li><strong>His time is split.</strong> In May 2026 he said he spends two days a week on Stardew Valley and five on Haunted Chocolatier. He has a bigger team helping with Stardew updates now, but the work still moves at his pace.</li>
 	<li><strong>No patch notes or trailer yet.</strong> Before 1.6 came out he showed more and more of it in the last months. Nothing like that has started for 1.7.</li>
