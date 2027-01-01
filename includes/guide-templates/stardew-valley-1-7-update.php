@@ -36,7 +36,7 @@ $gift_url  = $tool_url( 'gift-finder' );
 $chart_url = Entities::chart_url();
 ?>
 <div class="answer">
-	<p class="answer__lead"><strong>Short answer:</strong> Stardew Valley 1.7 is real and in development, but it has <strong>no release date</strong> as of December 2026. The closest thing to a window: on 25 October 2026 ConcernedApe told a concert crowd it will <strong>"probably come out some time next year"</strong>, so <strong>2027</strong>, and that it is "looking to be the largest Stardew Valley update ever". He has confirmed two new marriage candidates, <strong>Clint and Sandy</strong>, and a <strong>new farm type</strong>. He has also said he is trying to make children more interesting, and that a farm map editor is an idea he may or may not add. The newest version you can play is still <strong>1.6.15</strong> (20 December 2024). A small bug-fix patch, 1.6.16, is planned but also has no date.</p>
+	<p class="answer__lead"><strong>Short answer:</strong> Stardew Valley 1.7 is real and in development, but it has <strong>no release date</strong> as of January 2027. The closest thing to a window: on 25 October 2026 ConcernedApe told a concert crowd it will <strong>"probably come out some time next year"</strong>, so <strong>2027</strong>, and that it is "looking to be the largest Stardew Valley update ever". He has confirmed two new marriage candidates, <strong>Clint and Sandy</strong>, and a <strong>new farm type</strong>. He has also said he is trying to make children more interesting, and that a farm map editor is an idea he may or may not add. The newest version you can play is still <strong>1.6.15</strong> (20 December 2024). A small bug-fix patch, 1.6.16, is planned but also has no date.</p>
 	<p>Below: every confirmed fact with its date and source, what is only a hint or a rumour, how to get Clint and Sandy's friendship started now, and what will change on this site when 1.7 arrives.</p>
 </div>
 
@@ -160,7 +160,7 @@ $chart_url = Entities::chart_url();
 <?php
 \Stardew_Tools\Guides::quick_questions(
 	array(
-		'Is Stardew Valley 1.7 out?'                 => 'No. As of December 2026 the newest version is 1.6.15, released on 20 December 2024. 1.7 has been announced but has no release date.',
+		'Is Stardew Valley 1.7 out?'                 => 'No. As of January 2027 the newest version is 1.6.15, released on 20 December 2024. 1.7 has been announced but has no release date.',
 		'What is the 1.7 release date?'              => 'There is no date. In October 2026 ConcernedApe said it will "probably come out some time next year", so most likely in 2027, but he gave no month and made no promise.',
 		'Will 1.7 be a big update?'                  => 'ConcernedApe said in October 2026 that it is "looking to be the largest Stardew Valley update ever".',
 		'Who are the new marriage candidates in 1.7?' => 'Clint, the blacksmith, and Sandy, who runs the Oasis in the Calico Desert. They were revealed in the 10th anniversary video on 26 February 2026.',

@@ -4,6 +4,11 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <p>Notable changes to <?php echo esc_html( $brand ); ?>, newest first.</p>
 
+<h2>January 1, 2027: 1.7 status checked</h2>
+<ul>
+<li>The <a href="<?php echo esc_url( home_url( '/stardew-valley-1-7-update/' ) ); ?>">Stardew Valley 1.7 Update</a> page is current for January 2027: 1.6.15 is still the newest version, and neither 1.6.16 nor 1.7 has a release date.</li>
+</ul>
+
 <h2>December 29, 2026: years spelled out</h2>
 <ul>
 <li>The <a href="<?php echo esc_url( home_url( '/stardew-valley-1-7-update/' ) ); ?>">Stardew Valley 1.7 Update</a> page names the year (2027) wherever it repeats ConcernedApe's "next year" from October 2026, so it still reads correctly after New Year. No facts changed.</li>
